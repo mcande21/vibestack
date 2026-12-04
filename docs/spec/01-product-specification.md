@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Version** | 0.5.0 (draft for review) |
+| **Version** | 0.6.0 (draft for review) |
 | **Supersedes** | 0.2.0 and 0.1.0 (see git history) |
 | **Last updated** | 2026-12-04 |
 | **Status** | Decisions marked **PROPOSED** are recommendations awaiting the owner (§13). Nothing is built yet. |
@@ -87,6 +87,21 @@ Owner's decisions of 4 December 2026.
 3. **No agent plugin in the first phase.** Agent-neutral from the start.
 4. The library's first entries are the ones a sound foundation needs; all of Superpowers'
    skills are installed; a library entry is fetched with the `skills` installer.
+
+### What changed in 0.6.0
+
+Owner's decisions of 4 December 2026, after the research in `docs/research/`.
+
+1. **The app's server reaches the database as the signed-in person**, so Row Level Security
+   is the real lock. "The browser never talks to the database" is a rule of the app's code,
+   held by a check, with two named exceptions (§7.4). This settles D3 and D20.
+2. **The conventions are a catalogue**: one rule per file, assembled by a command into the
+   index, the directory guides and the checks (§7.6).
+3. **A failed check blocks**, with a message written for the agent. The checks run before a
+   commit, before a push, in continuous integration and in the Vercel build. Hooks for each
+   agent ship by default (§11.2).
+4. **Nothing depends on Docker.** Database commands run against the hosted project (§7.4).
+5. Every primary key is a UUID. A commit message is one plain sentence.
 
 ---
 
@@ -507,24 +522,37 @@ Rules are only as good as their enforcement. Each has a mechanism beyond prose.
 | Rule | Enforcement |
 | --- | --- |
 | Schema changes only through files in `supabase/migrations/` | `AGENTS.md` + `doctor` drift check |
-| Every table has RLS enabled and at least one policy | RLS audit script in `vibe-build` and CI |
+| No code changes without an open OpenSpec change | A check that blocks the commit; a flag bypasses it for a small fix |
+| Every table has RLS enabled and at least one policy | A check that reads the migration files, and Supabase's database advisors run against the hosted project |
 | The secret key is used only in `lib/supabase/admin.ts`, which is server-only | `server-only` import + lint rule restricting the import path |
 | No secret under a `NEXT_PUBLIC_` name | `lib/env.ts` schema + `doctor` |
-| The browser never talks to the database: reads go through `server/queries`, writes through `server/actions`, inputs validated with a schema (§7.6, FR-METH-004) | A boundary check: browser code may import only the sign-in client |
+| The app's code never queries the database from the browser: reads go through `server/queries`, writes through `server/actions`, inputs validated with a schema (§7.4, FR-METH-004) | A boundary check: browser code may import only the sign-in client |
 | UI uses `components/ui` primitives and theme tokens; no raw hex colors | Lint rule + `vibe-ui` skill |
 | No new dependency without saying why | `AGENTS.md` |
 
-### 7.4 Data access (decision D3)
+### 7.4 Data access
 
-The 0.1.0 draft left "Server Actions / tRPC" open. **PROPOSED:** Server Actions and plain query
+Decided by the owner on 4 December 2026 (questions D3 and D20). Server Actions and plain query
 functions, `supabase-js` with generated types, no ORM, no tRPC.
 
-- Requests run as the signed-in user, so RLS is the real authorization layer and holds even if
-  the agent forgets a check in application code. An ORM connecting with the database password
-  bypasses RLS unless carefully configured, which removes the safety net for exactly the users
-  who need it.
-- Fewer moving parts for an agent to get wrong.
-- Consequence: the app does not need a `DATABASE_URL`. Migrations go through the Supabase CLI.
+- **The server reaches the database as the signed-in person**: the publishable key and the
+  person's session cookie. Row Level Security is therefore the real lock and holds even when
+  the agent forgets a check in the app's code. The app's own checks are the second lock.
+- **"The browser never talks to the database" is a rule of the app's code**, held by the
+  boundary check. It is not something the database refuses: a signed-in person's browser could
+  call the database directly and would get exactly what the policies allow. So a table is
+  granted to the signed-in role one by one in its migration, and nothing is granted to the
+  signed-out role unless the table is public on purpose.
+- **Two exceptions** to "everything through the app's server", both recommended by the Next.js
+  documentation: a webhook or a callback arrives at a Route Handler, and a large file goes
+  from the browser straight to storage with an address the server issues.
+- **The secret key** bypasses Row Level Security. It is used in one server-only module that
+  never carries a person's cookies, for tables no person reads directly.
+- **Every primary key is a UUID.** Ids appear in addresses, and a number invites guessing the
+  next one.
+- **No `DATABASE_URL` and no Docker.** Migrations, the database advisors, generated types and
+  policy tests run through the Supabase command against the hosted project (its `--remote`
+  flag). An ORM connecting with the database password would bypass Row Level Security.
 
 ### 7.5 The skeleton and the library
 
@@ -602,15 +630,31 @@ are its sections.
 | --- | --- |
 | Names | One rule each for files, components, functions, tables and columns, settings, routes, changes |
 | Where code goes | By feature, not by kind; a fixed place for reads, writes, shared UI and helpers |
-| Backend for the frontend | The browser never talks to the database. Screens ask the app's own server, which checks who is asking, validates the request and answers in one shape. Row Level Security stays on as the second lock |
+| Backend for the frontend | The app's code never queries the database from the browser. Screens ask the app's own server, which checks who is asking and validates the request. Row Level Security is the lock underneath (§7.4) |
 | The server boundary | Every write is validated; every answer and every error has one shape; secrets are read in one server-only place |
 | Database changes | Only through migration files; add first, remove later; a new table arrives with its access rules; destructive SQL needs a yes |
 | Environments | Which address and which database each of local, preview and production uses, and what may run where |
 | Outside services | Each behind one small interface; a missing key means "not configured", never invented data |
 | Errors and logs | One way to report an error; nothing personal and no secret in a log |
 | Dependencies | Exact versions; a library is added by the change that needs it, with a reason |
-| Git | One change, one branch, one pull request; what a commit message says |
+| Git | One change, one branch, one pull request; a commit message is one plain sentence |
 | Testing | What is tested now and what is deferred, stated plainly |
+
+**The conventions are a catalogue.** Each rule is one file with a stable id, a one-line
+summary, a tier, the directory it applies to, its source, its check and the fix its check
+prints. `vibestack conventions build` assembles an app's rule set from them, the same way
+every time:
+
+| Tier | Where the summary goes | When the agent reads it |
+| --- | --- | --- |
+| Always | The index in `docs/conventions.md` | Every session |
+| Directory | The "Conventions" section of that directory's guide | When it works there |
+| On demand | Nowhere; the body is found through a skill | When the task calls for it |
+
+The full bodies sit in a skill's reference folder. The always tier holds at most 25 rules and
+the root guide stays under 200 lines; a check fails past either. The files the command writes
+are generated and never edited by hand. The proposed base set, 23 always-read rules and 24 in
+directory guides, is in `docs/research/conventions-catalogue.md`.
 
 **The first decision records** arrive written: why this stack; why the browser reaches data
 only through the server; why changes go through OpenSpec; why one database until launch. Each
@@ -619,7 +663,7 @@ way it is.
 
 **Growing with the app.** When a change adds a working directory, it adds that directory's
 guide. When a change makes a costly choice, it adds a record. When a library entry brings a
-new practice, it adds its section to the conventions. The method is not a fixed document the
+new practice, it brings its own rule files and the build runs again. The method is not a fixed document the
 app outgrows.
 
 | ID | Requirement | Pri | Phase |
@@ -629,7 +673,11 @@ app outgrows.
 | FR-METH-003 | From the first day, every working directory in a generated app has a guide, and `vibestack guides check` fails when a guide is missing, incomplete or names something that does not exist | P0 | 1 |
 | FR-METH-004 | The browser in a generated app reaches data only through the app's server, and a check fails when browser code imports a database client or names a database address | P0 | 1 |
 | FR-METH-005 | A generated app's first OpenSpec change is its own set-up, with tasks ticked from `doctor` | P0 | 1 |
-| FR-METH-006 | A library entry that brings a new practice adds its section to the app's conventions | P1 | 2 |
+| FR-METH-006 | A library entry that brings a new practice brings its rule files, and adding or removing the entry rebuilds the app's rule set | P1 | 2 |
+| FR-METH-007 | The conventions are a catalogue of one rule per file; `vibestack conventions build` writes the index, the directory guides' conventions and the reference bodies from it, and a check fails when they are stale or over budget | P0 | 1 |
+| FR-METH-008 | Every rule that can be checked has a `vibestack check` subcommand. A failure names the rule, the place, the fault, the exact fix, the command to run again and the rule's body, and returns the same as data with `--json` | P0 | 1 |
+| FR-METH-009 | The checks run from Git hooks before a commit and before a push, in continuous integration and in the Vercel build. A failed check blocks | P0 | 1 |
+| FR-METH-010 | Hooks for each supported agent ship in a generated app by default. They call the same check commands and add no rule that exists nowhere else | P0 | 1 |
 
 ---
 
@@ -817,10 +865,12 @@ Instructions are advisory; models sometimes ignore them. Defense in depth:
 
 | Layer | Mechanism |
 | --- | --- |
-| Agent permissions | Template ships deny rules for known destructive commands where the agent supports them (e.g. Claude Code settings) |
+| Git hooks | Before a commit and before a push, the checks run and a failure blocks, with a message that tells the agent the exact fix (FR-METH-008, FR-METH-009) |
+| The Vercel build and continuous integration | The same checks, where a laptop cannot skip them |
+| Agent hooks | Shipped by default for each supported agent: the same checks sooner, and a guard that stops a destructive command and asks the person. Where the agent supports them, deny rules for known destructive commands |
 | CLI | `vibestack` has no command that deletes cloud resources. Destructive SQL through `vibestack` requires `--i-understand` plus an interactive confirmation that an agent without a TTY cannot give |
 | MCP | Project-scoped; read-only against production |
-| Repo | `.gitignore` for env files, a pre-commit secret scan, `doctor` safety checks |
+| Repo | `.gitignore` for env files, `doctor` safety checks |
 | Database | RLS on everything; the secret key is confined to one server-only module |
 
 ### 11.3 Threats considered
@@ -891,6 +941,8 @@ running it against real agents and grading the transcript and the resulting repo
    each skill twice, and does it matter?
 8. Does `using-superpowers`, loaded from `AGENTS.md` rather than a hook, change behaviour as
    reliably in each agent?
+9. Does `supabase test db --remote` run with no Docker at all?
+10. Do the checks fit the Vercel build without slowing a deploy noticeably?
 
 ---
 

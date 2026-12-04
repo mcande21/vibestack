@@ -22,7 +22,10 @@ In the order they can be built. A change lower down needs the ones above it that
 | `add-concierge` | The `vibe-concierge` skill, the voice rules, account steps | FR-CONC-001, FR-CONC-007 | `add-doctor` |
 | `add-secret-capture` | `vibestack secret set` and the chat-paste fallback | FR-CONC-002, FR-CONC-003 | `add-runtime-cli` |
 | `add-error-catalogue` | Known limits and failures turned into a link and steps; paused-project recovery | FR-CONC-005, FR-CONC-006 | `add-concierge` |
-| `add-method-to-template` | The template's conventions document, its first decision records, its directory guides and their check, the browser-and-server boundary check | FR-METH-001 to FR-METH-004 | `add-agent-guides-to-template` |
+| `add-conventions-catalogue` | The `conventions` directory here with its guide, the rule-file format and its validation, the base set of rules, and `vibestack conventions build` with its stale and budget checks | FR-METH-001, FR-METH-007 | `add-runtime-cli`, `add-agent-guides-to-template` |
+| `add-method-to-template` | The template's first decision records, its directory guides and their check | FR-METH-002, FR-METH-003 | `add-conventions-catalogue` |
+| `add-checks` | The `vibestack check` subcommands (secrets, boundary, access rules, imports, changes, generated files) with their fix messages | FR-METH-004, FR-METH-008 | `add-conventions-catalogue` |
+| `add-hooks` | Git hooks, the continuous integration file, the Vercel build step, the hooks for each agent and the destructive-command guard | FR-METH-009, FR-METH-010 | `add-checks` |
 | `add-set-up-change` | The `set-up-project` change a new app arrives with, its tasks tied to `doctor` | FR-METH-005 | `add-workflow-layer`, `add-doctor`, `add-provisioning` |
 | `add-first-library-entries` | The library's shape and the foundation entries | Spec 7.5 | `add-workflow-layer` |
 
