@@ -279,7 +279,7 @@ Not made by this research. Each is for the owner or for the change named.
 | Test accounts without email; mail and sign-in limits | <https://supabase.com/docs/reference/javascript/auth> · <https://supabase.com/docs/guides/auth/testing-auth-flows> · <https://supabase.com/docs/guides/auth/rate-limits> |
 | Branching plan and price | <https://supabase.com/docs/guides/platform/manage-your-usage/branching> |
 | Custom schemas | <https://supabase.com/docs/guides/api/using-custom-schemas> |
-| In-process Postgres | <https://pglite.dev> · PGlite 0.6.1, tried |
+| In-process Postgres | The `@electric-sql/pglite` package and its README, 0.6.1, tried |
 | Next.js writes to `AGENTS.md`; `next typegen` | Documentation inside the `next` package, 16.5.0, tried |
 
 **`docs/build/open-questions.md`**, new rows:
