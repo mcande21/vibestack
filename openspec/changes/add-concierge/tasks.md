@@ -1,0 +1,29 @@
+# Tasks
+
+## 1. Read
+
+- [ ] 1.1 Read the product specification, sections 4.1, 4.6, 5.2, 6.3, 6.4, 7.2 and 11.1, decision records 0003 and 0011, and `skills/AGENTS.md`.
+- [ ] 1.2 Read `add-runtime-cli` and `add-doctor` as built, for the payload and the check ids. Correct `design.md` where they differ.
+- [ ] 1.3 Check the Agent Skills format against its current documentation; note the date.
+
+## 2. Write the skill
+
+- [ ] 2.1 `skills/plumb-concierge/SKILL.md`: the header, with a description in the person's situation, not in jargon.
+- [ ] 2.2 How to render a human-action payload, and the order: say, wait, verify, then.
+- [ ] 2.3 The account steps: GitHub first, then Supabase, then Vercel; what "someone else opens the repository" changes.
+- [ ] 2.4 What is never done for the person: an account, terms, payment, a human check.
+- [ ] 2.5 The voice rules in short, pointing to the reference file.
+- [ ] 2.6 `references/voice.md`: each rule with one good and one poor example.
+- [ ] 2.7 The vendor-bundle offer: when, once, and going on without it.
+
+## 3. Copy and check
+
+- [ ] 3.1 Copy the skill into `templates/default/.agents/skills/plumb-concierge/` the way `skills/AGENTS.md` says copies are made; if no way exists yet, add the smallest one and describe it there.
+- [ ] 3.2 Check the row for it in the template's routing table (`add-agent-guides-to-template`).
+- [ ] 3.3 Read every line against "name the outcome, not one agent's feature", and against the skill rules (name matches folder, under 500 lines).
+- [ ] 3.4 There is no pure logic in this change, so no unit test is written. Say so in the pull request.
+
+## 4. Finish
+
+- [ ] 4.1 Update `skills/AGENTS.md` and `templates/AGENTS.md`, and run `pnpm guides:check`.
+- [ ] 4.2 Run `OPENSPEC_TELEMETRY=0 pnpm check` and report what ran and what happened.
