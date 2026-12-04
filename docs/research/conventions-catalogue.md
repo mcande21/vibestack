@@ -146,3 +146,10 @@ read:  .agents/skills/vibestack-conventions/references/data-rls-on-every-table.m
 ```
 
 The rule's id, the place, the fault, the exact fix, the command to run again and the rule's body. With `--json` the same fields are returned as data.
+
+## Answered by the owner, 4 December 2026
+
+All six questions above are answered as recommended and recorded in `docs/build/decisions.md`: the person's session; both exceptions; a UUID everywhere; the policy tests as a library entry; plain commit messages; 23 always-read rules.
+
+The owner added one rule: **nothing may depend on Docker.** The Supabase command's database commands (`db advisors`, `db push`, `test db`, `gen types`) run against the local database unless `--remote` is passed, which targets the linked project (checked 4 Dec 2026 in the command's own documentation; `--linked` is the older spelling). So every check that touches the database passes `--remote`. Still to try: whether `test db --remote` runs with no Docker at all, since older versions ran the test runner in a container.
+

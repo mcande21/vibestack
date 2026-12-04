@@ -31,6 +31,12 @@ owner had not ruled; the owner can overturn any of those.
 | 4 Dec 2026 | The agent adapters (hooks for one agent) are proactive: shipped in the generated app by default. They still only call the same check commands, never a rule that exists nowhere else. Earlier feedback for whichever agent the person uses, without asking them | Decision record 0001; `docs/research/hooks.md` |
 | 4 Dec 2026 | "No code without an open change" is strict: the commit is blocked. A flag bypasses it for a small fix. The method holds by default and the short path stays open | FR-FLOW-004 |
 | 4 Dec 2026 | The destructive-command guard is in the first phase. It is the one rule with no full agent-neutral equivalent | Spec 11.1 |
+| 4 Dec 2026 | The app's server reaches the database with the signed-in person's session (the publishable key and their cookie), so Row Level Security is the real lock and the app's own checks are the second. "The browser never talks to the database" is a rule of the app's code, held by the boundary check. The secret key is used in one server-only module that never carries a person's cookies. This settles questions D3 and D20 | Spec 7.4; `docs/research/conventions-catalogue.md` |
+| 4 Dec 2026 | Two exceptions to "everything through the app's server": a webhook or callback arrives at a Route Handler, and a large file goes from the browser straight to storage with an address the server issues | Spec 7.4 |
+| 4 Dec 2026 | Every primary key is a UUID | Generated app's conventions |
+| 4 Dec 2026 | Nothing VibeStack ships may depend on Docker: it is hard to set up in agents' cloud environments. Database commands run against the hosted project with the Supabase command's own flag (`--remote`). A policy test per table is a library entry, not part of the base set, and runs the same way | Spec 8, 9; every `supabase` command |
+| 4 Dec 2026 | A commit message is one plain sentence; no typed prefixes | Generated app's conventions |
+| 4 Dec 2026 | The base set keeps its 23 always-read rules | `docs/research/conventions-catalogue.md` |
 
 ## Agent's calls
 

@@ -8,7 +8,7 @@ product specification cites (D1 to D12); D8 is answered and listed for the recor
 |---|---|---|---|
 | D1 | Is Supabase provisioned directly, or through the Vercel Marketplace? | The Marketplace means one account instead of two, but ties the Supabase organisation to the Vercel team, and the two vendors' pages disagree on whether it can be driven from the command line | Directly, with the Supabase and Vercel command-line tools. Test the Marketplace path before deciding again |
 | D2 | How are secrets captured: a hidden terminal prompt first, or pasted into chat first? | A key pasted into chat is sent to the model provider and kept in the transcript | Terminal prompt first; chat paste as a fallback the agent discloses |
-| D3 | What is the data access layer of a generated app? | An ORM that connects with the database password bypasses Row Level Security unless carefully configured | Server Actions, `supabase-js` and generated types. No ORM, no tRPC, no `DATABASE_URL` |
+| D3 | *Answered 4 Dec 2026.* What is the data access layer of a generated app? | | Server Actions, `supabase-js` with the signed-in person's session, and generated types. No ORM, no tRPC, no `DATABASE_URL` |
 | D4 | Are the vendors' skills and MCP servers set up piece by piece, or through the vendors' bundled plugins? | The bundles are one step but give less control over scoping and versions | Piece by piece, pinned |
 | D5 | Is there a live address before any account exists (Vercel's temporary deployment)? | A reward before the first chore, at the cost of a second path to keep working | Yes, as a later addition once the core flow works |
 | D6 | Are VibeStack's own skills prefixed `vibe-`? | Bare names such as `status` and `review` may collide with an agent's built-in commands; which do was not checked | Prefixed |
@@ -25,4 +25,4 @@ product specification cites (D1 to D12); D8 is answered and listed for the recor
 | D17 | *Answered 4 Dec 2026.* Which Superpowers skills? | | All of them |
 | D18 | *Answered 4 Dec 2026.* Which agent gets a plugin first? | | None. Agent-neutral from the start |
 | D19 | *Answered 4 Dec 2026.* Do generated apps get directory guides and the guides check from the first day? | | Yes, from the first day |
-| D20 | Is "the browser never talks to the database" absolute in a generated app, or may the browser read public data directly under Row Level Security? | The strict rule is simpler to check and matches WildSignal; the loose one is how most Supabase tutorials work, so agents will drift towards it | Absolute. This also settles D3 if accepted |
+| D20 | *Answered 4 Dec 2026.* Is "the browser never talks to the database" absolute in a generated app? | | It is a rule of the app's code, held by a check; Row Level Security is the lock. Two exceptions: webhooks and callbacks, and large uploads straight to storage |
