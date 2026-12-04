@@ -16,6 +16,7 @@ import { posix } from "node:path";
 export const WORKING_DIRECTORIES_FIXED = [
   "skills",
   "library",
+  "conventions",
   "plugins",
   "templates",
   "docs",

@@ -88,6 +88,7 @@ describe("workingDirectories", () => {
       "packages/x",
       "skills",
       "library",
+      "conventions",
       "plugins",
       "templates",
       "docs",
