@@ -5,7 +5,7 @@ summary: Supabase's security advisors pass against the hosted project before a m
 tier: directory
 scope: supabase
 impact: critical
-source: https://supabase.com/docs/guides/database/database-advisors
+source: https://supabase.com/docs/guides/observability/advisors
 checked: 2026-12-04
 check: access-rules
 fix: Read each finding, fix it in a new migration (never by hand in the dashboard), push it, and run the check again. If a finding is intended, such as a table with no policy because only the server's secret-key module reads it, say so in the change. Then run: plumbwell check access-rules

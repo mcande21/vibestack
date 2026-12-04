@@ -5,7 +5,7 @@ summary: Database names are snake_case: plural tables, singular columns, and <si
 tier: directory
 scope: supabase
 impact: medium
-source: https://supabase.com/docs/guides/getting-started/ai-prompts/code-format-sql
+source: https://supabase.com/docs/guides/ai-tools/ai-prompts/code-format-sql
 checked: 2026-12-04
 check: none
 added_by: base
