@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Version** | 0.9.0 (draft for review) |
+| **Version** | 0.10.0 (draft for review) |
 | **Supersedes** | 0.2.0 and 0.1.0 (see git history) |
 | **Last updated** | 2026-12-04 |
 | **Status** | The owner has answered every open question except the licence (§13). Nothing is built yet. |
@@ -135,6 +135,25 @@ person runs is `create-plumbwell`, the command inside an app is `plumbwell`, the
 for project identity is `.plumbwell`, and Plumbwell's own skills are prefixed `plumb-`. The
 name is locked for now; domains, the npm name and a trademark check are still to do.
 
+### What changed in 0.10.0
+
+Owner's decisions of 4 December 2026 on how a person starts, releases and grows an app.
+
+1. **Cloud first.** A person most likely opens their agent in whatever repository is to hand,
+   in a browser, without thinking about it. The agent's first job is to assess where it is and
+   choose the path (§4.1, §5.5, §9.2).
+2. **GitHub is required**, and set-up walks the person through all of it (§8.1).
+3. **The agent merges a change when its checks are green. Going live is a separate "ship it"**
+   that the person says. Undo puts the previous version back; data is fixed forward (§4.3).
+4. **Reward first**: something live in under 5 minutes, fully set up in under 30 (§3.1).
+5. **An admin role is in the skeleton**; teams, payments, uploads, email and AI are library
+   entries built in the order people need them, not a later phase (§7.5).
+6. **Plumbwell owns a marked set of files** in an app and updates only those, as a change the
+   person can refuse (§7.7).
+7. **A check is bypassed only with the person's yes**, never for secrets or access rules.
+8. The roadmap, the exit criteria and the library's first entries are brought into line with
+   everything decided since 0.5.0.
+
 ---
 
 ## 2. Users and problems
@@ -177,8 +196,11 @@ one line into an agent and the agent drives the CLI. Every command must work wit
 
 ### 3.1 Goals (v1)
 
-- From one pasted line to a deployed, authenticated, database-backed app in under 15 minutes,
-  for someone with no accounts.
+- From one pasted line to the person's own app live at a temporary address in under 5
+  minutes, and to a fully set-up app (GitHub, two databases, sign-in, a real deploy) in under
+  30, for someone with no accounts.
+- It works when the person starts in a cloud agent with no terminal of their own, which is
+  where we expect most of them to start.
 - Zero manual edits to env files.
 - Every generated table has RLS enabled with policies, enforced by checks rather than by hope.
 - Works in Claude Code, Codex CLI, and Cursor on macOS, Windows, and Linux.
@@ -188,7 +210,7 @@ one line into an agent and the agent drives the CLI. Every command must work wit
 - **No automated account creation.** No CAPTCHA bypassing, no ToS workarounds.
 - **No hosting of our own.** Plumbwell has no backend, no accounts, no dashboard.
 - **No stack choice.** One stack. No "pick your ORM" prompts.
-- **No mobile apps, no monorepos, no multi-tenant SaaS billing kit.**
+- **No mobile apps, no monorepos.** Teams and payments are library entries, not part of the skeleton.
 - **No local Supabase (Docker) requirement.** Too heavy for the primary persona.
 
 ### 3.3 Product principles
@@ -210,54 +232,83 @@ one line into an agent and the agent drives the CLI. Every command must work wit
 
 ### 4.1 Zero to deployed (primary)
 
-Starting point: the user has a coding agent installed and an idea. They paste the line from the
-Plumbwell homepage into the agent.
+Starting point: the person has a coding agent and an idea. They paste the line from the
+Plumbwell homepage into the agent, wherever it happens to be open: most likely a cloud agent,
+in some repository or none, without having thought about it.
 
 | # | What happens | Who acts |
 | --- | --- | --- |
-| 1 | Agent runs `npx create-plumbwell my-app --agent` | Agent |
-| 2 | CLI checks prerequisites (Node, git), scaffolds the app, installs dependencies, makes the first commit | CLI |
-| 3 | App runs locally; agent shows the URL | Agent |
-| 4 | CLI makes a temporary Vercel deployment and returns a live URL. No account yet | CLI |
-| 5 | Concierge: "You need two free accounts. Open this link, click *Continue with GitHub*, tell me when done." | Human |
-| 6 | CLI runs the login flows; browser opens; human approves | Human + CLI |
-| 7 | CLI creates the Supabase project, waits for the database, creates/links the Vercel project, writes env vars in both places, applies the starter migration | CLI |
-| 8 | CLI registers MCP servers; human approves each OAuth prompt on first use | CLI + Human |
-| 9 | `plumbwell doctor` is all green; agent says what was set up, in plain English, and asks what to build | Agent |
+| 1 | **Assess.** The agent runs `npx create-plumbwell --assess --json` and learns where it is: cloud or local, an empty repository, someone else's project, an existing Plumbwell app or no repository at all; what is installed; what is signed in | Agent + CLI |
+| 2 | The agent says in one or two plain sentences what it found and what it will do. If the place is wrong (an unrelated project), it says so and gives the one step that fixes it | Agent |
+| 3 | The CLI scaffolds the app, installs, and makes the first commit | CLI |
+| 4 | **The look.** Three or four plain questions; the answers become `DESIGN.md`. Skippable | Human |
+| 5 | **Reward.** A temporary deployment: the person's app, with their name and colours, live at an address, before any account exists | CLI |
+| 6 | **GitHub.** The concierge walks the person through an account if they have none, a repository, and connecting the agent to it; the code is pushed | Human + CLI |
+| 7 | **Supabase.** Account, sign-in, then two projects, development and production. The concierge says first that this uses both free projects | Human + CLI |
+| 8 | **Vercel.** Account, sign-in, project linked to the GitHub repository, settings written for each environment | Human + CLI |
+| 9 | The first real deploy; sign-in pointed at the right addresses; the agent connected to both services (MCP) | CLI |
+| 10 | `plumbwell doctor` is all green. The person signs up in their own app as its first user and admin. The set-up change is archived, and the agent asks what to build | Human + Agent |
 
-Steps 5–8 are the only ones that need the human, and total about six clicks.
+Steps 1 to 5 take under 5 minutes and ask the person only for the look. Steps 6 to 10 are the
+chores, one at a time, each with its reason. Any step can be stopped and resumed in a new
+session, on another machine or in another agent.
 
 ### 4.2 Add a feature
 
-1. User: "Let people save recipes and share them with a link."
+1. Person: "Let people save recipes and share them with a link."
 2. The agent asks the few questions it needs, then writes an OpenSpec change: what the feature
-   does, the tables, **who can read and write each table**, the screens. No code yet. The user
-   typed no command; `AGENTS.md` told the agent this is how a feature starts.
-3. The agent summarises the change in a few plain sentences. The user says yes, or says what to
-   change.
-4. The agent builds the tasks in order: migration (with RLS), server actions, UI from the
-   design system.
-5. Checks run (types, lint, RLS audit, build). Failures feed the debug loop, not the user.
-6. Preview deploy, then a three-step manual test list for the human. When they are happy the
-   change is archived, and its requirements join the record of what the app does.
+   does, the tables, **who can read and write each table**, the screens. No code yet. The
+   person typed no command; `AGENTS.md` told the agent this is how a feature starts.
+3. The agent summarises the change in a few plain sentences. The person says yes, or says what
+   to change.
+4. The agent builds the tasks in order on a branch: migration (with access rules, applied to
+   the development database), server code, screens from the design system.
+5. The checks run before each commit and push. A failure tells the agent the exact fix; it
+   fixes and runs again. How long to keep trying is the agent's judgment.
+6. The agent opens a pull request. The checks run again on GitHub, and Vercel gives the change
+   its own preview address.
+7. **When every check is green the agent merges**, without asking. The merged app is at the
+   staging address, on the development database.
+8. The agent gives the staging address and a three-step list of things to try. The change is
+   archived, and its requirements join the record of what the app does.
 
-### 4.3 Connect a service
+Nothing in this journey reaches real users.
 
-"Add Stripe payments" → agent scaffolds the integration → stops → gives the dashboard deep link
-and says which key to copy → user stores it through the secure prompt (§6.3) → CLI writes it
-locally and to Vercel → agent verifies with a harmless API call → continues.
+### 4.3 Ship it, and undo
 
-### 4.4 Come back later
+Going live is the person's word, never the agent's.
 
-New session, ten days on. Auto-boot runs `plumbwell doctor`. It finds the Supabase project
-paused for inactivity. The agent opens with: "Your database went to sleep because the app wasn't
-used for a week. Open this link and click *Restore*; it takes about a minute. I'll check when
-you're back." No failed command comes first.
+1. Person: "Ship it."
+2. The agent shows, in plain words, what will change for real users since the last release:
+   the features, and the database changes.
+3. Anything that deletes data or a column is shown separately and needs its own yes.
+4. On the first release only: `doctor` reports that production still uses Supabase's test
+   email, and the concierge walks the person through connecting an email service.
+5. The CLI applies the pending migrations to the production database, then puts the staged
+   version live. It checks the live app answers and that sign-in works, and gives the address.
 
-### 4.5 Someone else clones the repo
+**Undo.** "Undo that" puts the previous version of the app back live within about a minute.
+The database is not reversed: because every change adds first and removes later, the previous
+version still works with the newer database. A data problem is fixed by a new change.
 
-`plumbwell doctor` sees a linked project but no local env file and no logins, and routes to the
-same concierge steps, minus provisioning.
+### 4.4 Connect a service
+
+"Take payments" → the agent fetches the library entry and writes it up as a change → stops →
+gives the link to the exact page and says which key to copy → the person stores it where it
+is safe (§6.3) → the CLI writes it for each environment → the agent verifies with a harmless
+call → continues.
+
+### 4.5 Come back later
+
+New session, ten days on. The session starts with `plumbwell doctor`. It finds the development
+database paused for inactivity. The agent opens with: "Your database went to sleep because
+the app wasn't used for a week. Open this link and click *Restore*; it takes about a minute.
+I'll check when you're back." No failed command comes first.
+
+### 4.6 Someone else opens the repository
+
+`plumbwell doctor` sees a linked project but no settings and no sign-ins on this machine or
+in this cloud agent, and routes to the same concierge steps, minus creating anything.
 
 ---
 
@@ -348,6 +399,22 @@ Checks, in dependency order. Each has an id, a plain-English label, a status
 | Claude Code | A session-start hook in `.claude/settings.json` runs `plumbwell doctor --json --quick` and injects the result |
 | Others | `AGENTS.md` opens with: "Before your first action in a session, run `plumbwell doctor --json`." |
 
+**Assess before anything else.** We bet that a person opens their agent wherever it happens
+to be and pastes the start line without thinking about where they are. So the first action is
+never "create": it is `create-plumbwell --assess` (before an app exists) or `plumbwell doctor`
+(after), and the agent chooses its path from the answer.
+
+| What the assessment finds | What the agent does |
+| --- | --- |
+| A Plumbwell app | Runs `doctor` and continues from its one next step |
+| An empty repository, or an empty folder | Scaffolds here |
+| No repository (a local folder that is not one, or a cloud agent with none) | Scaffolds in a new folder where it can; otherwise gives the one step that gets the person a repository to open |
+| Someone else's project, or a repository with unrelated work | Does not scaffold over it. Says so, and offers a new folder or a new repository |
+| A cloud agent | Uses sign-in links and the agent's own secret settings; never asks the person to type into a terminal |
+| A local machine | Uses the browser and a hidden terminal prompt |
+
+The assessment is a command with `--json`, so the same answer drives every agent.
+
 `--quick` skips network calls so the hook adds well under a second; the full check runs on
 demand or when the quick check finds something.
 
@@ -369,10 +436,17 @@ Priorities: **P0** = required for the phase listed · **P1** = should have · **
 | FR-SCAF-006 | Starter schema applied: `profiles` table tied to auth users, RLS on | P0 | 1 |
 | FR-SCAF-007 | Working auth out of the box: sign up, sign in, sign out, protected route | P0 | 1 |
 | FR-SCAF-008 | First production deploy and returned URL | P0 | 1 |
-| FR-SCAF-009 | Optional GitHub repo creation and Vercel Git connection, so pushes create previews | P1 | 1 |
-| FR-SCAF-010 | Account-less temporary deploy before sign-up (D5) | P1 | 1 |
-| FR-SCAF-011 | MCP servers for Supabase and Vercel registered for the detected agent(s), scoped to this project | P0 | 2 |
-| FR-SCAF-012 | `plumbwell update` pulls newer plugin files (skills, `AGENTS.md` sections) without touching app code | P1 | 2 |
+| FR-SCAF-009 | Set-up walks the person through GitHub: an account if needed, a repository, the agent's access to it, and Vercel's connection to it, so every change gets a preview | P0 | 1 |
+| FR-SCAF-010 | Account-less temporary deploy before any sign-up | P0 | 1 |
+| FR-SCAF-011 | MCP servers for Supabase and Vercel registered for the detected agent(s), scoped to this project | P0 | 1 |
+| FR-SCAF-012 | `plumbwell update` replaces only the files Plumbwell owns (§7.7), as an OpenSpec change the person can refuse | P1 | 2 |
+| FR-SCAF-013 | `create-plumbwell --assess` reports where the agent is (cloud or local; empty, unrelated or Plumbwell repository, or none; what is installed and signed in), and nothing is scaffolded over unrelated work | P0 | 1 |
+| FR-SCAF-014 | Set-up works from a cloud agent with no terminal of the person's own: sign-ins by link, secrets through the agent's own secret settings | P0 | 1 |
+| FR-SCAF-015 | Set-up creates two Supabase projects, development and production, after saying that this uses both free projects | P0 | 1 |
+| FR-SHIP-001 | The agent merges a change's pull request when every check is green; a merge never changes what real users see | P0 | 1 |
+| FR-SHIP-002 | "Ship it" shows what will change, asks separately for anything that deletes data, applies migrations to production, puts the staged version live and verifies it | P0 | 1 |
+| FR-SHIP-003 | "Undo" puts the previous version live again; the database is not reversed | P0 | 1 |
+| FR-SHIP-004 | The first release does not go ahead on Supabase's test email without the person being told and offered the email entry | P1 | 1 |
 
 ### 6.2 Agent workflow
 
@@ -390,7 +464,7 @@ Priorities: **P0** = required for the phase listed · **P1** = should have · **
 | FR-FLOW-006 | Debug loop: on a failed build, deploy, or query, the agent fetches logs itself (CLI or MCP) and proposes a fix; it asks the human only after two failed attempts, with a summary rather than a trace | P0 | 2 |
 | FR-FLOW-007 | RLS audit runs before a change is called done and in CI; a table without RLS fails the check | P0 | 2 |
 | FR-FLOW-008 | After a preview deploy, a three-step manual test list specific to the change, for phone and desktop | P1 | 2 |
-| FR-FLOW-009 | `plumb-launch`: pre-production checklist (separate production database, auth email settings, custom domain, plan limits) | P1 | 3 |
+| FR-FLOW-009 | The first "ship it" runs a release checklist: the email service, sign-in settings for real users, plan limits; a custom domain is offered | P1 | 1 |
 
 **How the two tools fit together.** OpenSpec owns the documents: the proposal, the
 requirements with their scenarios, the design, the task list, and the archive. Superpowers owns
@@ -438,17 +512,22 @@ spike (§12.4).
 | FR-CONC-001 | **Account concierge.** Detects missing Supabase/Vercel auth, gives the sign-up deep link, recommends GitHub sign-in, runs the login flow when the user says ready, verifies with `whoami` | P0 | 1 |
 | FR-CONC-002 | **Secret capture.** `plumbwell secret set <NAME>` prompts with hidden input, validates the format, writes `.env.local`, syncs to Vercel, prints only a masked confirmation | P0 | 1 |
 | FR-CONC-003 | **Chat-paste fallback.** If the user pastes a key into chat anyway, or cannot use a terminal, the agent stores it via `plumbwell secret set <NAME> --stdin`, never repeats it, and tells the user once that the key is now in their chat history and how to rotate it | P0 | 1 |
-| FR-CONC-004 | **Service connect** (`plumb-connect`): scaffold integration → deep link to the exact key page → capture → verify with a harmless call | P0 | 3 |
+| FR-CONC-004 | **Service connect** (`plumb-connect`): scaffold integration → deep link to the exact key page → capture → verify with a harmless call | P0 | Library |
 | FR-CONC-005 | **Limit guardrails.** Recognize known limit and billing errors and translate them into a link plus steps (catalog in §10) | P0 | 1 |
 | FR-CONC-006 | **Paused-project recovery.** Detect a paused Supabase project at session start and guide the restore | P0 | 1 |
 | FR-CONC-007 | Every concierge message follows the voice rules in §6.4 | P0 | 1 |
+
+**Where a secret goes** (decided 4 December 2026). On a local machine: the hidden terminal
+prompt. In a cloud agent, where the person has no terminal: the agent's own secret or
+environment settings, with the exact steps for that agent, so the key never passes through
+chat. Pasting into chat is the disclosed last resort in both.
 
 **Why paste-in-chat is not the default (FR-CONC-002 vs. the 0.1.0 draft).** A key typed into chat is
 sent to the model provider, stored in the conversation transcript, and may be logged by the
 agent harness. "Don't echo it back" does not undo that. A hidden terminal prompt keeps the
 secret off that path entirely, and costs the user one extra step: the agent says "run this,
 then paste your key where it asks." Chat paste remains because some users will do it regardless
-and some agent surfaces have no terminal the user can type into. This is decision D2.
+and some agent surfaces have no terminal the user can type into. 
 
 Key format validation (FR-CONC-002) catches the commonest mistake cheaply: pasting the wrong key.
 `sk_live_…` when a test key was asked for, a publishable key where a secret belongs, or a legacy
@@ -612,7 +691,7 @@ an agent to trip over later. It holds no example feature.
 | --- | --- |
 | App | A landing page, sign-up, sign-in, sign-out, a signed-in home and an account page, inside an app shell (below) |
 | Design | `DESIGN.md`, theme tokens generated from it, light and dark, about fifteen shadcn/ui primitives, a style page |
-| Data | A `profiles` table with RLS, one query, one server action, generated types |
+| Data | A `profiles` table with RLS and a role (member or admin; the first person to sign up is the admin), the access-rule pattern for an admin, one query, one server action, generated types |
 | Agent | `AGENTS.md` with the routing table; OpenSpec; Superpowers' skills; Plumbwell's skills |
 | Tooling | The `plumbwell` command, lint, type-check, the RLS check, MCP configuration |
 | Method | `docs/conventions.md`, the first decision records, and a guide in each working directory (§7.6) |
@@ -681,9 +760,11 @@ point. Their first feature is the second change.
 
 **The library** is where everything else lives: DevOps and best practices, not components. An
 entry is one practice a growing app eventually needs. The first entries are the ones
-a sound foundation needs: continuous integration (the app's own checks on every push) · a
-secret scan · dependency updates and an audit · database backups and a restore drill · error
-tracking · a staging environment. Later: a designed public landing page (Hallmark) · uptime and cost alerts · a custom domain · rate
+a sound foundation needs, and the services that make an app real, built in the order people
+need them and released as each is ready: file uploads · an email service (needed at the
+first release) · teams and organisations · payments · dependency updates and an audit ·
+database backups and a restore drill · error tracking · AI features. Continuous integration,
+the secret scan and a staging address are in the skeleton, not the library. Later: a designed public landing page (Hallmark) · uptime and cost alerts · a custom domain · rate
 limiting · tests for the parts that matter.
 
 An entry is an Agent Skill, so any agent can use it and it can be installed on its own:
@@ -768,35 +849,58 @@ app outgrows.
 | FR-METH-009 | The checks run from Git hooks before a commit and before a push, in continuous integration and in the Vercel build. A failed check blocks | P0 | 1 |
 | FR-METH-010 | Hooks for each supported agent ship in a generated app by default. They call the same check commands and add no rule that exists nowhere else | P0 | 1 |
 
+### 7.7 Which files are whose
+
+Decided 4 December 2026, so that an improved rule or check can reach an app that already
+exists without touching the person's work.
+
+| Plumbwell owns | The person owns |
+| --- | --- |
+| Its own skills (`plumb-…`) and the pinned outside skills | Everything under `src` and `supabase` |
+| The rule catalogue's base set and the files built from it | Rules the app added, `DESIGN.md`, decision records, the app's specs and changes |
+| The checks, the Git hooks, the hooks for each agent, the continuous integration file | Anything the person or their agent wrote |
+| Marked sections of `AGENTS.md` and of the directory guides | The rest of those files |
+
+- Every file or section Plumbwell owns is marked as such and is never edited by hand; a check
+  fails if it was.
+- `plumbwell update` replaces only what is marked. It arrives as an OpenSpec change that says
+  in plain words what is new and why, and the person can refuse it.
+- A check may be bypassed only with the person's yes, given after the agent has said what is
+  being skipped and why; the bypass is written into the change. The secret scan and the
+  access-rule checks cannot be bypassed.
+
 ---
 
 ## 8. Provisioning in detail
 
 ### 8.1 Flow
 
-`plumbwell setup` is a resumable sequence. Each step checks whether it is already satisfied.
+`plumbwell setup` is a resumable sequence. Each step checks whether it is already satisfied,
+and each has a form that works in a cloud agent (a link to open, never a browser on the
+agent's machine).
 
-1. **Supabase auth.** `supabase login` (browser flow; `--no-browser` prints a link instead;
-   `--token` for environments with no browser).
-2. **Choose organization.** Use the only one; ask if several.
-3. **Create project.** `supabase projects create <name> --org-id … --region … --db-password …`
-   with a generated password. Where that password is kept is a spike (§12.4). Region
-   defaults to the nearest one.
-4. **Wait for readiness** with a progress message; typical wait is a minute or two.
-5. **Fetch keys**, write `.env.local`.
-6. **Link and migrate.** Apply the starter migration; generate types.
-7. **Vercel auth.** `vercel login`.
-8. **Create and link the Vercel project** (`vercel link --yes --project <name>`, with `--scope`
-   when the user has more than one team).
-9. **Sync env vars** to production, preview, and development.
-10. **Deploy.** Return the URL.
-11. **Set Supabase Auth URLs** (site URL and redirect allow-list) to the deployed domain and
-    `localhost`, or sign-in links will point at the wrong place.
-12. **Register MCP servers** (Phase 2).
+1. **GitHub.** An account if the person has none, a repository, the agent's access to it, and
+   the first push. Required: it is the off-machine copy of the code, where the checks run, and
+   what Vercel builds from.
+2. **Supabase sign-in.** `supabase login` (`--no-browser` prints a link; a token from the
+   agent's secret settings where there is no other way).
+3. **Choose organisation.** Use the only one; ask if several.
+4. **Create two projects**, development and production, after saying this uses both free
+   projects. Generated passwords; where they are kept is a spike (§12.4). Region defaults to
+   the nearest.
+5. **Wait for readiness** with a progress message.
+6. **Fetch keys** and write the settings for this machine or cloud agent.
+7. **Migrate.** Apply the starter migration to both; generate types from development.
+8. **Vercel sign-in**, then **create the project and connect it to the GitHub repository**.
+9. **Write settings per environment**: development keys for previews and staging, production
+   keys for production.
+10. **Staging and production.** The main branch deploys to the staging address; production
+    changes only on "ship it" (§8.4).
+11. **Deploy** both, and **set Supabase's sign-in addresses** on each project to match, or
+    sign-in links point at the wrong place. This is the classic "works locally, breaks live".
+12. **Connect the agent** to Supabase and Vercel (MCP), scoped to this app.
 
-Step 11 is easy to miss and is a classic "auth works locally, breaks in production" failure.
-
-### 8.2 Alternative: Vercel Marketplace (decision D1)
+### 8.2 Alternative: Vercel Marketplace
 
 Vercel's Marketplace can create the Supabase project *through* Vercel: one account instead of
 two, billing on the Vercel invoice, and env vars synced into the Vercel project automatically.
@@ -836,10 +940,14 @@ local database, because that needs Docker.
 | --- | --- |
 | On the person's machine, or in a cloud agent | Development |
 | A Vercel preview | Development |
+| The staging address (the main branch) | Development |
 | Vercel production | Production |
 
-- A migration is applied to development first. It reaches production as its own step, which
-  shows what will change and asks for a yes.
+- A migration is applied to development first. It reaches production only on "ship it"
+  (§4.3), which shows what will change and asks separately for anything that deletes data.
+- A merge to the main branch updates staging and nothing else. How staging and production are
+  kept apart on Vercel's free plan (a release branch, or promoting a staged deployment) is a
+  spike (§12.4).
 - Vercel's settings carry the development keys for previews and the production keys for
   production; `doctor` checks that neither is crossed.
 - **The cost:** the free plan allows two projects, so one app uses both. A person who wants a
@@ -884,23 +992,32 @@ of them has.
 Cells marked *(verify)* are spikes for Phase 1 (§12). Where an agent lacks skills support
 entirely, `AGENTS.md` carries a short index: "for X, read `.agents/skills/…/SKILL.md`".
 
-### 9.2 Local vs. cloud agents
+### 9.2 Cloud and local agents
 
-Cloud agents (Claude Code on the web, Codex cloud, background agents) run in a remote sandbox:
-no browser on that machine, often a restricted network, and a container that is thrown away.
+**Cloud first** (decided 4 December 2026). We expect most people to start in a cloud agent
+(Claude Code on the web, Codex cloud and the like): a remote machine with no browser, often a
+restricted network, thrown away after the session. Everything in set-up has a form that works
+there; the local form is the easier case.
 
-| Concern | Local agent | Cloud agent |
+| Concern | Cloud agent | Local agent |
 | --- | --- | --- |
-| Browser OAuth | Works | Does not work on the sandbox. Use print-a-link flows where the CLI supports them, otherwise access tokens supplied through the platform's own secret settings |
-| `.env.local` | Persists | Lost with the container. Pull from Vercel at session start (`vercel env pull`) |
-| First-time provisioning | Supported | **PROPOSED: not supported in v1.** Provision locally once; cloud agents then work on the linked repo |
+| Where the code is | A GitHub repository the agent was opened in. The assessment (§5.5) says whether it is the right one | A folder |
+| Signing in to a service | A link the person opens on their own device; where a command-line tool has no such flow, a token placed in the agent's secret settings | The browser opens |
+| A secret | The agent's own secret or environment settings, with steps for that agent | A hidden terminal prompt |
+| Settings on the machine | Lost with the machine; pulled again at the start of each session | Persist |
+| Network | The hosts set-up needs must be allowed; `doctor` names any that are blocked and where the person allows them | Open |
+| A browser for the rendered design checks | Often none; those checks are skipped and say so | Usually present |
 
-**Account-less first deploy.** In the first phase (decided 4 December 2026). Vercel supports `vercel deploy --temporary`: a live
-production URL with no login, which expires unless claimed. It is step 4 of journey 4.1,
-so the user sees their app on the internet before being asked to create anything. Caveats to
-design around: it is unavailable in CI and in already-linked directories, the claim link is a
-credential and must not be shown in shared contexts, and the app at that point has no database
-(the starter page must look intentional without one).
+What each cloud agent actually allows (link sign-ins, secret settings, network rules, Git
+access) is the largest unknown in the first phase and is the first spike (§12.4).
+
+**Account-less first deploy.** In the first phase. Vercel supports
+`vercel deploy --temporary`: a live address with no login, which expires unless claimed. It is
+step 5 of journey 4.1, so the person sees their app on the internet before being asked to
+create anything. Caveats to design around: it is unavailable in continuous integration and in
+directories already linked, the claim link is a credential and must not be shown in shared
+contexts, and the app at that point has no database (the first page must look intentional
+without one). Whether it works from each cloud agent is part of the first spike.
 
 ### 9.3 Operating systems
 
@@ -927,7 +1044,7 @@ it can be updated without changing skills.
 | Auth redirect goes to `localhost` in production | `doctor` checks Auth URL config | Fix automatically; explain in one sentence |
 | Table without RLS | RLS audit | Block the build step; propose policies in the change |
 | Port in use, stale `node_modules`, Node too old | Prerequisite and dev-server checks | Specific fix, never a raw trace |
-| Hosting plan limits or terms relevant to launch | `plumb-launch` | Plain-English summary with links to the current pricing pages |
+| Hosting plan limits or terms relevant to launch | The first "ship it" | Plain-English summary with links to the current pricing pages |
 
 Limits and prices change. The catalog stores the link and the detection pattern, and quotes
 numbers only where the source page is cited in §15.
@@ -986,7 +1103,8 @@ Instructions are advisory; models sometimes ignore them. Defense in depth:
 
 | Metric | Target (v1) | How measured |
 | --- | --- | --- |
-| Time from first command to deployed URL, user with no accounts | Median under 15 min | Moderated tests |
+| Time from the pasted line to the app live at a temporary address | Median under 5 min | Moderated tests |
+| Time from the pasted line to fully set up, person with no accounts | Median under 30 min | Moderated tests |
 | Setup completion rate (scaffold started → `doctor` all green) | Over 70% | Moderated tests and what people report |
 | Human actions in the zero-to-deployed journey | At most 8 clicks, 0 file edits | Scripted walkthrough |
 | Generated tables with RLS and policies | 100% | Eval suite |
@@ -1027,6 +1145,9 @@ running it against real agents and grading the transcript and the resulting repo
 
 ### 12.4 Spikes (answer before or during Phase 1)
 
+0. **Cloud agents, first.** In each supported cloud agent: can the Supabase, Vercel and GitHub
+   tools sign in by a link; how a secret is placed and read; which hosts must be allowed; can
+   the temporary deployment be made; can the agent open and merge a pull request.
 1. Skill discovery paths, invocation syntax, and hook support in Codex CLI and Cursor.
 2. Can the Vercel Marketplace create a Supabase project entirely from the CLI?
 3. Which login flows complete when the CLI is launched by an agent rather than a human shell,
@@ -1043,6 +1164,8 @@ running it against real agents and grading the transcript and the resulting repo
 11. Which of Impeccable's rules block and which advise, and does the rendered scan work in
     each agent's cloud environment?
 12. shadcn's own MCP server and skills: what they do, and whether they join the pinned set.
+13. Staging and production on Vercel's free plan: a release branch or a promoted deployment,
+    and what "undo" can reach back to.
 
 ---
 
@@ -1060,46 +1183,57 @@ The codes D1 to D12 used above are the question numbers in those files.
 
 ## 14. Roadmap
 
-### Phase 1 — MVP: zero to deployed
+### Phase 1: from a pasted line to a shipped change
 
-**Scope:** `create-plumbwell` · template with auth and starter schema · `plumbwell setup`,
-`doctor`, `secret set`, `env sync` · `AGENTS.md` with the routing table · OpenSpec initialised
-and Superpowers' skills pinned · `plumb-concierge` and `plumb-status` skills ·
-error catalog v1 · Claude Code as the reference agent, Codex and Cursor working via `AGENTS.md`.
-
-**Exit criteria:**
-
-- Journey 4.1 completes on macOS, Windows, and Linux from a machine with no accounts.
-- Five people matching the primary persona complete it unaided; median under 15 minutes.
-- Nightly provisioning test green for two consecutive weeks.
-- No secret appears in any transcript, log, or commit in the eval suite.
-
-### Phase 2 — Plan, build, and self-heal
-
-**Scope:** MCP auto-wiring · RLS audit · debug loop · the review checklist ·
-`plumbwell update` · full skill support in Codex and Cursor.
+**Scope:** `create-plumbwell` with the assessment · the template: app shell, sign-in, the
+admin role, `DESIGN.md` and the design system · the temporary deploy · `plumbwell setup` for
+GitHub, two Supabase projects and Vercel, from a cloud agent or a local machine · `doctor`,
+`secret set`, settings per environment · the agent connected to both services · `AGENTS.md`
+with the routing table, the guides, OpenSpec and Superpowers' skills pinned · the rule
+catalogue, the checks and their fix messages, Git hooks, continuous integration, the Vercel
+build check, hooks for each agent · the design checks · merge when green, "ship it" and undo
+· the set-up change · `plumb-concierge`, `plumb-status`, `plumb-ui` · the error catalogue.
 
 **Exit criteria:**
 
-- Ten reference feature prompts each produce: an approved OpenSpec change, a migration with
-  RLS, passing checks, a preview URL and an archived change, on all three agents, with no
-  command typed by the user.
-- Injected build and database faults are resolved without human help in over 80% of runs.
+- Journey 4.1 completes from a cloud agent and from macOS, Windows and Linux, starting with
+  no accounts.
+- Five people matching the primary persona complete it unaided: live at a temporary address
+  in under 5 minutes, fully set up in under 30 (median).
+- Journeys 4.2 and 4.3 complete for three reference features with no command typed by the
+  person, in each supported agent.
+- No secret appears in any transcript, log or commit in those runs.
 
-### Phase 3 — Connect and launch
+These are checked by walking through them, while testing is light (root guide, "Testing, for
+now"). A scheduled provisioning test and an evaluation suite come when the owner says so.
 
-**Scope:** `plumb-connect` for Stripe, Resend, an upload provider, and an AI provider, including
-webhook setup · `plumb-launch` with the production split and custom domain.
+### Phase 2: keeping an app healthy
+
+**Scope:** `plumbwell update` · the debug loop for build and database faults · the review
+before a deploy · the rendered design checks wherever a browser exists · full skill and hook
+support in every supported agent.
 
 **Exit criteria:**
 
-- Each service goes from request to a verified working call with at most three human actions.
-- `plumb-launch` produces a separate production database with data-safe migration steps.
+- Ten reference feature prompts each end in an archived change on staging, in every supported
+  agent, with no command typed by the person.
+- An app made with one version of Plumbwell takes an update without any of the person's files
+  changing.
+
+### The library, alongside both phases
+
+Not a phase: entries are built in the order people need them and released as each is ready.
+File uploads and an email service first, then teams and organisations, payments, backups and
+a restore drill, dependency updates, error tracking, AI features, a custom domain, a designed
+public landing page (Hallmark).
+
+**For each entry:** from the request to a verified working call with at most three things the
+person must do.
 
 ### Later
 
-Supabase branching for previews · team onboarding flows · more templates · cloud-agent
-first-run · an optional web page that generates the one-line start command.
+Supabase branching for previews · team onboarding flows · more templates · an optional web
+page that generates the one-line start command or creates the repository for the person.
 
 ---
 

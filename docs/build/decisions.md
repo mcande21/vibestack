@@ -52,6 +52,20 @@ owner had not ruled; the owner can overturn any of those.
 | 4 Dec 2026 | D11: the licence is decided later. The repository stays private and nothing is published until then | Root guide |
 | 4 Dec 2026 | D12: a generated app uses npm | Template |
 | 4 Dec 2026 | **The product is named Plumbwell**, locked for now. It was VibeStack. Reasons: `vibestack` and `create-vibe-stack` are taken on npm, every domain for the old name is registered, and "vibe" tells the people we want (non-technical people building real software, not marketing sites) that this is for throwaway work. Domains, the npm name, the GitHub repository's name and a trademark check are the owner's to do later | Everything |
+| 4 Dec 2026 | GitHub is required, and set-up walks the person through all of it: an account, a repository, the agent's access and Vercel's connection | Spec 4.1, 8.1; FR-SCAF-009 |
+| 4 Dec 2026 | The agent merges a change's pull request when every check is green, without asking. A merge updates a staging address on the development database and never what real users see | Spec 4.2; FR-SHIP-001 |
+| 4 Dec 2026 | Going live is a separate "ship it" that the person says: the agent shows what will change, applies the database changes to production and puts the staged version live | Spec 4.3; FR-SHIP-002 |
+| 4 Dec 2026 | Undo puts the previous version of the app back live; the database is not reversed, and data is fixed by a new change | Spec 4.3; FR-SHIP-003 |
+| 4 Dec 2026 | Cloud first. We bet a person opens their agent in whatever repository is to hand without thinking about it, so the agent's first job is to assess where it is and choose the path. Set-up is designed for a cloud agent, with the local machine as the easier case. This replaces "first-time set-up on a local machine only" | Spec 4.1, 5.5, 9.2; FR-SCAF-013, FR-SCAF-014 |
+| 4 Dec 2026 | In a cloud agent a secret goes into the agent's own secret settings, and sign-ins use links. The hidden terminal prompt remains the way on a local machine; chat paste is the disclosed last resort in both | Spec 6.3; decision record 0010 |
+| 4 Dec 2026 | The first session is reward first: assess, scaffold, the look, a temporary live address, and only then the accounts | Spec 4.1 |
+| 4 Dec 2026 | Two time targets: live at a temporary address in under 5 minutes, fully set up in under 30. This replaces 15 minutes | Spec 3.1, 12.1 |
+| 4 Dec 2026 | Supabase's test email is dealt with at the first "ship it": `doctor` warns, and the concierge offers the email entry | Spec 4.3; FR-SHIP-004 |
+| 4 Dec 2026 | The skeleton has a role on each profile (member or admin) and the access-rule pattern for it. Teams and organisations are a library entry | Spec 7.5 |
+| 4 Dec 2026 | Payments, file uploads, email and AI features are library entries built in the order people need them and released as each is ready. This replaces "phase 3" | Spec 7.5, 14 |
+| 4 Dec 2026 | Plumbwell owns a marked set of files in an app (its skills, the base rules, the checks and hooks, marked sections of the guides) and `plumbwell update` replaces only those, as an OpenSpec change the person can refuse | Spec 7.7; FR-SCAF-012 |
+| 4 Dec 2026 | A check is bypassed only with the person's yes, after the agent has said what is skipped and why, and the bypass is written into the change. The secret scan and the access-rule checks cannot be bypassed | Spec 7.7 |
+| 4 Dec 2026 | How long an agent keeps trying to pass a check is left to the agent; there is no fixed limit | Spec 4.2 |
 
 ## Agent's calls
 
@@ -71,3 +85,6 @@ owner had not ruled; the owner can overturn any of those.
 | 4 Dec 2026 | Which database do previews use, now that there are two | Development. Production is used only by Vercel's production deployment | A preview is unfinished work and must not touch real data | Spec 8.4 |
 | 4 Dec 2026 | What the renaming changes besides the product's name | The commands are `create-plumbwell` and `plumbwell`; the in-app package is `plumbwell`, unscoped, since the name is free; the app's folder is `.plumbwell`; Plumbwell's own skills are prefixed `plumb-`. Research notes were renamed too, except where they state a fact about the old name | One name everywhere, so nothing has to be translated | Everything |
 | 4 Dec 2026 | A known weakness of the name | Plumbing businesses in several countries use "Plumbwell", and a maker of plumbing fittings has a United States trademark filing for it, for pipe goods and not software. No software product was found using it. Not legal advice; to check before any release | So the owner decides with the facts in view | `docs/build/open-questions.md` |
+| 4 Dec 2026 | Who is an app's first admin | The first person to sign up | Someone must be, and at that moment there is only the owner | Spec 7.5 |
+| 4 Dec 2026 | What the staging address is | The main branch's deployment, on the development database. How it is kept apart from production on Vercel's free plan is a spike | "Merge when green" needs somewhere safe to land | Spec 8.4, 12.4 |
+| 4 Dec 2026 | Exit criteria while testing is light | Walked through by hand; the scheduled provisioning test and the evaluation suite wait for the owner | The specification asked for suites the repository's testing rule defers | Spec 14 |
