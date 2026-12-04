@@ -26,11 +26,11 @@ owner had not ruled; the owner can overturn any of those.
 | 4 Dec 2026 | The building method is written down where agents read it: decision records, a conventions document (naming, coding, backend for the frontend, DevOps and architecture conventions), named in the guides. The aim is enterprise building methods carried by tools, skills and well-placed files | `docs/conventions.md`, `docs/decisions/`, spec 7.6 |
 | 4 Dec 2026 | A generated app has a guide in every working directory, and the guides check, from the first day. Settles D19 | Spec 7.6, FR-METH-003 |
 | 4 Dec 2026 | Research what good foundational conventions are for this use case before fixing them, and consider a stored list of conventions an agent draws on to build an app's rule set | `docs/research/` |
-| 4 Dec 2026 | It blocks. Every failure carries a message written for the agent: what is wrong, where, and the exact fix, so the agent fixes it and runs the check again. A warning is ignored; a block with a clear fix is corrected in one more turn | `docs/research/hooks.md`; the check commands |
-| 4 Dec 2026 | Yes. A deploy must not carry what a commit would have refused | `docs/research/hooks.md` |
-| 4 Dec 2026 | No, they are proactive: shipped in the generated app by default. They still only call the same check commands, never a rule that exists nowhere else. Earlier feedback for whichever agent the person uses, without asking them | Decision record 0001; `docs/research/hooks.md` |
-| 4 Dec 2026 | Strict: the commit is blocked. A flag bypasses it for a small fix. The method holds by default and the short path stays open | FR-FLOW-004 |
-| 4 Dec 2026 | Yes. It is the one rule with no full agent-neutral equivalent | Spec 11.1 |
+| 4 Dec 2026 | A failed check blocks the commit; it does not only warn. Every failure carries a message written for the agent: what is wrong, where, and the exact fix, so the agent fixes it and runs the check again. A warning is ignored; a block with a clear fix is corrected in one more turn | `docs/research/hooks.md`; the check commands |
+| 4 Dec 2026 | The checks also run in the Vercel build. A deploy must not carry what a commit would have refused | `docs/research/hooks.md` |
+| 4 Dec 2026 | The agent adapters (hooks for one agent) are proactive: shipped in the generated app by default. They still only call the same check commands, never a rule that exists nowhere else. Earlier feedback for whichever agent the person uses, without asking them | Decision record 0001; `docs/research/hooks.md` |
+| 4 Dec 2026 | "No code without an open change" is strict: the commit is blocked. A flag bypasses it for a small fix. The method holds by default and the short path stays open | FR-FLOW-004 |
+| 4 Dec 2026 | The destructive-command guard is in the first phase. It is the one rule with no full agent-neutral equivalent | Spec 11.1 |
 
 ## Agent's calls
 
