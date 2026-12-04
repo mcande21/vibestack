@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Version** | 0.4.0 (draft for review) |
+| **Version** | 0.5.0 (draft for review) |
 | **Supersedes** | 0.2.0 and 0.1.0 (see git history) |
 | **Last updated** | 2026-12-04 |
 | **Status** | Decisions marked **PROPOSED** are recommendations awaiting the owner (§13). Nothing is built yet. |
@@ -75,6 +75,18 @@ Owner's decisions of 4 December 2026 (`docs/build/decisions.md`).
    best-practice entries a person can add when they need one (§7.5).
 4. **The person sees a little of OpenSpec, as teaching.** The agent shows a short summary and
    says where the plan is kept and why, without requiring them to read it (§6.4).
+
+### What changed in 0.5.0
+
+Owner's decisions of 4 December 2026.
+
+1. **A generated app's first OpenSpec change is its own set-up**: accounts, Supabase, Vercel,
+   the first deploy. The person learns the method on work they need done anyway (§7.5).
+2. **The method ships as files**: a conventions document, decision records and directory
+   guides in every generated app, pointed to from `AGENTS.md` and held by checks (§7.6).
+3. **No agent plugin in the first phase.** Agent-neutral from the start.
+4. The library's first entries are the ones a sound foundation needs; all of Superpowers'
+   skills are installed; a library entry is fetched with the `skills` installer.
 
 ---
 
@@ -498,7 +510,7 @@ Rules are only as good as their enforcement. Each has a mechanism beyond prose.
 | Every table has RLS enabled and at least one policy | RLS audit script in `vibe-build` and CI |
 | The secret key is used only in `lib/supabase/admin.ts`, which is server-only | `server-only` import + lint rule restricting the import path |
 | No secret under a `NEXT_PUBLIC_` name | `lib/env.ts` schema + `doctor` |
-| Reads go through `server/queries`, writes through `server/actions`, inputs validated with a schema | Lint rule banning Supabase client imports elsewhere |
+| The browser never talks to the database: reads go through `server/queries`, writes through `server/actions`, inputs validated with a schema (§7.6, FR-METH-004) | A boundary check: browser code may import only the sign-in client |
 | UI uses `components/ui` primitives and theme tokens; no raw hex colors | Lint rule + `vibe-ui` skill |
 | No new dependency without saying why | `AGENTS.md` |
 
@@ -527,13 +539,35 @@ an agent to trip over later. It holds no example feature.
 | Data | A `profiles` table with RLS, one query, one server action, generated types |
 | Agent | `AGENTS.md` with the routing table; OpenSpec; Superpowers' skills; VibeStack's skills |
 | Tooling | The `vibestack` command, lint, type-check, the RLS check, MCP configuration |
-| Record | `openspec/specs/` already describing accounts and profiles, so the first feature is an ordinary change |
+| Method | `docs/conventions.md`, the first decision records, and a guide in each working directory (§7.6) |
+| Record | One open change, `set-up-project`, already written and waiting (below) |
+
+**Set-up is the first change.** A new app arrives with one OpenSpec change already proposed:
+getting the whole system running. Its tasks are the set-up steps, in order:
+
+1. Create a Supabase account and sign in.
+2. Create the database project and wait for it to be ready.
+3. Write the app's settings on this machine.
+4. Apply the first migration and check the access rules.
+5. Create a Vercel account and sign in.
+6. Create and link the Vercel project; copy the settings there.
+7. Deploy, and point sign-in at the deployed address.
+8. Connect the agent to Supabase and Vercel (MCP).
+9. Sign up in the live app as the first user.
+
+Each task is one `vibestack` command or one concierge step, and is ticked from what `doctor`
+finds, not from memory. The proposal says in plain words what each service is for and what it
+costs. When the last task is done the agent archives the change, and `openspec/specs/` then
+holds the app's first capabilities: how it is hosted and configured, and how accounts work.
+The person has now seen a whole change, from proposal to archive, on work with an obvious
+point. Their first feature is the second change.
 
 **The library** is where everything else lives: DevOps and best practices, not components. An
-entry is one practice a growing app eventually needs. Candidates: continuous integration ·
-a staging environment · database backups and a restore drill · error tracking · uptime and
-cost alerts · a secret scan · dependency updates · a custom domain · rate limiting · tests for
-the parts that matter.
+entry is one practice a growing app eventually needs. The first entries are the ones
+a sound foundation needs: continuous integration (the app's own checks on every push) · a
+secret scan · dependency updates and an audit · database backups and a restore drill · error
+tracking · a staging environment. Later: uptime and cost alerts · a custom domain · rate
+limiting · tests for the parts that matter.
 
 An entry is an Agent Skill, so any agent can use it and it can be installed on its own:
 
@@ -544,7 +578,58 @@ An entry is an Agent Skill, so any agent can use it and it can be installed on i
 
 Entries are not installed into a new app. `AGENTS.md` tells the agent the library exists and
 how to look in it; `doctor` may suggest one when it sees the need (a deployed app with no
-backups). How entries are named, versioned and fetched is open (`docs/build/open-questions.md`).
+backups). An entry is fetched from the VibeStack repository with the `skills` installer and
+recorded in `skills-lock.json` like any other outside skill.
+
+### 7.6 The method a generated app carries
+
+A person building with an agent has no senior engineer to keep the work in order. VibeStack
+puts that discipline in files the agent reads at the start of every session, and in checks
+that hold it to them. Skills are loaded only when they match a task; a convention has to hold
+all the time, so it lives in documents `AGENTS.md` points to.
+
+| File in the app | What it holds | How the agent is held to it |
+| --- | --- | --- |
+| `AGENTS.md` | What applies everywhere, the routing table, the rules that do not bend, and where to look | Read at the start of every session |
+| `docs/conventions.md` | How things are named, shaped and changed | Named in every guide; lint rules and checks where a rule can be checked |
+| `docs/decisions/` | One record per costly choice, with its reasons | The agent reads the list before planning, and adds a record when a change makes such a choice |
+| A guide in each working directory | What the directory is for, its layout, its rules, how to test there | `vibestack guides check`, the same check this repository uses |
+
+**What the conventions cover.** The template's document is written with the template; these
+are its sections.
+
+| Area | The rule, in short |
+| --- | --- |
+| Names | One rule each for files, components, functions, tables and columns, settings, routes, changes |
+| Where code goes | By feature, not by kind; a fixed place for reads, writes, shared UI and helpers |
+| Backend for the frontend | The browser never talks to the database. Screens ask the app's own server, which checks who is asking, validates the request and answers in one shape. Row Level Security stays on as the second lock |
+| The server boundary | Every write is validated; every answer and every error has one shape; secrets are read in one server-only place |
+| Database changes | Only through migration files; add first, remove later; a new table arrives with its access rules; destructive SQL needs a yes |
+| Environments | Which address and which database each of local, preview and production uses, and what may run where |
+| Outside services | Each behind one small interface; a missing key means "not configured", never invented data |
+| Errors and logs | One way to report an error; nothing personal and no secret in a log |
+| Dependencies | Exact versions; a library is added by the change that needs it, with a reason |
+| Git | One change, one branch, one pull request; what a commit message says |
+| Testing | What is tested now and what is deferred, stated plainly |
+
+**The first decision records** arrive written: why this stack; why the browser reaches data
+only through the server; why changes go through OpenSpec; why one database until launch. Each
+gives the reason in a few plain paragraphs, so the person can read why their app is built the
+way it is.
+
+**Growing with the app.** When a change adds a working directory, it adds that directory's
+guide. When a change makes a costly choice, it adds a record. When a library entry brings a
+new practice, it adds its section to the conventions. The method is not a fixed document the
+app outgrows.
+
+| ID | Requirement | Pri | Phase |
+| --- | --- | --- | --- |
+| FR-METH-001 | A generated app has `docs/conventions.md` covering the areas above, and every guide in the app sends the agent to it | P0 | 1 |
+| FR-METH-002 | A generated app has `docs/decisions/` with its first records and a format; the agent adds a record when a change makes a choice that is costly to reverse | P0 | 1 |
+| FR-METH-003 | Every working directory in a generated app has a guide, and `vibestack guides check` fails when a guide is missing, incomplete or names something that does not exist | P1 | 1 |
+| FR-METH-004 | The browser in a generated app reaches data only through the app's server, and a check fails when browser code imports a database client or names a database address | P0 | 1 |
+| FR-METH-005 | A generated app's first OpenSpec change is its own set-up, with tasks ticked from `doctor` | P0 | 1 |
+| FR-METH-006 | A library entry that brings a new practice adds its section to the app's conventions | P1 | 2 |
 
 ---
 

@@ -20,7 +20,9 @@ product specification cites (D1 to D12); D8 is answered and listed for the recor
 | D12 | Which package manager does a generated app use? | npm arrives with Node; pnpm is one more thing to install | npm |
 | D13 | *Answered 4 Dec 2026.* How does a person start? | | Any agent: a line pasted into it runs `npx create-vibestack`. A plugin per agent is an optional wrapper |
 | D14 | *Partly answered 4 Dec 2026.* What does the skeleton contain? | | No example feature; the table in the product specification, 7.5. The exact list of primitives and pages is still to agree |
-| D15 | How is a library entry fetched into an app: from this repository with the `skills` installer, from npm with the `vibestack` command, or both? | Decides how entries are versioned and whether the library can be used without VibeStack | The `skills` installer, from this repository |
-| D16 | Which library entries come first? | They set the pattern for the rest | Continuous integration, a secret scan, database backups |
-| D17 | Which of Superpowers' skills are installed: all of them, or the ones the routing table names? | All is simpler and matches what `using-superpowers` expects; fewer is less for an agent to load | All of them |
-| D18 | Which agents get a plugin wrapper first? | Each is a format to keep working | Claude Code only, after the agent-neutral path works |
+| D15 | *Answered 4 Dec 2026.* How is a library entry fetched? | | The `skills` installer, from this repository |
+| D16 | *Answered 4 Dec 2026.* Which library entries come first? | | The basics of a good foundation: continuous integration, a secret scan, dependency updates, database backups, error tracking, a staging environment |
+| D17 | *Answered 4 Dec 2026.* Which Superpowers skills? | | All of them |
+| D18 | *Answered 4 Dec 2026.* Which agent gets a plugin first? | | None. Agent-neutral from the start |
+| D19 | Do generated apps get a guide in every working directory and the guides check from the first day, or only when the app grows past a certain size? | It is the heaviest part of the method for a small app | From the first day, with short guides |
+| D20 | Is "the browser never talks to the database" absolute in a generated app, or may the browser read public data directly under Row Level Security? | The strict rule is simpler to check and matches WildSignal; the loose one is how most Supabase tutorials work, so agents will drift towards it | Absolute. This also settles D3 if accepted |

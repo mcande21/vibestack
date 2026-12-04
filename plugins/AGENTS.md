@@ -2,7 +2,7 @@
 
 ## What this directory is for
 
-Optional wrappers, one per agent that has a plugin system, so that "install VibeStack" works where a person expects it. A wrapper holds a start command and the concierge skill, and declares Superpowers as a dependency where the agent's format allows. Nothing is here yet, and none is built before the agent-neutral path works.
+Optional wrappers, one per agent that has a plugin system, so that "install VibeStack" works where a person expects it. A wrapper holds a start command and the concierge skill, and declares Superpowers as a dependency where the agent's format allows. Nothing is here yet, and none is planned for the first phase: VibeStack is agent-neutral from the start (decision record 0001).
 
 ## Layout
 
@@ -11,6 +11,8 @@ Optional wrappers, one per agent that has a plugin system, so that "install Vibe
 
 ## Before you work here
 
+- `docs/conventions.md`: the names, the shape of the code and the habits that apply everywhere.
+- `docs/decisions/README.md`: record 0001.
 - `docs/spec/01-product-specification.md`, sections 5.1 and 9.1.
 - `docs/build/decisions.md`: the owner's ruling that VibeStack works with any agent and uses published protocols.
 - The agent's current plugin documentation. Plugin formats change often.

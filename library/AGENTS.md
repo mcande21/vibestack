@@ -11,6 +11,8 @@ The VibeStack library: DevOps and best practices a growing app eventually needs,
 
 ## Before you work here
 
+- `docs/conventions.md`: the names, the shape of the code and the habits that apply everywhere.
+- `docs/decisions/README.md`: records 0001 and 0006.
 - `docs/spec/01-product-specification.md`, section 7.5, and section 6.4 for how anything a person reads is worded.
 - `docs/build/open-questions.md`, rows D15 and D16: how an entry is fetched, and which come first.
 

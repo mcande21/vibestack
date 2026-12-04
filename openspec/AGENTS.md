@@ -14,6 +14,8 @@ Planned and finished work, in OpenSpec 2.2. A change folder says what to build a
 
 ## Before you work here
 
+- `docs/conventions.md`: the names, the shape of the code and the habits that apply everywhere.
+- `docs/decisions/README.md`: record 0002.
 - `openspec/config.yaml`: read its `context` and `rules` before writing any artifact.
 - `docs/build/build-plan.md`: the draft list of changes and what each needs.
 - `docs/build/decisions.md` and `docs/build/open-questions.md`.

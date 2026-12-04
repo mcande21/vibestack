@@ -5,6 +5,7 @@ VibeStack gives a non-technical builder a production-ready Next.js, Supabase and
 ## State of the repository
 
 - `docs/spec/01-product-specification.md` is the product specification. It is the source of intent. `docs/build/decisions.md` overrides it where they differ.
+- `docs/conventions.md` is how everything here is named, shaped and built. `docs/decisions/README.md` lists the decision records behind it. Read both before you plan; every directory guide sends you to them.
 - `openspec/` holds planned and completed work. See `openspec/README.md`.
 - Nothing in the specification is built yet. `packages/create-vibestack` answers `--help` and `--version`; `templates/default` is a placeholder. `README.md` lists what is installed.
 - The owner's WildSignal repository is the model for how this one is organised. It is a separate product; do not copy product code from it.
@@ -12,10 +13,11 @@ VibeStack gives a non-technical builder a production-ready Next.js, Supabase and
 ## How work is done here
 
 1. Work starts from an OpenSpec change in `openspec/changes/`. If none covers the task, propose one first (`/openspec-propose`) and wait for the owner's "go" before writing code. `docs/build/build-plan.md` is the draft list of changes.
-2. A change cites the requirement IDs or the section of the specification it comes from. If the specification does not support what you are about to build, stop and ask.
-3. Build the tasks in order (`/openspec-apply-change`). Tick each task as soon as it is done.
-4. Before you say work is finished, run `pnpm check` (lint, type-check, unit tests, guides check, OpenSpec validation, build) and report what you ran and what happened.
-5. An open question is not a reason to stop: use the default in `docs/build/open-questions.md`, say that you did, and carry on. Stop only where the answer cannot be undone cheaply.
+2. A change follows `docs/conventions.md`. A choice that is costly to reverse gets a decision record in `docs/decisions/` in the same pull request; a smaller ruling gets a row in `docs/build/decisions.md`.
+3. A change cites the requirement IDs or the section of the specification it comes from. If the specification does not support what you are about to build, stop and ask.
+4. Build the tasks in order (`/openspec-apply-change`). Tick each task as soon as it is done.
+5. Before you say work is finished, run `pnpm check` (lint, type-check, unit tests, guides check, OpenSpec validation, build) and report what you ran and what happened.
+6. An open question is not a reason to stop: use the default in `docs/build/open-questions.md`, say that you did, and carry on. Stop only where the answer cannot be undone cheaply.
 
 Editing documents under `docs`, the guides, or repository set-up at the owner's direct request does not need a change.
 
@@ -23,7 +25,7 @@ Editing documents under `docs`, the guides, or repository set-up at the owner's 
 
 Every working directory has an `AGENTS.md` (with a one-line `CLAUDE.md` beside it that imports it). A guide says what the directory is for, how it is laid out, what to read and which skills to load, its conventions, how to test there, and how it connects to the rest. Read the guide of every directory you will edit before you plan.
 
-One rule lives in one guide; the others refer to it. Rules that apply everywhere are in this file. `pnpm guides:check` (part of `pnpm check`) fails when a working directory has no guide, a guide lacks one of its seven sections, names a path or skill that does not exist, is missing from this table, or is longer than 150 lines (this file: 220).
+One rule lives in one guide; the others refer to it. Rules that apply everywhere are in this file. `pnpm guides:check` (part of `pnpm check`) fails when a working directory has no guide, a guide lacks one of its seven sections, names a path or skill that does not exist, does not send its reader to `docs/conventions.md`, is missing from this table, or is longer than 150 lines (this file: 220).
 
 | Guide | Read it when |
 |---|---|
@@ -107,7 +109,9 @@ OpenSpec says what to build and records what was built. Superpowers is how a ses
 | What is the product and who is it for? | `docs/spec/01-product-specification.md`, sections 1 and 2 |
 | What must it do? | Section 6 of the same document |
 | What is in a generated app? | Section 7 |
-| What was decided, and why? | `docs/build/decisions.md` |
+| How are things named and shaped? | `docs/conventions.md` |
+| Why is it built this way? | `docs/decisions/README.md` |
+| What was ruled during the build? | `docs/build/decisions.md` |
 | What is undecided? | `docs/build/open-questions.md` |
 | What gets built, in what order? | `docs/build/build-plan.md` |
 | How do I work in a directory? | Its `AGENTS.md` ("Directory guides", above) |

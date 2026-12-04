@@ -12,6 +12,8 @@ Repository scripts that are not part of any package. Today that is one: the guid
 
 ## Before you work here
 
+- `docs/conventions.md`: the names, the shape of the code and the habits that apply everywhere.
+- `docs/decisions/README.md`: record 0005.
 - The root guide's "Directory guides", for what the check enforces.
 - The header of `scripts/guides/rules.mjs`.
 

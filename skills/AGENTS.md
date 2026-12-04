@@ -11,6 +11,8 @@ VibeStack's own skills, written once. Each is an Agent Skill that ships to a per
 
 ## Before you work here
 
+- `docs/conventions.md`: the names, the shape of the code and the habits that apply everywhere.
+- `docs/decisions/README.md`: records 0001, 0002 and 0003.
 - `docs/spec/01-product-specification.md`, sections 6.3 and 6.4 (what the concierge does and how it speaks) and 7.2 (what is left to the vendors' skills).
 - The Agent Skills specification at agentskills.io, for the format. The limits VibeStack relies on are in the specification's section 7.1.
 

@@ -13,6 +13,7 @@ import {
   checkLength,
   checkParentSections,
   checkPaths,
+  checkReading,
   checkSkills,
   compareGuides,
   GUIDE_LIMIT,
@@ -92,6 +93,7 @@ for (const dir of onDisk) {
   problems.push(...checkCompanion(guide, read(`${dir}/CLAUDE.md`)));
   problems.push(...checkHeadings(guide, dir, text));
   problems.push(...checkLength(guide, text, GUIDE_LIMIT));
+  problems.push(...checkReading(guide, text));
   problems.push(...checkPaths(guide, dir, text, listing));
   problems.push(...checkSkills(guide, text, listing));
   problems.push(...checkCommands(guide, text, scripts));

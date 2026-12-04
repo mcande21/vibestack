@@ -22,7 +22,8 @@ In the order they can be built. A change lower down needs the ones above it that
 | `add-concierge` | The `vibe-concierge` skill, the voice rules, account steps | FR-CONC-001, FR-CONC-007 | `add-doctor` |
 | `add-secret-capture` | `vibestack secret set` and the chat-paste fallback | FR-CONC-002, FR-CONC-003 | `add-runtime-cli` |
 | `add-error-catalogue` | Known limits and failures turned into a link and steps; paused-project recovery | FR-CONC-005, FR-CONC-006 | `add-concierge` |
-| `add-first-library-entries` | The library's shape and its first entries | Spec 7.5 | `add-workflow-layer` |
-| `add-claude-code-plugin` | The optional wrapper: a start command, the concierge, Superpowers as a dependency | Spec 5.1 | `add-concierge` |
+| `add-method-to-template` | The template's conventions document, its first decision records, its directory guides and their check, the browser-and-server boundary check | FR-METH-001 to FR-METH-004 | `add-agent-guides-to-template` |
+| `add-set-up-change` | The `set-up-project` change a new app arrives with, its tasks tied to `doctor` | FR-METH-005 | `add-workflow-layer`, `add-doctor`, `add-provisioning` |
+| `add-first-library-entries` | The library's shape and the foundation entries | Spec 7.5 | `add-workflow-layer` |
 
 Phases 2 and 3 are in the product specification, section 14, and are not broken down yet.

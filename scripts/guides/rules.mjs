@@ -68,6 +68,17 @@ export function checkLength(guide, text, limit) {
   return n > limit ? [{ guide, problem: `is ${n} lines long; the limit is ${limit}` }] : [];
 }
 
+/** What every directory guide must send its reader to, under "Before you work here". */
+export const REQUIRED_READING = ["docs/conventions.md"];
+
+/** A directory guide names each required document in its "Before you work here" section. */
+export function checkReading(guide, text, required = REQUIRED_READING) {
+  const body = section(text, "Before you work here") ?? "";
+  return required
+    .filter((path) => !body.includes(path))
+    .map((path) => ({ guide, problem: `does not name ${path} under "Before you work here"` }));
+}
+
 /** Lines with a flag for whether each sits inside a fenced code block (the fence lines count as inside). */
 function classifyLines(text) {
   let fenced = false;

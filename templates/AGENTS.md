@@ -11,6 +11,8 @@ The app a person receives. `create-vibestack` copies `templates/default` into a 
 
 ## Before you work here
 
+- `docs/conventions.md`: the names, the shape of the code and the habits that apply everywhere.
+- `docs/decisions/README.md`: records 0001, 0002 and 0006.
 - `docs/spec/01-product-specification.md`, sections 6 (what the agent in a generated app must do) and 7 (what the app contains and the rules it enforces).
 - `docs/build/open-questions.md`: several rows (the data layer, the package manager, the skeleton's contents) decide what goes here.
 

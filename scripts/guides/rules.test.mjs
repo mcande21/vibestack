@@ -7,6 +7,7 @@ import {
   checkLength,
   checkParentSections,
   checkPaths,
+  checkReading,
   checkSkills,
   cleanWord,
   codeWords,
@@ -416,5 +417,20 @@ describe("commands: --filter=<package>", () => {
         { pkg: "@vibestack/x", script: "typecheck" },
       ],
     );
+  });
+});
+
+describe("checkReading", () => {
+  const withReading =
+    "# x\n\n## Before you work here\n\n- `docs/conventions.md`\n\n## Conventions\n";
+  const without =
+    "# x\n\n## Before you work here\n\n- nothing\n\n## Conventions\n`docs/conventions.md`\n";
+  it("passes a guide that names the conventions before the work", () => {
+    expect(checkReading("a/AGENTS.md", withReading)).toEqual([]);
+  });
+  it("fails a guide that names them only elsewhere", () => {
+    expect(checkReading("a/AGENTS.md", without).map((p) => p.problem)).toEqual([
+      'does not name docs/conventions.md under "Before you work here"',
+    ]);
   });
 });

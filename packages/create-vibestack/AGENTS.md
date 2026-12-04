@@ -14,6 +14,8 @@
 
 ## Before you work here
 
+- `docs/conventions.md`: the names, the shape of the code and the habits that apply everywhere.
+- `docs/decisions/README.md`: records 0003 and 0004.
 - `docs/spec/01-product-specification.md`, sections 5 (architecture and the agent contract) and 8 (provisioning).
 - `docs/build/decisions.md`, for anything the specification leaves open.
 

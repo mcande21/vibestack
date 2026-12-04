@@ -13,7 +13,9 @@ The repository holds the product specification, the OpenSpec set-up, the guides 
 | Path | Contents |
 |---|---|
 | [`docs/spec/`](docs/README.md) | The product specification: what VibeStack is, for whom, and how it is built |
-| [`docs/build/`](docs/build/decisions.md) | Decisions, open questions and the draft build plan |
+| [`docs/conventions.md`](docs/conventions.md) | How everything here is named, shaped and built |
+| [`docs/decisions/`](docs/decisions/README.md) | Decision records: the choices that are costly to reverse, with their reasons |
+| [`docs/build/`](docs/build/decisions.md) | Rulings, open questions and the draft build plan |
 | [`openspec/`](openspec/README.md) | Planned work (`changes/`) and built behaviour (`specs/`) |
 | [`AGENTS.md`](AGENTS.md) | The guide every coding agent reads first |
 | `packages/create-vibestack/` | The command a person runs to get a new app |

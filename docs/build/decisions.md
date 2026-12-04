@@ -18,6 +18,12 @@ owner had not ruled; the owner can overturn any of those.
 | 4 Dec 2026 | Superpowers is a dependency, and VibeStack's files name its skills directly | Spec 6.2, 7.2a |
 | 4 Dec 2026 | No example feature in the skeleton for now. Set the organisation up to grow into a library of DevOps and best practices, not a component library. Settles part of D14 | Spec 7.5 |
 | 4 Dec 2026 | The person sees OpenSpec minimally, in a way that teaches them | Spec 6.4, FR-FLOW-013 |
+| 4 Dec 2026 | A generated app's `openspec/` starts with getting the full system set up: accounts, configuring Supabase and Vercel | Spec 7.5, FR-METH-005 |
+| 4 Dec 2026 | The first library entries are the basics a good foundation needs. Settles D16 | Spec 7.5 |
+| 4 Dec 2026 | All of Superpowers' skills are installed. Settles D17 | Spec 7.2a |
+| 4 Dec 2026 | A library entry is fetched with the `skills` installer from this repository. Settles D15 | Spec 7.5 |
+| 4 Dec 2026 | Agent-neutral from the start: no plugin for one agent comes first. Settles D18 | Decision record 0001 |
+| 4 Dec 2026 | The building method is written down where agents read it: decision records, a conventions document (naming, coding, backend for the frontend, DevOps and architecture conventions), named in the guides. The aim is enterprise building methods carried by tools, skills and well-placed files | `docs/conventions.md`, `docs/decisions/`, spec 7.6 |
 
 ## Agent's calls
 
@@ -30,4 +36,8 @@ owner had not ruled; the owner can overturn any of those.
 | 4 Dec 2026 | What a library entry is | An Agent Skill: when to use it, how to apply it as an OpenSpec change, a plain explanation, and any files | It is the published format, so any agent can use an entry and it can be installed alone | Spec 7.5, `library/` |
 | 4 Dec 2026 | Where VibeStack's own skills are written | Once, in `skills/`, and copied from there into the template and each plugin | One source for several destinations | `skills/`, `plugins/` |
 | 4 Dec 2026 | Does the fleet workflow (orchestrator, generated build plan, path ownership) start now | Not yet. OpenSpec and the guides are in place; the build plan is a hand-written draft until the specification settles | There is nothing to run in parallel before the skeleton is agreed | `docs/build/build-plan.md` |
+| 4 Dec 2026 | What "openspec starts with set-up" means exactly | The app arrives with one open change, `set-up-project`, whose tasks are the set-up steps; archiving it writes the first specs. It replaces the earlier idea of specs written in advance | It teaches the whole method on work the person needs anyway, and the specs then describe what was really done | Spec 7.5 |
+| 4 Dec 2026 | Does the method apply to this repository or to generated apps | Both. This repository has its own conventions and records; the template carries its own, written with the template | We test the method on ourselves first | Decision record 0006 |
+| 4 Dec 2026 | Is "every guide names the conventions" enforced | Yes, by the guides check | A rule with no check is forgotten | `scripts/guides/rules.mjs` |
+| 4 Dec 2026 | Do generated apps get directory guides and the guides check | Yes, as FR-METH-003, at lower priority than the conventions and records | It is the part of the method most likely to feel heavy in a small app; to confirm with the owner | Spec 7.6 |
 | 4 Dec 2026 | Requirement IDs | `FR-SCAF-`, `FR-FLOW-`, `FR-CONC-` with three digits; an ID is never reused | So an OpenSpec change can cite one requirement | Spec 6 |
