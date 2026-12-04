@@ -1,8 +1,8 @@
 # OpenSpec in this repository
 
-VibeStack is built mainly by AI coding agents. OpenSpec is how the owner and the agents agree
+Plumbwell is built mainly by AI coding agents. OpenSpec is how the owner and the agents agree
 on what to build before any code is written, and how that agreement stays true as the code
-changes. VibeStack also sets OpenSpec up in every app it generates, so working this way here is
+changes. Plumbwell also sets OpenSpec up in every app it generates, so working this way here is
 also how we learn what to ship.
 
 ## What OpenSpec is
@@ -23,7 +23,7 @@ updates into `openspec/specs/` and moves the change to `openspec/changes/archive
 
 | Place | Holds | Changes when |
 |---|---|---|
-| `docs/spec/` | The product intent: what VibeStack is, for whom, and why | The owner changes the product |
+| `docs/spec/` | The product intent: what Plumbwell is, for whom, and why | The owner changes the product |
 | `openspec/changes/` | Planned work, each piece citing the requirement IDs it builds | Work is proposed |
 | `openspec/specs/` | Behaviour that has been built | A change is archived |
 

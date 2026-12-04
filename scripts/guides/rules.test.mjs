@@ -65,13 +65,13 @@ const listing = {
         .map((f) => f.slice(prefix.length)),
     );
   },
-  repoSkills: new Set(["vibestack-frontend", "openspec-propose"]),
+  repoSkills: new Set(["plumbwell-frontend", "openspec-propose"]),
   outsideSkills: new Set(["supabase:supabase", "context7", "writing-plans"]),
   openChanges: new Set(["separate-api-app"]),
 };
 const problems = (list) => list.map((p) => p.problem);
 
-function guide({ skills = ["- `vibestack-frontend`: Load it first."], body = "" } = {}) {
+function guide({ skills = ["- `plumbwell-frontend`: Load it first."], body = "" } = {}) {
   const parts = [guideTitle(DIR), ""];
   for (const h of HEADINGS) {
     parts.push(`## ${h}`, "");
@@ -149,13 +149,13 @@ describe("checkLength", () => {
 describe("words and links", () => {
   it("reads code spans and fenced blocks word by word", () => {
     const text =
-      "Run `psql -f supabase/dev/rls-check.sql` now.\n```sh\npnpm --filter=@vibestack/db gen\n```\n";
+      "Run `psql -f supabase/dev/rls-check.sql` now.\n```sh\npnpm --filter=@plumbwell/db gen\n```\n";
     expect(codeWords(text)).toEqual([
       "psql",
       "-f",
       "supabase/dev/rls-check.sql",
       "pnpm",
-      "@vibestack/db",
+      "@plumbwell/db",
       "gen",
     ]);
   });
@@ -176,7 +176,7 @@ describe("words and links", () => {
 describe("checkPaths", () => {
   it("passes paths that exist, wildcards with a real prefix, and code that is not a path", () => {
     const text = guide({
-      body: "`packages/x/src/index.ts`, `supabase/dev/*.sql`, `pnpm check`, `@vibestack/db`, `/tmp/x`, `package.json`",
+      body: "`packages/x/src/index.ts`, `supabase/dev/*.sql`, `pnpm check`, `@plumbwell/db`, `/tmp/x`, `package.json`",
     });
     expect(checkPaths(G, DIR, text, listing)).toEqual([]);
   });
@@ -214,7 +214,7 @@ describe("checkSkills", () => {
   it("passes a repository skill with Load and an outside skill with the session wording", () => {
     const text = guide({
       skills: [
-        "- `vibestack-frontend`: Load it.",
+        "- `plumbwell-frontend`: Load it.",
         "- `supabase:supabase`: if your session has it, before SQL.",
       ],
     });
@@ -222,11 +222,11 @@ describe("checkSkills", () => {
   });
   it("fails an unknown skill and the wrong wording", () => {
     const text = guide({
-      skills: ["- `made-up`: Load it.", "- `vibestack-frontend`: use it.", "- `context7`: always."],
+      skills: ["- `made-up`: Load it.", "- `plumbwell-frontend`: use it.", "- `context7`: always."],
     });
     expect(problems(checkSkills(G, text, listing))).toEqual([
       "names the skill made-up, which is neither in .agents/skills nor in the parent's outside list",
-      'names the repository skill vibestack-frontend without starting its line with "Load"',
+      'names the repository skill plumbwell-frontend without starting its line with "Load"',
       'names the outside skill context7 without starting its line with "if your session has it"',
     ]);
   });
@@ -263,7 +263,7 @@ describe("pathExists and the extra path rules", () => {
   });
   it("needs the skill wording straight after the name", () => {
     const text = guide({
-      skills: ["- `vibestack-frontend`: if your session has it, do not load."],
+      skills: ["- `plumbwell-frontend`: if your session has it, do not load."],
     });
     expect(problems(checkSkills(G, text, listing))[0]).toMatch(
       /without starting its line with "Load"/,
@@ -274,28 +274,28 @@ describe("pathExists and the extra path rules", () => {
 describe("commands", () => {
   const scripts = {
     root: new Set(["check", "guides:check", "spec"]),
-    packages: new Map([["@vibestack/x", new Set(["typecheck", "gen"])]]),
+    packages: new Map([["@plumbwell/x", new Set(["typecheck", "gen"])]]),
   };
   it("finds pnpm calls in spans and fenced blocks, past settings and flags", () => {
     const text =
-      "`OPENSPEC_TELEMETRY=0 pnpm check` and\n```sh\npnpm -s --filter @vibestack/x gen && pnpm exec vitest run x\n```\n`pnpm <script>`";
+      "`OPENSPEC_TELEMETRY=0 pnpm check` and\n```sh\npnpm -s --filter @plumbwell/x gen && pnpm exec vitest run x\n```\n`pnpm <script>`";
     expect(pnpmCalls(text)).toEqual([
       { pkg: null, script: "check" },
-      { pkg: "@vibestack/x", script: "gen" },
+      { pkg: "@plumbwell/x", script: "gen" },
     ]);
   });
   it("passes scripts that exist and fails ones that do not", () => {
     const ok = guide({
-      body: "`pnpm guides:check`, `pnpm --filter @vibestack/x typecheck`, `pnpm spec validate x`",
+      body: "`pnpm guides:check`, `pnpm --filter @plumbwell/x typecheck`, `pnpm spec validate x`",
     });
     expect(checkCommands(G, ok, scripts)).toEqual([]);
     const bad = guide({
-      body: "`pnpm guides:fix`, `pnpm --filter @vibestack/x nope`, `pnpm --filter @vibestack/y gen`",
+      body: "`pnpm guides:fix`, `pnpm --filter @plumbwell/x nope`, `pnpm --filter @plumbwell/y gen`",
     });
     expect(problems(checkCommands(G, bad, scripts))).toEqual([
       "runs pnpm guides:fix, which is not a script in the root package.json",
-      "runs pnpm --filter @vibestack/x nope, which is not a script of @vibestack/x",
-      "runs pnpm --filter @vibestack/y, which is not a workspace package",
+      "runs pnpm --filter @plumbwell/x nope, which is not a script of @plumbwell/x",
+      "runs pnpm --filter @plumbwell/y, which is not a workspace package",
     ]);
   });
 });
@@ -411,10 +411,10 @@ describe("presentPaths: a path deleted but not yet committed is gone", () => {
 
 describe("commands: --filter=<package>", () => {
   it("reads --filter=<package> and -F=<package> like --filter <package>", () => {
-    expect(pnpmCalls("`pnpm --filter=@vibestack/x gen`, `pnpm -F=@vibestack/x typecheck`")).toEqual(
+    expect(pnpmCalls("`pnpm --filter=@plumbwell/x gen`, `pnpm -F=@plumbwell/x typecheck`")).toEqual(
       [
-        { pkg: "@vibestack/x", script: "gen" },
-        { pkg: "@vibestack/x", script: "typecheck" },
+        { pkg: "@plumbwell/x", script: "gen" },
+        { pkg: "@plumbwell/x", script: "typecheck" },
       ],
     );
   });

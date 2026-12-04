@@ -10,7 +10,7 @@ A Supabase project can be created with Supabase's own command-line tool or throu
 
 ## Decision
 
-`vibestack setup` creates the Supabase project with the Supabase command-line tool and the Vercel project with Vercel's, then writes the settings in both places itself.
+`plumbwell setup` creates the Supabase project with the Supabase command-line tool and the Vercel project with Vercel's, then writes the settings in both places itself.
 
 ## Alternatives
 
@@ -19,7 +19,7 @@ A Supabase project can be created with Supabase's own command-line tool or throu
 ## What follows
 
 - A person creates two accounts; the concierge walks them through both.
-- VibeStack owns the copying of settings between the two services, and `doctor` checks it.
+- Plumbwell owns the copying of settings between the two services, and `doctor` checks it.
 - The Marketplace path stays a spike.
 
 ## Revisit when

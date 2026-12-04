@@ -10,7 +10,7 @@ What separates software that lasts from software that collapses is mostly method
 
 ## Decision
 
-VibeStack carries the method in plain files placed where an agent will read them, and in tools that hold the agent to them:
+Plumbwell carries the method in plain files placed where an agent will read them, and in tools that hold the agent to them:
 
 - a conventions document (names, the shape of the code, the shape of the system, how changes are made safely);
 - a list of decision records, each with its reasons, which the agent adds to when a costly choice is made;

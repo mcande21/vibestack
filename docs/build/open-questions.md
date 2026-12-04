@@ -11,14 +11,14 @@ product specification cites (D1 to D12); D8 is answered and listed for the recor
 | D3 | *Answered 4 Dec 2026.* What is the data access layer of a generated app? | | Server Actions, `supabase-js` with the signed-in person's session, and generated types. No ORM, no tRPC, no `DATABASE_URL` |
 | D4 | *Answered 4 Dec 2026.* Are the vendors' skills and MCP servers set up piece by piece, or through the vendors' bundled plugins? | | Both: pinned pieces always, the vendors' bundles offered as well where the agent supports them |
 | D5 | *Answered 4 Dec 2026.* Is there a live address before any account exists (Vercel's temporary deployment)? | | Yes, in the first phase |
-| D6 | *Answered 4 Dec 2026.* Are VibeStack's own skills prefixed `vibe-`? | | Prefixed `vibe-` |
+| D6 | *Answered 4 Dec 2026.* Are Plumbwell's own skills prefixed `plumb-`? | | Prefixed `plumb-` |
 | D7 | *Answered 4 Dec 2026.* One database until launch, or separate development and production databases from the first day? | | Two from the first day: development and production |
 | D8 | *Answered 4 Dec 2026.* Which planning format ships? | | OpenSpec, with Superpowers |
-| D9 | *Answered 4 Dec 2026.* What is the name of the command-line tool that lives inside a generated app? | | A scoped package that installs a `vibestack` command. Checked on npm, 4 Dec 2026: `vibestack` is taken (an unrelated package, last published March 2025); `create-vibestack` is free; no package is published under the `@vibestack` scope, but whether the scope itself can be claimed could not be checked from here; `create-vibe-stack`, with a hyphen, exists and describes itself as an AI-native Next.js starter, so the name is close to a similar product's |
+| D9 | *Answered 4 Dec 2026.* What is the name of the command-line tool that lives inside a generated app? | | `plumbwell`, the package and the command. The product was renamed from VibeStack the same day: on npm `vibestack` was taken by an unrelated package and `create-vibe-stack` by a similar product. Checked on npm, 4 Dec 2026: `plumbwell`, `create-plumbwell` and the `@plumbwell` scope have no packages |
 | D10 | *Answered 4 Dec 2026.* Is there telemetry? | | None for now; opt-in telemetry may be added later, at the owner's decision |
 | D11 | *Deferred by the owner, 4 Dec 2026.* What is the licence, and is there a business model? | Decides whether the repository can be public and what may be bundled | None chosen. The repository stays private and nothing is published |
 | D12 | *Answered 4 Dec 2026.* Which package manager does a generated app use? | | npm |
-| D13 | *Answered 4 Dec 2026.* How does a person start? | | Any agent: a line pasted into it runs `npx create-vibestack`. A plugin per agent is an optional wrapper |
+| D13 | *Answered 4 Dec 2026.* How does a person start? | | Any agent: a line pasted into it runs `npx create-plumbwell`. A plugin per agent is an optional wrapper |
 | D14 | *Answered 4 Dec 2026.* What does the skeleton contain? | | The product specification, 7.5, as revised in 0.7.0 |
 | D15 | *Answered 4 Dec 2026.* How is a library entry fetched? | | The `skills` installer, from this repository |
 | D16 | *Answered 4 Dec 2026.* Which library entries come first? | | The basics of a good foundation: continuous integration, a secret scan, dependency updates, database backups, error tracking, a staging environment |

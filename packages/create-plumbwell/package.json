@@ -1,10 +1,10 @@
 {
-  "name": "create-vibestack",
+  "name": "create-plumbwell",
   "version": "0.0.0",
   "description": "Zero-config CLI that scaffolds a production-ready Next.js + Supabase + Vercel app with a built-in agent plugin.",
   "type": "module",
   "bin": {
-    "create-vibestack": "./dist/bin.js"
+    "create-plumbwell": "./dist/bin.js"
   },
   "files": [
     "dist"

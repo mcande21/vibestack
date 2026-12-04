@@ -1,4 +1,4 @@
-# VibeStack
+# Plumbwell
 
 A command-line tool and a set of in-repo agent files that give a non-technical builder a production-ready Next.js, Supabase and Vercel app from their first prompt, with an agent that walks them through the few steps only a person can do.
 
@@ -12,14 +12,14 @@ The repository holds the product specification, the OpenSpec set-up, the guides 
 
 | Path | Contents |
 |---|---|
-| [`docs/spec/`](docs/README.md) | The product specification: what VibeStack is, for whom, and how it is built |
+| [`docs/spec/`](docs/README.md) | The product specification: what Plumbwell is, for whom, and how it is built |
 | [`docs/conventions.md`](docs/conventions.md) | How everything here is named, shaped and built |
 | [`docs/decisions/`](docs/decisions/README.md) | Decision records: the choices that are costly to reverse, with their reasons |
 | [`docs/build/`](docs/build/decisions.md) | Rulings, open questions and the draft build plan |
 | [`openspec/`](openspec/README.md) | Planned work (`changes/`) and built behaviour (`specs/`) |
 | [`AGENTS.md`](AGENTS.md) | The guide every coding agent reads first |
-| `packages/create-vibestack/` | The command a person runs to get a new app |
-| `skills/` | VibeStack's own skills, written once and copied into the template and plugins |
+| `packages/create-plumbwell/` | The command a person runs to get a new app |
+| `skills/` | Plumbwell's own skills, written once and copied into the template and plugins |
 | `library/` | DevOps and best-practice entries a person adds when they need one |
 | `plugins/` | Optional wrappers for agents that have a plugin system |
 | `templates/default/` | The app a person receives, with its own agent files |

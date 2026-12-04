@@ -2,7 +2,7 @@
 
 ## What this directory is for
 
-The VibeStack library: DevOps and best practices a growing app eventually needs, one entry per practice. It is not a component library. Entries are not part of a new app; a person adds one when they need it. Nothing is here yet.
+The Plumbwell library: DevOps and best practices a growing app eventually needs, one entry per practice. It is not a component library. Entries are not part of a new app; a person adds one when they need it. Nothing is here yet.
 
 ## Layout
 
@@ -26,7 +26,7 @@ The VibeStack library: DevOps and best practices a growing app eventually needs,
 
 - **An entry is one practice**, small enough to add in one OpenSpec change in the person's app. If it needs two changes, it is two entries.
 - **The description is the person's problem, in their words**: "my app went down and I didn't know", not "observability".
-- **The body tells the agent how to apply it to a VibeStack app as an OpenSpec change**: what to propose, what to add, how to check it worked, how to undo it.
+- **The body tells the agent how to apply it to a Plumbwell app as an OpenSpec change**: what to propose, what to add, how to check it worked, how to undo it.
 - **It teaches.** The reference file explains what the practice is, why it matters and what it costs, in a few plain paragraphs the agent can draw on. A person should finish knowing something they did not.
 - **It says what it costs.** Any entry that needs a paid plan or a new account says so first, with the address of the current pricing page, never a figure from memory.
 - **It assumes the skeleton and nothing more.** An entry that needs another entry names it.
@@ -44,7 +44,7 @@ pnpm guides:check
 
 - **Used by:** the agent in a generated app, which the app's own guide tells where to look.
 - **Beside:** `skills` (what every app has from the first day) and `templates` (the app itself).
-- **Suggested by:** the `vibestack doctor` command, when it sees a need (not built yet).
+- **Suggested by:** the `plumbwell doctor` command, when it sees a need (not built yet).
 
 ## When to change this guide
 

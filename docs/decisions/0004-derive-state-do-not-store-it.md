@@ -10,7 +10,7 @@ The first draft kept a file recording which set-up steps were done. Such a file 
 
 ## Decision
 
-Whether a person is signed in, whether a project exists and is awake, whether settings are complete: none of it is stored. `vibestack doctor` works it out each time from the real thing. Only what cannot be derived is kept: the identity of the project (committed, no secrets) and, on one machine, where an interrupted set-up stopped.
+Whether a person is signed in, whether a project exists and is awake, whether settings are complete: none of it is stored. `plumbwell doctor` works it out each time from the real thing. Only what cannot be derived is kept: the identity of the project (committed, no secrets) and, on one machine, where an interrupted set-up stopped.
 
 ## Alternatives
 

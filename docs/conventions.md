@@ -1,10 +1,10 @@
 # Conventions
 
-How VibeStack is built: the names, the shape of the code and the habits that keep a repository built by many agent sessions in good order. Every directory guide sends its reader here. A rule that applies to one directory only lives in that directory's guide; a rule here applies everywhere.
+How Plumbwell is built: the names, the shape of the code and the habits that keep a repository built by many agent sessions in good order. Every directory guide sends its reader here. A rule that applies to one directory only lives in that directory's guide; a rule here applies everywhere.
 
 The reasons behind the larger choices are in the decision records, [`docs/decisions/`](decisions/README.md). A convention is changed through an OpenSpec change, never by editing this file alone.
 
-These are the conventions for building VibeStack. The conventions a generated app carries are a product file under `templates` (product specification, section 7.6); many are the same, on purpose.
+These are the conventions for building Plumbwell. The conventions a generated app carries are a product file under `templates` (product specification, section 7.6); many are the same, on purpose.
 
 ## 1. Names
 
@@ -18,7 +18,7 @@ These are the conventions for building VibeStack. The conventions a generated ap
 | Command and flag | Lower case with hyphens; a command is a verb or a plain noun | `secret set`, `--json` |
 | Key in JSON a command prints | snake_case | `human_action_required` |
 | Setting (environment variable) | UPPER_SNAKE_CASE. A secret's name ends `_KEY`, `_SECRET`, `_TOKEN` or `_PASSWORD`, so that code can recognise a secret by its name | `SUPABASE_SECRET_KEY` |
-| Skill | Lower case with hyphens, prefixed `vibe-`, same as its folder | `vibe-concierge` |
+| Skill | Lower case with hyphens, prefixed `plumb-`, same as its folder | `plumb-concierge` |
 | Library entry | Named for the practice, not the tool | `database-backups` |
 | OpenSpec change | Starts with a verb, says what it does | `add-doctor` |
 | Capability | A noun for a durable area of behaviour | `provisioning` |
@@ -51,7 +51,7 @@ Name a thing for what it is to the person using it, not for how it is made. Do n
 
 ## 4. Commands
 
-Every command VibeStack ships follows one contract (product specification, section 5.2).
+Every command Plumbwell ships follows one contract (product specification, section 5.2).
 
 - It works with no terminal to prompt in. If it needs an answer it cannot get, it exits saying so; it never waits.
 - `--json` prints one JSON object on standard output; progress for people goes to standard error.

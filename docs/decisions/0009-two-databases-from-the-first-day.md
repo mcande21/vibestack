@@ -6,7 +6,7 @@ Decided by: owner
 
 ## Context
 
-A beginner's instinct is one database for everything. Then a bad migration or a test run during development hits the only data there is. A local database would separate the two, but it needs Docker, which VibeStack does not rely on.
+A beginner's instinct is one database for everything. Then a bad migration or a test run during development hits the only data there is. A local database would separate the two, but it needs Docker, which Plumbwell does not rely on.
 
 ## Decision
 

@@ -10,7 +10,7 @@ A skill is a prompt. A skill that lists shell steps ("add the key to the setting
 
 ## Decision
 
-If a step can be a command with an exit code, it is a command. VibeStack ships a `vibestack` command that lives inside the generated app for this. A skill decides when to run a command, reads its result, and talks to the person. Every command follows one contract: it works with no terminal, prints JSON on request, can be run again safely, and has a distinct exit code for "a person must do something", with the words to say.
+If a step can be a command with an exit code, it is a command. Plumbwell ships a `plumbwell` command that lives inside the generated app for this. A skill decides when to run a command, reads its result, and talks to the person. Every command follows one contract: it works with no terminal, prints JSON on request, can be run again safely, and has a distinct exit code for "a person must do something", with the words to say.
 
 ## Alternatives
 

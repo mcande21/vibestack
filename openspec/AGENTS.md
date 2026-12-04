@@ -54,7 +54,7 @@ OPENSPEC_TELEMETRY=0 pnpm spec:validate
 
 - **Upstream:** `docs/spec` (the source of intent) and `docs/build/decisions.md`.
 - **Downstream:** `packages` and `templates` are built from changes here.
-- **Also a product part:** VibeStack sets OpenSpec up inside every generated app. What works and what grates here is evidence for that set-up.
+- **Also a product part:** Plumbwell sets OpenSpec up inside every generated app. What works and what grates here is evidence for that set-up.
 
 ## When to change this guide
 

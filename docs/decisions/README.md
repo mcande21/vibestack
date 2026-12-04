@@ -8,7 +8,7 @@ Smaller rulings go in [`docs/build/decisions.md`](../build/decisions.md). The co
 
 | # | Decision | Status |
 |---|---|---|
-| [0001](0001-published-protocols-only.md) | Everything VibeStack ships uses published protocols and works in any agent | Accepted |
+| [0001](0001-published-protocols-only.md) | Everything Plumbwell ships uses published protocols and works in any agent | Accepted |
 | [0002](0002-openspec-and-superpowers-are-the-workflow.md) | OpenSpec and Superpowers are the workflow, here and in every generated app | Accepted |
 | [0003](0003-skills-hold-judgment-commands-hold-procedure.md) | A skill holds judgment and wording; a command holds procedure | Accepted |
 | [0004](0004-derive-state-do-not-store-it.md) | State that can be checked is derived, not stored | Accepted |

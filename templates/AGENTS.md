@@ -2,7 +2,7 @@
 
 ## What this directory is for
 
-The app a person receives. `create-vibestack` copies `templates/default` into a new folder, so every file under it is a product file: it is read by the person's agent and run on the person's machine, not here. Today it holds only a placeholder.
+The app a person receives. `create-plumbwell` copies `templates/default` into a new folder, so every file under it is a product file: it is read by the person's agent and run on the person's machine, not here. Today it holds only a placeholder.
 
 ## Layout
 
@@ -25,7 +25,7 @@ The app a person receives. `create-vibestack` copies `templates/default` into a 
 
 ## Conventions
 
-- **Two audiences, kept apart.** This guide is for agents working on VibeStack. The `AGENTS.md`, `CLAUDE.md` and skills inside a template are written for the person's agent. When you edit files inside a template your session may load the template's own guide as if it were instructions for you: it is not. This guide and the root guide are.
+- **Two audiences, kept apart.** This guide is for agents working on Plumbwell. The `AGENTS.md`, `CLAUDE.md` and skills inside a template are written for the person's agent. When you edit files inside a template your session may load the template's own guide as if it were instructions for you: it is not. This guide and the root guide are.
 - **The guides check skips a template's contents.** `pnpm guides:check` does not treat an `AGENTS.md` inside a template as a guide to this repository.
 - **Nothing here is linted or built by this repository yet.** Biome skips `templates/default`. The template gets its own checks when it has code.
 - **No symbolic links.** They break on Windows without developer mode. Where two agents need the same skill in two places, the files are copied and a check compares them.
@@ -42,7 +42,7 @@ pnpm guides:check
 
 ## How it connects
 
-- **Read by:** `packages/create-vibestack`, which copies `templates/default`.
+- **Read by:** `packages/create-plumbwell`, which copies `templates/default`.
 - **Ships with:** OpenSpec (set up inside the app) and, through the person's agent, Superpowers. The specification's section 7.2a says where each lives.
 
 ## When to change this guide

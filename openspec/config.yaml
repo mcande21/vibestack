@@ -12,7 +12,7 @@ context: |
   openspec/specs/ describes only behaviour that has been built and archived, so it starts empty. Planned behaviour lives in openspec/changes/.
   Testing is deliberately light for now: unit tests for pure logic only. AGENTS.md has the rule.
   Facts about Supabase, Vercel and agent tools change often. A design that relies on a command-line flag, a setting name or an address says where it was checked and on what date.
-  The people VibeStack is for are not developers. Every message a command or a skill shows them is one plain sentence about what happened and the one thing to do next.
+  The people Plumbwell is for are not developers. Every message a command or a skill shows them is one plain sentence about what happened and the one thing to do next.
   Never commit keys, tokens or other secrets, and never print one.
   Write in plain English.
 

@@ -1,10 +1,10 @@
 import { parseArgs } from "node:util";
 import { VERSION } from "./version.js";
 
-const HELP = `create-vibestack v${VERSION}
+const HELP = `create-plumbwell v${VERSION}
 
 Usage:
-  npx create-vibestack [project-name] [options]
+  npx create-plumbwell [project-name] [options]
 
 Options:
   -h, --help       Show this help
@@ -36,7 +36,7 @@ export async function run(argv: string[], out: Output = console): Promise<number
     return 0;
   }
 
-  out.error("create-vibestack is not implemented yet. See docs/product-spec.md.");
+  out.error("create-plumbwell is not implemented yet. See docs/product-spec.md.");
   return 1;
 }
 

@@ -1,4 +1,4 @@
-# 0001. Everything VibeStack ships uses published protocols and works in any agent
+# 0001. Everything Plumbwell ships uses published protocols and works in any agent
 
 Date: 2026-12-04
 Status: accepted
@@ -6,13 +6,13 @@ Decided by: owner
 
 ## Context
 
-People who will use VibeStack already have a coding agent, and it is not the same one for everybody. Each agent has its own plugin format, its own hooks and its own commands. Building on one of them would make VibeStack a product for that agent's users only, and would break when that agent changes.
+People who will use Plumbwell already have a coding agent, and it is not the same one for everybody. Each agent has its own plugin format, its own hooks and its own commands. Building on one of them would make Plumbwell a product for that agent's users only, and would break when that agent changes.
 
 Three formats are published and read by many agents: Agent Skills (a `SKILL.md` in a folder), `AGENTS.md`, and the Model Context Protocol.
 
 ## Decision
 
-Everything VibeStack ships is an Agent Skill, an `AGENTS.md` or an MCP configuration, kept in the generated app's own repository. Nothing may depend on a feature only one agent has. A plugin for one agent is an optional way in that holds nothing the repository does not also hold. A hook is an optimisation, never the only thing that makes a step happen.
+Everything Plumbwell ships is an Agent Skill, an `AGENTS.md` or an MCP configuration, kept in the generated app's own repository. Nothing may depend on a feature only one agent has. A plugin for one agent is an optional way in that holds nothing the repository does not also hold. A hook is an optimisation, never the only thing that makes a step happen.
 
 ## Alternatives
 

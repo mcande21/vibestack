@@ -18,7 +18,7 @@ A generated app's first OpenSpec change is its own set-up (accounts, the databas
 
 ## Alternatives
 
-- **VibeStack's own lightweight plan format.** Less for a beginner to see, but one more thing to maintain and nothing a person can take elsewhere.
+- **Plumbwell's own lightweight plan format.** Less for a beginner to see, but one more thing to maintain and nothing a person can take elsewhere.
 - **OpenSpec alone, or Superpowers alone.** Each leaves the other half undone.
 
 ## What follows

@@ -23,10 +23,10 @@ No tool does everything, and two of them should not be installed together: each 
 ## Recommendation
 
 1. **The app's look lives in `DESIGN.md`**, in Google's format, written during set-up from a few plain questions, and linted as one of our checks. The theme tokens in the stylesheet are generated from it, so there is one source.
-2. **Impeccable is the design tool in the skeleton**, pinned in the lock file like Superpowers. Its detector becomes one of the `vibestack check` subcommands, so a failure blocks with a fix message like every other check. Before deciding: read what `login` does, turn telemetry off or tell the person plainly, and try the detector on Tailwind and shadcn code.
+2. **Impeccable is the design tool in the skeleton**, pinned in the lock file like Superpowers. Its detector becomes one of the `plumbwell check` subcommands, so a failure blocks with a fix message like every other check. Before deciding: read what `login` does, turn telemetry off or tell the person plainly, and try the detector on Tailwind and shadcn code.
 3. **Vercel's `web-design-guidelines`** joins the vendor skills as the review before a deploy.
 4. **Hallmark is a library entry** for the public landing page, not part of the base set.
-5. **Our `vibe-ui` skill shrinks** to what only we know: use the tokens, use the primitives, where a component goes, and which of the above to use when.
+5. **Our `plumb-ui` skill shrinks** to what only we know: use the tokens, use the primitives, where a component goes, and which of the above to use when.
 
 ## Open points
 

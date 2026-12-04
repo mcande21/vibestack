@@ -1,8 +1,8 @@
-# VibeStack — Product Specification
+# Plumbwell — Product Specification
 
 | | |
 | --- | --- |
-| **Version** | 0.8.0 (draft for review) |
+| **Version** | 0.9.0 (draft for review) |
 | **Supersedes** | 0.2.0 and 0.1.0 (see git history) |
 | **Last updated** | 2026-12-04 |
 | **Status** | The owner has answered every open question except the licence (§13). Nothing is built yet. |
@@ -13,7 +13,7 @@
 
 ## 1. Summary
 
-VibeStack gives a non-technical builder a production-grade web app foundation from their first
+Plumbwell gives a non-technical builder a production-grade web app foundation from their first
 prompt, and an AI agent that knows how to finish the setup with them.
 
 It has two layers:
@@ -36,15 +36,15 @@ These are the substantive changes; each is explained where it appears.
    deprecation in early 2027. The spec now uses publishable and secret keys (§8.3).
 2. **Secrets are not pasted into chat by default.** A hidden terminal prompt is the primary
    path; chat paste is an explicit fallback (§6.3, decision D2).
-3. **A second CLI, `vibestack`, lives inside the generated app.** Skills call its deterministic
+3. **A second CLI, `plumbwell`, lives inside the generated app.** Skills call its deterministic
    commands instead of having the agent improvise shell (§5).
 4. **Health state is derived, not stored.** `state.json` no longer tracks whether you are logged
    in; a `doctor` command checks reality each time (§5.3).
 5. **A live URL before any account exists.** Vercel now supports account-less temporary
    deployments, which lets the first "it's on the internet" moment come before sign-up (§9.2).
-6. **Official Supabase and Vercel skills are installed, not rewritten.** VibeStack's own skills
+6. **Official Supabase and Vercel skills are installed, not rewritten.** Plumbwell's own skills
    are the thin opinionated layer on top (§7.2).
-7. **VibeStack's own skills are namespaced** (`vibe-status`, not `status`) to avoid colliding
+7. **Plumbwell's own skills are namespaced** (`plumb-status`, not `status`) to avoid colliding
    with agents' built-in commands (§6, decision D6).
 8. Added: personas beyond the primary, user journeys, agent/OS support matrix, environments
    model, error catalog, security model, success metrics, testing strategy, risks, milestones
@@ -52,12 +52,12 @@ These are the substantive changes; each is explained where it appears.
 
 ### What changed in 0.3.0
 
-1. **OpenSpec and Superpowers ship with every VibeStack app** (owner, 4 December 2026).
+1. **OpenSpec and Superpowers ship with every Plumbwell app** (owner, 4 December 2026).
    OpenSpec says what to build and records what was built; Superpowers is how the agent works
    while building it. This replaces the lightweight plan format 0.2.0 proposed (§6.2, §7.2).
 2. **`AGENTS.md` routes the work, so the human does not invoke commands.** The user says what
    they want in plain words; the guide tells the agent which skill to load at each step.
-   `/vibe-plan` and `/vibe-build` are gone (§6.2).
+   `/plumb-plan` and `/plumb-build` are gone (§6.2).
 3. Requirements carry stable IDs (`FR-SCAF-001` and so on) that OpenSpec changes cite.
 4. Decisions and open questions moved to `docs/build/` (§13).
 
@@ -65,7 +65,7 @@ These are the substantive changes; each is explained where it appears.
 
 Owner's decisions of 4 December 2026 (`docs/build/decisions.md`).
 
-1. **Harness-agnostic, on published protocols.** Everything VibeStack ships is an Agent Skill
+1. **Harness-agnostic, on published protocols.** Everything Plumbwell ships is an Agent Skill
    (`SKILL.md`), an `AGENTS.md`, or an MCP server configuration. A plugin for one agent is a
    thin wrapper around those, never the only way in (§5.1, §9.1).
 2. **Superpowers is a locked dependency inside the generated app**, not a per-person install.
@@ -125,7 +125,15 @@ The owner answered the open questions on 4 December 2026.
 3. **No telemetry for now** (§12.1). The door stays open to opt-in telemetry later.
 4. Supabase is provisioned directly; secrets go through a hidden terminal prompt first; the
    vendors' pieces are always pinned in the app and their bundles are offered as well; skills
-   are prefixed `vibe-`; the in-app command is a scoped package; generated apps use npm.
+   are prefixed `plumb-`; the in-app command is a scoped package; generated apps use npm.
+
+### What changed in 0.9.0
+
+**The product is named Plumbwell** (owner, 4 December 2026). It was VibeStack until then. A
+plumb line shows that a wall is true; the name says the app is built straight. The command a
+person runs is `create-plumbwell`, the command inside an app is `plumbwell`, the app's folder
+for project identity is `.plumbwell`, and Plumbwell's own skills are prefixed `plumb-`. The
+name is locked for now; domains, the npm name and a trademark check are still to do.
 
 ---
 
@@ -133,7 +141,7 @@ The owner answered the open questions on 4 December 2026.
 
 ### 2.1 Personas
 
-| Persona | Who they are | What they need from VibeStack |
+| Persona | Who they are | What they need from Plumbwell |
 | --- | --- | --- |
 | **Vibe coder** (primary) | Has product ideas and can prompt an agent. Has never configured a `.env` file. May not know what a terminal "working directory" is. | Never see a stack trace as the *answer*. Always know the one next thing to do. |
 | **Technical builder** (secondary) | A developer who wants a fast, sane start and good agent guardrails. | Skip the hand-holding (`--yes`, flags), eject or override any convention. |
@@ -156,12 +164,12 @@ one line into an agent and the agent drives the CLI. Every command must work wit
 
 ### 2.3 Positioning
 
-| Alternative | What it does well | Where VibeStack differs |
+| Alternative | What it does well | Where Plumbwell differs |
 | --- | --- | --- |
 | Hosted builders (Lovable, Bolt, v0, Replit, Base44) | Zero setup, instant preview | You own the repo and the cloud accounts; no platform lock-in; works in the agent you already use |
-| Agent starter kits (e.g. AI Coding Starter Kit, Vibe Coding Toolkit) | Good rules, skills, and workflows in-repo | Those leave cloud setup manual (clone, copy `.env.local.example`, paste keys). VibeStack automates provisioning and guides the human parts |
-| Spec workflows (OpenSpec) and working methods (Superpowers) on their own | A rigorous propose → apply → archive loop; disciplined brainstorming, planning, debugging and verification | VibeStack installs both, wires them together, adds the stack's rules (a plan must state the schema and who can read and write each table), and removes the need to know their commands |
-| Plain `create-next-app` + official skills/MCP | Canonical, maintained by the vendors | VibeStack composes these and adds onboarding, guardrails, and health checks |
+| Agent starter kits (e.g. AI Coding Starter Kit, Vibe Coding Toolkit) | Good rules, skills, and workflows in-repo | Those leave cloud setup manual (clone, copy `.env.local.example`, paste keys). Plumbwell automates provisioning and guides the human parts |
+| Spec workflows (OpenSpec) and working methods (Superpowers) on their own | A rigorous propose → apply → archive loop; disciplined brainstorming, planning, debugging and verification | Plumbwell installs both, wires them together, adds the stack's rules (a plan must state the schema and who can read and write each table), and removes the need to know their commands |
+| Plain `create-next-app` + official skills/MCP | Canonical, maintained by the vendors | Plumbwell composes these and adds onboarding, guardrails, and health checks |
 
 ---
 
@@ -178,7 +186,7 @@ one line into an agent and the agent drives the CLI. Every command must work wit
 ### 3.2 Non-goals (v1)
 
 - **No automated account creation.** No CAPTCHA bypassing, no ToS workarounds.
-- **No hosting of our own.** VibeStack has no backend, no accounts, no dashboard.
+- **No hosting of our own.** Plumbwell has no backend, no accounts, no dashboard.
 - **No stack choice.** One stack. No "pick your ORM" prompts.
 - **No mobile apps, no monorepos, no multi-tenant SaaS billing kit.**
 - **No local Supabase (Docker) requirement.** Too heavy for the primary persona.
@@ -203,11 +211,11 @@ one line into an agent and the agent drives the CLI. Every command must work wit
 ### 4.1 Zero to deployed (primary)
 
 Starting point: the user has a coding agent installed and an idea. They paste the line from the
-VibeStack homepage into the agent.
+Plumbwell homepage into the agent.
 
 | # | What happens | Who acts |
 | --- | --- | --- |
-| 1 | Agent runs `npx create-vibestack my-app --agent` | Agent |
+| 1 | Agent runs `npx create-plumbwell my-app --agent` | Agent |
 | 2 | CLI checks prerequisites (Node, git), scaffolds the app, installs dependencies, makes the first commit | CLI |
 | 3 | App runs locally; agent shows the URL | Agent |
 | 4 | CLI makes a temporary Vercel deployment and returns a live URL. No account yet | CLI |
@@ -215,7 +223,7 @@ VibeStack homepage into the agent.
 | 6 | CLI runs the login flows; browser opens; human approves | Human + CLI |
 | 7 | CLI creates the Supabase project, waits for the database, creates/links the Vercel project, writes env vars in both places, applies the starter migration | CLI |
 | 8 | CLI registers MCP servers; human approves each OAuth prompt on first use | CLI + Human |
-| 9 | `vibestack doctor` is all green; agent says what was set up, in plain English, and asks what to build | Agent |
+| 9 | `plumbwell doctor` is all green; agent says what was set up, in plain English, and asks what to build | Agent |
 
 Steps 5–8 are the only ones that need the human, and total about six clicks.
 
@@ -241,14 +249,14 @@ locally and to Vercel → agent verifies with a harmless API call → continues.
 
 ### 4.4 Come back later
 
-New session, ten days on. Auto-boot runs `vibestack doctor`. It finds the Supabase project
+New session, ten days on. Auto-boot runs `plumbwell doctor`. It finds the Supabase project
 paused for inactivity. The agent opens with: "Your database went to sleep because the app wasn't
 used for a week. Open this link and click *Restore*; it takes about a minute. I'll check when
 you're back." No failed command comes first.
 
 ### 4.5 Someone else clones the repo
 
-`vibestack doctor` sees a linked project but no local env file and no logins, and routes to the
+`plumbwell doctor` sees a linked project but no local env file and no logins, and routes to the
 same concierge steps, minus provisioning.
 
 ---
@@ -259,13 +267,13 @@ same concierge steps, minus provisioning.
 
 | Component | Ships as | Runs when | Responsibility |
 | --- | --- | --- | --- |
-| **`create-vibestack`** | npm package, run via `npx` | Once, at project creation | Prerequisite checks, scaffold from template, install, first commit, then hand off to `vibestack setup` |
-| **`vibestack`** (runtime CLI) | devDependency of the generated app | Throughout the project's life | `doctor`, `setup`, `secret set`, `env sync`, `mcp install`, `update`. The deterministic layer skills call |
+| **`create-plumbwell`** | npm package, run via `npx` | Once, at project creation | Prerequisite checks, scaffold from template, install, first commit, then hand off to `plumbwell setup` |
+| **`plumbwell`** (runtime CLI) | devDependency of the generated app | Throughout the project's life | `doctor`, `setup`, `secret set`, `env sync`, `mcp install`, `update`. The deterministic layer skills call |
 | **The agent files** | Files in the generated repo | Loaded by the agent each session | `AGENTS.md`, skills, MCP config. Published formats only, so any agent can read them |
 | **The template** | Directory in this repo, copied by the scaffolder | — | The Next.js app and its conventions |
-| **The skills** | Agent Skills, written once in this repo | Copied into the template; installable on their own | VibeStack's own skills: concierge, status, the stack's rules |
+| **The skills** | Agent Skills, written once in this repo | Copied into the template; installable on their own | Plumbwell's own skills: concierge, status, the stack's rules |
 | **The library** | Agent Skills, one per practice | Added to an app on request, through an OpenSpec change | DevOps and best practices: continuous integration, backups, a staging environment, error tracking and so on (§7.5) |
-| **Agent plugins** | One thin wrapper per agent that has a plugin system | Before a project exists | A start command and the concierge, so "install VibeStack" works where people expect it. Each declares Superpowers as a dependency where the agent's plugin format allows |
+| **Agent plugins** | One thin wrapper per agent that has a plugin system | Before a project exists | A start command and the concierge, so "install Plumbwell" works where people expect it. Each declares Superpowers as a dependency where the agent's plugin format allows |
 
 **Published protocols only.** The three formats every part is written in are Agent Skills
 (<https://agentskills.io>), `AGENTS.md`, and the Model Context Protocol. A plugin is a
@@ -275,15 +283,15 @@ optimisation, never the only thing that makes a step happen.
 The 0.1.0 draft had one CLI that ran once. The runtime CLI is new, and is the main structural
 change. The reasoning: a skill that says "append the key to `.env.local`, check `.gitignore`,
 then run `vercel env add` for three environments" will be executed slightly differently by
-every model on every run. A skill that says "run `vibestack secret set STRIPE_SECRET_KEY`" will
+every model on every run. A skill that says "run `plumbwell secret set STRIPE_SECRET_KEY`" will
 not. Skills hold judgment and conversation; the CLI holds procedure.
 
-> The npm name `vibestack` is taken by an unrelated package, so the runtime CLI is published as a
-> scoped package that installs a `vibestack` command. `create-vibestack` is available.
+> Checked on npm on 4 December 2026: `plumbwell` and `create-plumbwell` are both free, so the
+> runtime CLI is the package `plumbwell` and installs a command of the same name.
 
 ### 5.2 The agent contract
 
-Every `vibestack` command supports:
+Every `plumbwell` command supports:
 
 - `--json`: a single JSON document on stdout; human-readable progress on stderr.
 - **No prompts without a TTY.** If input is needed and none can be given, exit with a structured
@@ -297,8 +305,8 @@ Every `vibestack` command supports:
   "step": "supabase_login",
   "say": "You need a free Supabase account. Open the link and choose Continue with GitHub.",
   "url": "https://supabase.com/dashboard/sign-up",
-  "then": "vibestack setup --resume",
-  "verify": "vibestack doctor --only supabase_auth"
+  "then": "plumbwell setup --resume",
+  "verify": "plumbwell doctor --only supabase_auth"
 }
 ```
 
@@ -312,18 +320,18 @@ done" goes stale: tokens expire, projects pause, a teammate clones the repo. So:
 
 | File | Committed | Contains |
 | --- | --- | --- |
-| `.vibestack/project.json` | Yes | Non-secret identity: template version, Supabase project ref, Vercel project and team IDs, chosen region |
-| `.vibestack/local.json` | No (gitignored) | Per-machine cache: last doctor result, resume point of an interrupted setup, user's stated preferences (e.g. "skipped GitHub") |
-| Auth status, env completeness, project health | — | **Never stored.** `vibestack doctor` computes them live |
+| `.plumbwell/project.json` | Yes | Non-secret identity: template version, Supabase project ref, Vercel project and team IDs, chosen region |
+| `.plumbwell/local.json` | No (gitignored) | Per-machine cache: last doctor result, resume point of an interrupted setup, user's stated preferences (e.g. "skipped GitHub") |
+| Auth status, env completeness, project health | — | **Never stored.** `plumbwell doctor` computes them live |
 
-### 5.4 `vibestack doctor`
+### 5.4 `plumbwell doctor`
 
 Checks, in dependency order. Each has an id, a plain-English label, a status
 (`ok` / `todo_auto` / `todo_human` / `warn`), and a next step.
 
 | Group | Checks |
 | --- | --- |
-| Machine | Node version · git installed · package manager · inside a VibeStack project |
+| Machine | Node version · git installed · package manager · inside a Plumbwell project |
 | Accounts | Supabase CLI authenticated · Vercel CLI authenticated |
 | Cloud | Supabase project exists and is active (not paused) · Vercel project linked |
 | Wiring | Required env vars present locally · same vars present on Vercel · values match the linked project |
@@ -337,8 +345,8 @@ Checks, in dependency order. Each has an id, a plain-English label, a status
 
 | Agent | Mechanism |
 | --- | --- |
-| Claude Code | A session-start hook in `.claude/settings.json` runs `vibestack doctor --json --quick` and injects the result |
-| Others | `AGENTS.md` opens with: "Before your first action in a session, run `vibestack doctor --json`." |
+| Claude Code | A session-start hook in `.claude/settings.json` runs `plumbwell doctor --json --quick` and injects the result |
+| Others | `AGENTS.md` opens with: "Before your first action in a session, run `plumbwell doctor --json`." |
 
 `--quick` skips network calls so the hook adds well under a second; the full check runs on
 demand or when the quick check finds something.
@@ -353,10 +361,10 @@ Priorities: **P0** = required for the phase listed · **P1** = should have · **
 
 | ID | Requirement | Pri | Phase |
 | --- | --- | --- | --- |
-| FR-SCAF-001 | `npx create-vibestack <name>` produces a running app with one command; interactive for humans, flag-driven for agents | P0 | 1 |
+| FR-SCAF-001 | `npx create-plumbwell <name>` produces a running app with one command; interactive for humans, flag-driven for agents | P0 | 1 |
 | FR-SCAF-002 | Prerequisite check with plain-English fixes and install links (Node version, git, git identity) | P0 | 1 |
 | FR-SCAF-003 | Scaffolded app builds, type-checks, and lints clean with zero edits | P0 | 1 |
-| FR-SCAF-004 | `vibestack setup` provisions Supabase and Vercel end-to-end, and resumes after interruption | P0 | 1 |
+| FR-SCAF-004 | `plumbwell setup` provisions Supabase and Vercel end-to-end, and resumes after interruption | P0 | 1 |
 | FR-SCAF-005 | Env vars written to `.env.local` and to Vercel (production, preview, development) with no human editing | P0 | 1 |
 | FR-SCAF-006 | Starter schema applied: `profiles` table tied to auth users, RLS on | P0 | 1 |
 | FR-SCAF-007 | Working auth out of the box: sign up, sign in, sign out, protected route | P0 | 1 |
@@ -364,14 +372,14 @@ Priorities: **P0** = required for the phase listed · **P1** = should have · **
 | FR-SCAF-009 | Optional GitHub repo creation and Vercel Git connection, so pushes create previews | P1 | 1 |
 | FR-SCAF-010 | Account-less temporary deploy before sign-up (D5) | P1 | 1 |
 | FR-SCAF-011 | MCP servers for Supabase and Vercel registered for the detected agent(s), scoped to this project | P0 | 2 |
-| FR-SCAF-012 | `vibestack update` pulls newer plugin files (skills, `AGENTS.md` sections) without touching app code | P1 | 2 |
+| FR-SCAF-012 | `plumbwell update` pulls newer plugin files (skills, `AGENTS.md` sections) without touching app code | P1 | 2 |
 
 ### 6.2 Agent workflow
 
 | ID | Requirement | Pri | Phase |
 | --- | --- | --- | --- |
 | FR-FLOW-001 | `AGENTS.md` constitution: architecture rules, safety rules, where things go, when to stop and ask | P0 | 1 |
-| FR-FLOW-002 | `vibe-status`: renders `doctor` as a checklist with the single next step | P0 | 1 |
+| FR-FLOW-002 | `plumb-status`: renders `doctor` as a checklist with the single next step | P0 | 1 |
 | FR-FLOW-003 | A request for new behaviour becomes an OpenSpec change (behaviour, data model, access rules per table, screens) before any code, and the agent stops for a plain-English yes | P0 | 1 |
 | FR-FLOW-004 | The agent builds only from an approved change, task by task, and archives it when the user accepts the result | P0 | 1 |
 | FR-FLOW-005 | OpenSpec is installed and initialised in the generated app, pinned, with its skills in `.agents/skills/` and a `config.yaml` carrying the stack's rules | P0 | 1 |
@@ -382,7 +390,7 @@ Priorities: **P0** = required for the phase listed · **P1** = should have · **
 | FR-FLOW-006 | Debug loop: on a failed build, deploy, or query, the agent fetches logs itself (CLI or MCP) and proposes a fix; it asks the human only after two failed attempts, with a summary rather than a trace | P0 | 2 |
 | FR-FLOW-007 | RLS audit runs before a change is called done and in CI; a table without RLS fails the check | P0 | 2 |
 | FR-FLOW-008 | After a preview deploy, a three-step manual test list specific to the change, for phone and desktop | P1 | 2 |
-| FR-FLOW-009 | `vibe-launch`: pre-production checklist (separate production database, auth email settings, custom domain, plan limits) | P1 | 3 |
+| FR-FLOW-009 | `plumb-launch`: pre-production checklist (separate production database, auth email settings, custom domain, plan limits) | P1 | 3 |
 
 **How the two tools fit together.** OpenSpec owns the documents: the proposal, the
 requirements with their scenarios, the design, the task list, and the archive. Superpowers owns
@@ -401,17 +409,17 @@ in this project and where OpenSpec comes in.
 | "I want to add…", "Can it also…" | Brainstorm with the user, then propose an OpenSpec change; wait for yes; build; verify; archive |
 | "It's broken", "I get an error" | Systematic debugging; a fix takes the short path |
 | "Change the colour", "Fix this typo" | The short path |
-| "Is it set up?", "What's next?" | `vibe-status` |
-| "Add payments", "Send emails" | `vibe-connect`, inside an OpenSpec change |
-| Anything that needs an account, a key or a click | `vibe-concierge` |
+| "Is it set up?", "What's next?" | `plumb-status` |
+| "Add payments", "Send emails" | `plumb-connect`, inside an OpenSpec change |
+| Anything that needs an account, a key or a click | `plumb-concierge` |
 
-**What VibeStack adds to OpenSpec.** A `config.yaml` whose rules make every proposal state, in
+**What Plumbwell adds to OpenSpec.** A `config.yaml` whose rules make every proposal state, in
 plain words first, who can see and change each piece of data, and make every task list end with
 the checks. A proposal without the access section does not validate. Approval is asked for in a
 short plain summary; the user is never required to read the change folder.
 
 **Superpowers as a dependency (FR-FLOW-011).** Its skills are plain Agent Skills under an MIT
-licence. The scaffolder installs the ones VibeStack uses into `.agents/skills/` with the
+licence. The scaffolder installs the ones Plumbwell uses into `.agents/skills/` with the
 cross-agent `skills` installer, which writes `skills-lock.json` with the commit and a content
 hash for each. That is the dependency declaration: it is in the repository, the same for every
 agent and every teammate, and updated on purpose. Superpowers' own plugin starts each session
@@ -419,7 +427,7 @@ by loading `using-superpowers` through a hook; here the first line of `AGENTS.md
 job, because not every agent has hooks.
 
 Where an agent has a plugin system with dependencies (Claude Code's `plugin.json` has a
-`dependencies` field), VibeStack's plugin for that agent also declares Superpowers there.
+`dependencies` field), Plumbwell's plugin for that agent also declares Superpowers there.
 Whether a session that has both the plugin and the in-repo copies sees each skill twice is a
 spike (§12.4).
 
@@ -428,9 +436,9 @@ spike (§12.4).
 | ID | Requirement | Pri | Phase |
 | --- | --- | --- | --- |
 | FR-CONC-001 | **Account concierge.** Detects missing Supabase/Vercel auth, gives the sign-up deep link, recommends GitHub sign-in, runs the login flow when the user says ready, verifies with `whoami` | P0 | 1 |
-| FR-CONC-002 | **Secret capture.** `vibestack secret set <NAME>` prompts with hidden input, validates the format, writes `.env.local`, syncs to Vercel, prints only a masked confirmation | P0 | 1 |
-| FR-CONC-003 | **Chat-paste fallback.** If the user pastes a key into chat anyway, or cannot use a terminal, the agent stores it via `vibestack secret set <NAME> --stdin`, never repeats it, and tells the user once that the key is now in their chat history and how to rotate it | P0 | 1 |
-| FR-CONC-004 | **Service connect** (`vibe-connect`): scaffold integration → deep link to the exact key page → capture → verify with a harmless call | P0 | 3 |
+| FR-CONC-002 | **Secret capture.** `plumbwell secret set <NAME>` prompts with hidden input, validates the format, writes `.env.local`, syncs to Vercel, prints only a masked confirmation | P0 | 1 |
+| FR-CONC-003 | **Chat-paste fallback.** If the user pastes a key into chat anyway, or cannot use a terminal, the agent stores it via `plumbwell secret set <NAME> --stdin`, never repeats it, and tells the user once that the key is now in their chat history and how to rotate it | P0 | 1 |
+| FR-CONC-004 | **Service connect** (`plumb-connect`): scaffold integration → deep link to the exact key page → capture → verify with a harmless call | P0 | 3 |
 | FR-CONC-005 | **Limit guardrails.** Recognize known limit and billing errors and translate them into a link plus steps (catalog in §10) | P0 | 1 |
 | FR-CONC-006 | **Paused-project recovery.** Detect a paused Supabase project at session start and guide the restore | P0 | 1 |
 | FR-CONC-007 | Every concierge message follows the voice rules in §6.4 | P0 | 1 |
@@ -470,23 +478,23 @@ Key format validation (FR-CONC-002) catches the commonest mistake cheaply: pasti
 my-app/
 ├── AGENTS.md                      # Constitution: read by Codex, Cursor, and others
 ├── CLAUDE.md                      # One line: @AGENTS.md
-├── .agents/skills/                # VibeStack skills (cross-agent location)
+├── .agents/skills/                # Plumbwell skills (cross-agent location)
 │   ├── openspec*/                 # OpenSpec's skills, written by `openspec init`
 │   ├── using-superpowers/ …       # Superpowers' skills, pinned in skills-lock.json
-│   ├── vibe-concierge/SKILL.md    # Accounts, secrets, limits, recovery
-│   ├── vibe-status/SKILL.md       # Render `doctor` as a checklist with one next step
-│   ├── vibe-data/SKILL.md         # House rules for migrations, queries, RLS
+│   ├── plumb-concierge/SKILL.md    # Accounts, secrets, limits, recovery
+│   ├── plumb-status/SKILL.md       # Render `doctor` as a checklist with one next step
+│   ├── plumb-data/SKILL.md         # House rules for migrations, queries, RLS
 │   ├── impeccable/ …              # Design commands and the detector, pinned in skills-lock.json
-│   ├── vibe-ui/SKILL.md           # Tokens, primitives, where a component goes, which tool when
-│   ├── vibe-ship/SKILL.md         # Deploy, preview, review checklist, debug loop
-│   └── vibe-connect/              # Phase 3: one reference file per service
+│   ├── plumb-ui/SKILL.md           # Tokens, primitives, where a component goes, which tool when
+│   ├── plumb-ship/SKILL.md         # Deploy, preview, review checklist, debug loop
+│   └── plumb-connect/              # Phase 3: one reference file per service
 ├── .claude/
 │   ├── skills/                    # Mirror of .agents/skills (generated; see below)
 │   └── settings.json              # Session-start hook, permissions
 ├── .mcp.json                      # Claude Code MCP servers (project scope)
 ├── .cursor/mcp.json               # Cursor MCP servers
 ├── skills-lock.json               # Commit and hash of every installed outside skill
-├── .vibestack/project.json        # Non-secret project identity
+├── .plumbwell/project.json        # Non-secret project identity
 ├── DESIGN.md                      # The app's look: tokens and the reasons for them
 ├── openspec/
 │   ├── config.yaml                # The stack's rules for every proposal and task list
@@ -511,7 +519,7 @@ my-app/
 **Skill locations.** `.agents/skills/` is the cross-client convention in the Agent Skills
 guidance; clients also commonly scan their own directory, and many scan `.claude/skills/`.
 Symlinks would avoid duplication but break on Windows without developer mode, so
-`.claude/skills/` is a generated copy, kept in step by `vibestack update` and verified by
+`.claude/skills/` is a generated copy, kept in step by `plumbwell update` and verified by
 `doctor`. Which clients need the mirror at all is a spike (§12).
 
 **Skill rules** (from the Agent Skills specification): `name` must match its directory, be
@@ -521,10 +529,10 @@ say when to use the skill; keep `SKILL.md` under 500 lines and push detail into 
 ### 7.2 Vendor skills
 
 Supabase and Vercel both publish maintained skills (`npx skills add supabase/agent-skills`,
-Vercel's `vercel-react-best-practices`, `deploy-to-vercel`, and others). VibeStack installs a
+Vercel's `vercel-react-best-practices`, `deploy-to-vercel`, and others). Plumbwell installs a
 pinned set of these at scaffold time rather than writing its own Postgres or React guidance.
-VibeStack's own skills cover only what the vendors cannot: this project's conventions, the
-plan/build loop, and the concierge. `vibe-data` says "migrations only, RLS always, reads in
+Plumbwell's own skills cover only what the vendors cannot: this project's conventions, the
+plan/build loop, and the concierge. `plumb-data` says "migrations only, RLS always, reads in
 `server/queries`"; it defers to the Supabase skill for *how* to write a good policy.
 
 **Design** follows the same rule: adopt, do not write. Three outside pieces, each pinned:
@@ -536,7 +544,7 @@ plan/build loop, and the concierge. `vibe-data` says "migrations only, RLS alway
 | The DESIGN.md format (Google, Apache-2.0) | One file for the app's look, with a command that lints it | Set-up, and a check |
 
 Impeccable's telemetry is turned off in a generated app. Its detector's engine is a compiled
-program, so its version is pinned exactly and moved only on purpose. `vibe-ui` holds only what
+program, so its version is pinned exactly and moved only on purpose. `plumb-ui` holds only what
 these cannot know: use the tokens, use the primitives, where a component goes, and which of
 the above to use when.
 
@@ -553,7 +561,7 @@ vendor's bundle, the concierge offers to install it as well (decided 4 December 
 | Supabase and Vercel skills | `.agents/skills/` | The same installer | `skills-lock.json` |
 
 `doctor` compares the installed skills with the lock file and reports any that were edited or
-are missing. `vibestack update` moves the pins forward on purpose.
+are missing. `plumbwell update` moves the pins forward on purpose.
 
 ### 7.3 Architecture rules (enforced)
 
@@ -567,7 +575,7 @@ Rules are only as good as their enforcement. Each has a mechanism beyond prose.
 | The secret key is used only in `lib/supabase/admin.ts`, which is server-only | `server-only` import + lint rule restricting the import path |
 | No secret under a `NEXT_PUBLIC_` name | `lib/env.ts` schema + `doctor` |
 | The app's code never queries the database from the browser: reads go through `server/queries`, writes through `server/actions`, inputs validated with a schema (§7.4, FR-METH-004) | A boundary check: browser code may import only the sign-in client |
-| UI uses `components/ui` primitives and theme tokens; no raw hex colors | Lint rule + `vibe-ui` skill |
+| UI uses `components/ui` primitives and theme tokens; no raw hex colors | Lint rule + `plumb-ui` skill |
 | No new dependency without saying why | `AGENTS.md` |
 
 ### 7.4 Data access
@@ -605,8 +613,8 @@ an agent to trip over later. It holds no example feature.
 | App | A landing page, sign-up, sign-in, sign-out, a signed-in home and an account page, inside an app shell (below) |
 | Design | `DESIGN.md`, theme tokens generated from it, light and dark, about fifteen shadcn/ui primitives, a style page |
 | Data | A `profiles` table with RLS, one query, one server action, generated types |
-| Agent | `AGENTS.md` with the routing table; OpenSpec; Superpowers' skills; VibeStack's skills |
-| Tooling | The `vibestack` command, lint, type-check, the RLS check, MCP configuration |
+| Agent | `AGENTS.md` with the routing table; OpenSpec; Superpowers' skills; Plumbwell's skills |
+| Tooling | The `plumbwell` command, lint, type-check, the RLS check, MCP configuration |
 | Method | `docs/conventions.md`, the first decision records, and a guide in each working directory (§7.6) |
 | Record | One open change, `set-up-project`, already written and waiting (below) |
 
@@ -629,7 +637,7 @@ ends up needing, and the two shapes every feature copies.
 name, who it is for, the tone, a colour) and writes `DESIGN.md` from the answers. A person who
 skips them gets a neutral look and can answer later; nothing else waits on it.
 
-**Design checks.** Three, all `vibestack check` subcommands (FR-METH-008):
+**Design checks.** Three, all `plumbwell check` subcommands (FR-METH-008):
 
 | Check | When | Needs |
 | --- | --- | --- |
@@ -664,7 +672,7 @@ getting the whole system running. Its tasks are the set-up steps, in order:
 8. Connect the agent to Supabase and Vercel (MCP).
 9. Sign up in the live app as the first user.
 
-Each task is one `vibestack` command or one concierge step, and is ticked from what `doctor`
+Each task is one `plumbwell` command or one concierge step, and is ticked from what `doctor`
 finds, not from memory. The proposal says in plain words what each service is for and what it
 costs. When the last task is done the agent archives the change, and `openspec/specs/` then
 holds the app's first capabilities: how it is hosted and configured, and how accounts work.
@@ -681,18 +689,18 @@ limiting · tests for the parts that matter.
 An entry is an Agent Skill, so any agent can use it and it can be installed on its own:
 
 - its description says when a person needs it, in their words ("my app went down and I didn't know");
-- its body tells the agent how to apply it to a VibeStack app, as an OpenSpec change;
+- its body tells the agent how to apply it to a Plumbwell app, as an OpenSpec change;
 - its `references/` explain the practice in plain language, for the teaching moment;
 - its `assets/` hold any files it adds.
 
 Entries are not installed into a new app. `AGENTS.md` tells the agent the library exists and
 how to look in it; `doctor` may suggest one when it sees the need (a deployed app with no
-backups). An entry is fetched from the VibeStack repository with the `skills` installer and
+backups). An entry is fetched from the Plumbwell repository with the `skills` installer and
 recorded in `skills-lock.json` like any other outside skill.
 
 ### 7.6 The method a generated app carries
 
-A person building with an agent has no senior engineer to keep the work in order. VibeStack
+A person building with an agent has no senior engineer to keep the work in order. Plumbwell
 puts that discipline in files the agent reads at the start of every session, and in checks
 that hold it to them. Skills are loaded only when they match a task; a convention has to hold
 all the time, so it lives in documents `AGENTS.md` points to.
@@ -702,7 +710,7 @@ all the time, so it lives in documents `AGENTS.md` points to.
 | `AGENTS.md` | What applies everywhere, the routing table, the rules that do not bend, and where to look | Read at the start of every session |
 | `docs/conventions.md` | How things are named, shaped and changed | Named in every guide; lint rules and checks where a rule can be checked |
 | `docs/decisions/` | One record per costly choice, with its reasons | The agent reads the list before planning, and adds a record when a change makes such a choice |
-| A guide in each working directory | What the directory is for, its layout, its rules, how to test there | `vibestack guides check`, the same check this repository uses |
+| A guide in each working directory | What the directory is for, its layout, its rules, how to test there | `plumbwell guides check`, the same check this repository uses |
 
 **What the conventions cover.** The template's document is written with the template; these
 are its sections.
@@ -723,7 +731,7 @@ are its sections.
 
 **The conventions are a catalogue.** Each rule is one file with a stable id, a one-line
 summary, a tier, the directory it applies to, its source, its check and the fix its check
-prints. `vibestack conventions build` assembles an app's rule set from them, the same way
+prints. `plumbwell conventions build` assembles an app's rule set from them, the same way
 every time:
 
 | Tier | Where the summary goes | When the agent reads it |
@@ -751,12 +759,12 @@ app outgrows.
 | --- | --- | --- | --- |
 | FR-METH-001 | A generated app has `docs/conventions.md` covering the areas above, and every guide in the app sends the agent to it | P0 | 1 |
 | FR-METH-002 | A generated app has `docs/decisions/` with its first records and a format; the agent adds a record when a change makes a choice that is costly to reverse | P0 | 1 |
-| FR-METH-003 | From the first day, every working directory in a generated app has a guide, and `vibestack guides check` fails when a guide is missing, incomplete or names something that does not exist | P0 | 1 |
+| FR-METH-003 | From the first day, every working directory in a generated app has a guide, and `plumbwell guides check` fails when a guide is missing, incomplete or names something that does not exist | P0 | 1 |
 | FR-METH-004 | The browser in a generated app reaches data only through the app's server, and a check fails when browser code imports a database client or names a database address | P0 | 1 |
 | FR-METH-005 | A generated app's first OpenSpec change is its own set-up, with tasks ticked from `doctor` | P0 | 1 |
 | FR-METH-006 | A library entry that brings a new practice brings its rule files, and adding or removing the entry rebuilds the app's rule set | P1 | 2 |
-| FR-METH-007 | The conventions are a catalogue of one rule per file; `vibestack conventions build` writes the index, the directory guides' conventions and the reference bodies from it, and a check fails when they are stale or over budget | P0 | 1 |
-| FR-METH-008 | Every rule that can be checked has a `vibestack check` subcommand. A failure names the rule, the place, the fault, the exact fix, the command to run again and the rule's body, and returns the same as data with `--json` | P0 | 1 |
+| FR-METH-007 | The conventions are a catalogue of one rule per file; `plumbwell conventions build` writes the index, the directory guides' conventions and the reference bodies from it, and a check fails when they are stale or over budget | P0 | 1 |
+| FR-METH-008 | Every rule that can be checked has a `plumbwell check` subcommand. A failure names the rule, the place, the fault, the exact fix, the command to run again and the rule's body, and returns the same as data with `--json` | P0 | 1 |
 | FR-METH-009 | The checks run from Git hooks before a commit and before a push, in continuous integration and in the Vercel build. A failed check blocks | P0 | 1 |
 | FR-METH-010 | Hooks for each supported agent ship in a generated app by default. They call the same check commands and add no rule that exists nowhere else | P0 | 1 |
 
@@ -766,7 +774,7 @@ app outgrows.
 
 ### 8.1 Flow
 
-`vibestack setup` is a resumable sequence. Each step checks whether it is already satisfied.
+`plumbwell setup` is a resumable sequence. Each step checks whether it is already satisfied.
 
 1. **Supabase auth.** `supabase login` (browser flow; `--no-browser` prints a link instead;
    `--token` for environments with no browser).
@@ -848,7 +856,7 @@ local database, because that needs Docker.
 
 Registration per agent: Claude Code via project-scope `.mcp.json`; Cursor via
 `.cursor/mcp.json`; Codex via `codex mcp add` (user-level config, so it cannot be committed and
-must be run on each machine by `vibestack mcp install`).
+must be run on each machine by `plumbwell mcp install`).
 
 Defaults: always project-scoped. Write access is allowed against the development project so the
 agent can run migrations. The production project's MCP connection is read-only. Supabase's own guidance is to keep per-call approval on and not to point agents at
@@ -860,7 +868,7 @@ production data; the template follows it.
 
 ### 9.1 Agents
 
-VibeStack is not built for one agent. These three are the ones tested first; any agent that
+Plumbwell is not built for one agent. These three are the ones tested first; any agent that
 reads `AGENTS.md` and Agent Skills should work, and nothing may depend on a feature only one
 of them has.
 
@@ -919,7 +927,7 @@ it can be updated without changing skills.
 | Auth redirect goes to `localhost` in production | `doctor` checks Auth URL config | Fix automatically; explain in one sentence |
 | Table without RLS | RLS audit | Block the build step; propose policies in the change |
 | Port in use, stale `node_modules`, Node too old | Prerequisite and dev-server checks | Specific fix, never a raw trace |
-| Hosting plan limits or terms relevant to launch | `vibe-launch` | Plain-English summary with links to the current pricing pages |
+| Hosting plan limits or terms relevant to launch | `plumb-launch` | Plain-English summary with links to the current pricing pages |
 
 Limits and prices change. The catalog stores the link and the detection pattern, and quotes
 numbers only where the source page is cited in §15.
@@ -954,7 +962,7 @@ Instructions are advisory; models sometimes ignore them. Defense in depth:
 | Git hooks | Before a commit and before a push, the checks run and a failure blocks, with a message that tells the agent the exact fix (FR-METH-008, FR-METH-009) |
 | The Vercel build and continuous integration | The same checks, where a laptop cannot skip them |
 | Agent hooks | Shipped by default for each supported agent: the same checks sooner, and a guard that stops a destructive command and asks the person. Where the agent supports them, deny rules for known destructive commands |
-| CLI | `vibestack` has no command that deletes cloud resources. Destructive SQL through `vibestack` requires `--i-understand` plus an interactive confirmation that an agent without a TTY cannot give |
+| CLI | `plumbwell` has no command that deletes cloud resources. Destructive SQL through `plumbwell` requires `--i-understand` plus an interactive confirmation that an agent without a TTY cannot give |
 | MCP | Project-scoped; read-only against production |
 | Repo | `.gitignore` for env files, `doctor` safety checks |
 | Database | RLS on everything; the secret key is confined to one server-only module |
@@ -985,7 +993,7 @@ Instructions are advisory; models sometimes ignore them. Defense in depth:
 | Feature requests where the agent planned before coding | Over 90% | Eval suite |
 | Unassisted recovery from the cataloged errors | Over 80% | Eval suite with injected faults |
 
-**Telemetry.** None for now (decided 4 December 2026). VibeStack sends no usage data, and turns
+**Telemetry.** None for now (decided 4 December 2026). Plumbwell sends no usage data, and turns
 off the telemetry of the tools it installs where they have a switch. Completion is learnt from
 moderated tests and from what people report. The door stays open: if telemetry is added later
 it is the owner's decision, opt-in, asked once in plain words, anonymous and step-level only
@@ -1054,9 +1062,9 @@ The codes D1 to D12 used above are the question numbers in those files.
 
 ### Phase 1 — MVP: zero to deployed
 
-**Scope:** `create-vibestack` · template with auth and starter schema · `vibestack setup`,
+**Scope:** `create-plumbwell` · template with auth and starter schema · `plumbwell setup`,
 `doctor`, `secret set`, `env sync` · `AGENTS.md` with the routing table · OpenSpec initialised
-and Superpowers' skills pinned · `vibe-concierge` and `vibe-status` skills ·
+and Superpowers' skills pinned · `plumb-concierge` and `plumb-status` skills ·
 error catalog v1 · Claude Code as the reference agent, Codex and Cursor working via `AGENTS.md`.
 
 **Exit criteria:**
@@ -1069,7 +1077,7 @@ error catalog v1 · Claude Code as the reference agent, Codex and Cursor working
 ### Phase 2 — Plan, build, and self-heal
 
 **Scope:** MCP auto-wiring · RLS audit · debug loop · the review checklist ·
-`vibestack update` · full skill support in Codex and Cursor.
+`plumbwell update` · full skill support in Codex and Cursor.
 
 **Exit criteria:**
 
@@ -1080,13 +1088,13 @@ error catalog v1 · Claude Code as the reference agent, Codex and Cursor working
 
 ### Phase 3 — Connect and launch
 
-**Scope:** `vibe-connect` for Stripe, Resend, an upload provider, and an AI provider, including
-webhook setup · `vibe-launch` with the production split and custom domain.
+**Scope:** `plumb-connect` for Stripe, Resend, an upload provider, and an AI provider, including
+webhook setup · `plumb-launch` with the production split and custom domain.
 
 **Exit criteria:**
 
 - Each service goes from request to a verified working call with at most three human actions.
-- `vibe-launch` produces a separate production database with data-safe migration steps.
+- `plumb-launch` produces a separate production database with data-safe migration steps.
 
 ### Later
 

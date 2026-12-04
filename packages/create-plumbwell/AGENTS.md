@@ -1,16 +1,16 @@
-# Guide for agents: `packages/create-vibestack`
+# Guide for agents: `packages/create-plumbwell`
 
 ## What this directory is for
 
-`create-vibestack`: the command a person (or, more often, their agent) runs once to get a new app. It checks the machine, copies the template, installs, and makes the first commit. Today it only answers `--help` and `--version`; everything else is still to be built.
+`create-plumbwell`: the command a person (or, more often, their agent) runs once to get a new app. It checks the machine, copies the template, installs, and makes the first commit. Today it only answers `--help` and `--version`; everything else is still to be built.
 
 ## Layout
 
-- `packages/create-vibestack/src/bin.ts`: the entry point `npx` runs. It only calls `run` and sets the exit code.
-- `packages/create-vibestack/src/cli.ts`: `run(argv, out)`, the whole command as a function.
-- `packages/create-vibestack/src/version.ts`: the version, read from `packages/create-vibestack/package.json`.
-- `packages/create-vibestack/test/`: unit tests.
-- `packages/create-vibestack/tsconfig.build.json`: what `tsc` emits to `dist`; `packages/create-vibestack/tsconfig.json` type-checks the tests too.
+- `packages/create-plumbwell/src/bin.ts`: the entry point `npx` runs. It only calls `run` and sets the exit code.
+- `packages/create-plumbwell/src/cli.ts`: `run(argv, out)`, the whole command as a function.
+- `packages/create-plumbwell/src/version.ts`: the version, read from `packages/create-plumbwell/package.json`.
+- `packages/create-plumbwell/test/`: unit tests.
+- `packages/create-plumbwell/tsconfig.build.json`: what `tsc` emits to `dist`; `packages/create-plumbwell/tsconfig.json` type-checks the tests too.
 
 ## Before you work here
 
@@ -39,9 +39,9 @@
 - Unit tests for pure logic: argument parsing, messages, decisions about what to do next. No test spawns a process, reaches the network or needs an account.
 
 ```sh
-pnpm exec vitest run packages/create-vibestack
-pnpm --filter create-vibestack typecheck
-pnpm --filter create-vibestack build
+pnpm exec vitest run packages/create-plumbwell
+pnpm --filter create-plumbwell typecheck
+pnpm --filter create-plumbwell build
 ```
 
 - After a build, run the built entry point with `--help` to see the command start. Scaffolding to a real folder and provisioning against real accounts are run by hand for now.
@@ -50,7 +50,7 @@ pnpm --filter create-vibestack build
 
 - **Imports:** nothing from the workspace.
 - **Reads:** the contents of `templates/default`, which it copies into a new app (not wired up yet).
-- **Published:** to npm as `create-vibestack`. Nothing is published until the owner chooses a licence.
+- **Published:** to npm as `create-plumbwell`. Nothing is published until the owner chooses a licence.
 
 ## When to change this guide
 

@@ -11,7 +11,7 @@ function capture() {
   };
 }
 
-describe("create-vibestack cli", () => {
+describe("create-plumbwell cli", () => {
   it("prints help", async () => {
     const { out, logs } = capture();
     expect(await run(["--help"], out)).toBe(0);

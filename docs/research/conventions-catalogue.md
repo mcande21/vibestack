@@ -32,7 +32,7 @@ added_by: base                   # or the library entry that brings it
 Why (two or three plain sentences). An incorrect example. A correct one. How to verify.
 ```
 
-**How an app's rule set is assembled**, by `vibestack conventions build`, the same way every time:
+**How an app's rule set is assembled**, by `plumbwell conventions build`, the same way every time:
 
 | Tier | Where its summary goes | When the agent reads it |
 |---|---|---|
@@ -130,7 +130,7 @@ Each of these needs an account, a paid plan or a service the skeleton does not h
 
 ## What this means for hooks
 
-The hooks research recommends that every check be one `vibestack check` subcommand, run by Git hooks before a commit and a push, again in continuous integration and in the Vercel build, with agent-specific hooks as thin optional adapters. The "Check" columns above are the list of those subcommands: the secret scan, the boundary script, the import-path lint, the migration parse, the advisors, the generated-file and budget checks, the guides check and OpenSpec validation.
+The hooks research recommends that every check be one `plumbwell check` subcommand, run by Git hooks before a commit and a push, again in continuous integration and in the Vercel build, with agent-specific hooks as thin optional adapters. The "Check" columns above are the list of those subcommands: the secret scan, the boundary script, the import-path lint, the migration parse, the advisors, the generated-file and budget checks, the guides check and OpenSpec validation.
 
 The owner ruled on 4 December 2026 (`docs/build/decisions.md`): a failed check blocks, the checks run in the Vercel build, the agent adapters ship by default, "no code without an open change" blocks with a flag to bypass, and the destructive-command guard is in the first phase.
 
@@ -141,8 +141,8 @@ check: data-rls-on-every-table        FAILED
 where: supabase/migrations/20261204_add_recipes.sql, line 3
 what:  The table "recipes" is created without Row Level Security.
 fix:   Add "alter table public.recipes enable row level security;" and one
-       policy per operation, in this same file. Then run: vibestack check rls
-read:  .agents/skills/vibestack-conventions/references/data-rls-on-every-table.md
+       policy per operation, in this same file. Then run: plumbwell check rls
+read:  .agents/skills/plumbwell-conventions/references/data-rls-on-every-table.md
 ```
 
 The rule's id, the place, the fault, the exact fix, the command to run again and the rule's body. With `--json` the same fields are returned as data.

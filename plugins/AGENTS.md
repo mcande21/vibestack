@@ -2,7 +2,7 @@
 
 ## What this directory is for
 
-Optional wrappers, one per agent that has a plugin system, so that "install VibeStack" works where a person expects it. A wrapper holds a start command and the concierge skill, and declares Superpowers as a dependency where the agent's format allows. Nothing is here yet, and none is planned for the first phase: VibeStack is agent-neutral from the start (decision record 0001).
+Optional wrappers, one per agent that has a plugin system, so that "install Plumbwell" works where a person expects it. A wrapper holds a start command and the concierge skill, and declares Superpowers as a dependency where the agent's format allows. Nothing is here yet, and none is planned for the first phase: Plumbwell is agent-neutral from the start (decision record 0001).
 
 ## Layout
 
@@ -14,7 +14,7 @@ Optional wrappers, one per agent that has a plugin system, so that "install Vibe
 - `docs/conventions.md`: the names, the shape of the code and the habits that apply everywhere.
 - `docs/decisions/README.md`: record 0001.
 - `docs/spec/01-product-specification.md`, sections 5.1 and 9.1.
-- `docs/build/decisions.md`: the owner's ruling that VibeStack works with any agent and uses published protocols.
+- `docs/build/decisions.md`: the owner's ruling that Plumbwell works with any agent and uses published protocols.
 - The agent's current plugin documentation. Plugin formats change often.
 
 ### Skills
@@ -23,7 +23,7 @@ Optional wrappers, one per agent that has a plugin system, so that "install Vibe
 
 ## Conventions
 
-- **A wrapper adds nothing the repository of a generated app does not also hold.** If a person never installs a plugin, VibeStack works the same. A plugin is a way in, never a requirement.
+- **A wrapper adds nothing the repository of a generated app does not also hold.** If a person never installs a plugin, Plumbwell works the same. A plugin is a way in, never a requirement.
 - **Skills are copied from `skills`**, never written here.
 - **A hook is an optimisation.** Whatever a hook does, the generated app's own guide also tells the agent to do.
 - **Dependencies are declared in the agent's own way**, with a version range, and the manifest says where the fact was checked and when.
@@ -40,7 +40,7 @@ pnpm guides:check
 ## How it connects
 
 - **Copies from:** `skills`.
-- **Runs:** `packages/create-vibestack`, through `npx`.
+- **Runs:** `packages/create-plumbwell`, through `npx`.
 - **Depends on:** Superpowers, declared in the manifest; the generated app also carries Superpowers' skills itself, so the dependency is a convenience.
 
 ## When to change this guide
