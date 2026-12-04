@@ -45,6 +45,14 @@ Design waits on: `spike-cloud-agents`, which finds whether the temporary deploy 
 ## Open questions
 
 - D5 (a live address before any account): answered, yes, in the first phase.
+- From wave 0 research. D32: the reward is kept but is never a gate where the network blocks it.
+- From wave 0 research. D22: in a cloud agent the deploy happens inside the repository the session was opened on.
+
+## From wave 0 research
+
+Findings of 4 December 2026 to design to. `docs/research/wave-0-findings.md` has the whole list; nothing here changes a requirement.
+
+- The project is built on the agent's machine; an agent that sets a continuous-integration variable changes how the tool behaves; under default network rules the host must be allowed first. Never store or repeat the claim link (`docs/research/cloud-agents.md`, question 4).
 
 ## Needs
 

@@ -50,6 +50,16 @@ Design waits on: `spike-cloud-agents` for how a cloud agent is recognised and wh
 - D1 (Supabase directly or through the Marketplace): answered, directly. The frame does not care.
 - D2 (how secrets are captured): answered, then narrowed by decision record 0011: the agent's own environment first, the hidden prompt as the local fallback.
 - D13 (how a person starts): answered, a line pasted into any agent. Set-up must therefore run with no terminal to prompt in.
+- From wave 0 research. D22: in a cloud agent the repository comes before the scaffold, so the GitHub step may already be done when set-up starts.
+- From wave 0 research. D23 and D24: the Supabase token, and migrations where the database's port is refused.
+
+## From wave 0 research
+
+Findings of 4 December 2026 to design to. `docs/research/wave-0-findings.md` has the whole list; nothing here changes a requirement.
+
+- Supabase sign-in with no terminal is a token, not a link; GitHub and Vercel use a device code (`docs/research/cloud-agents.md`, question 1).
+- Every prompt sits behind the check for a terminal: a prompt reached with input closed ends the process with exit code 13 and no output, and the frame must turn "ended without a result" into exit 1 with a result (`docs/research/testing-command-loop.md`).
+- A step that changes a hosted database from an agent passes the tool's own `--yes` only after the person's yes (`docs/research/supabase-automation.md`).
 
 ## Needs
 

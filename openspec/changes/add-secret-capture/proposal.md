@@ -48,6 +48,14 @@ Design waits on: `spike-cloud-agents`, which finds how each environment places a
 ## Open questions
 
 - D2 (how secrets are captured): answered, terminal prompt first and chat paste as a disclosed fallback; narrowed by decision record 0011 so that the agent's own environment comes before both.
+- From wave 0 research. D23: where a Supabase token sits in a cloud agent. Default: the agent's secret settings; a plain variable only where there is nothing better, said plainly.
+
+## From wave 0 research
+
+Findings of 4 December 2026 to design to. `docs/research/wave-0-findings.md` has the whole list; nothing here changes a requirement.
+
+- The presence check for a token is one signed-in request, not reading a variable: one agent's safest store cannot be read back (`docs/research/cloud-agents.md`, question 2).
+- Ask the Supabase tool for JSON with `--output-format json`; only that form returns errors as JSON (`docs/research/testing-command-loop.md`).
 
 ## Needs
 

@@ -47,6 +47,15 @@ Requirements covered: FR-FLOW-002. Phase: 1.
 ## Open questions
 
 - D6 (prefix of Plumbwell's own skills): answered, `plumb-`. The skill is `plumb-status`.
+- From wave 0 research. D34 and D35: where the pinned skills live, and the plugin beside them.
+
+## From wave 0 research
+
+Findings of 4 December 2026 to design to. `docs/research/wave-0-findings.md` has the whole list; nothing here changes a requirement.
+
+- The network check uses the host list in `docs/research/cloud-agents.md`, question 3, leaves telemetry hosts out, and tells a blocked host from a missing one: two of the three agents block the Supabase and Vercel hosts by default.
+- Where it compares skills with the lock file, it compares `.claude/skills/` as well as `.agents/skills/` (`docs/research/agent-surfaces.md`).
+- A setting of Vercel's secret type cannot be read back; "never crossed" is checked on public values and by asking the running app (`docs/research/vercel-release.md`).
 
 ## Needs
 

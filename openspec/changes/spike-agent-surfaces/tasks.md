@@ -17,9 +17,9 @@
 ## 3. Write up
 
 - [ ] 3.1 Write `docs/research/agent-surfaces.md`: the conclusion first, then each question with its answer, what was tried, and what could not be tried and why. Not ticked (4 December 2026): the documentation part is written; what was tried is still to add.
-- [ ] 3.2 Add each fact relied on to the product specification's section 15, with where it was checked and the date. Not ticked (4 December 2026): listed under "Proposed edits" in the document.
-- [ ] 3.3 Add what the owner must choose to `docs/build/open-questions.md`, each with a default. Not ticked (4 December 2026): listed under "Proposed edits".
-- [ ] 3.4 Correct any change this feeds (`add-workflow-layer`, `add-agent-hooks`, `add-service-connections`) where the findings differ from its proposal, and `docs/build/roadmap.json` if a dependency changes. Run `pnpm roadmap:build`. Not ticked (4 December 2026): listed under "Proposed edits"; no dependency changes.
+- [x] 3.2 Add each fact relied on to the product specification's section 15, with where it was checked and the date. Not ticked (4 December 2026): listed under "Proposed edits" in the document. *Done in the pass that applied all nine documents' proposed edits, 4 December 2026; the specification's other sections were left for the owner (`docs/research/wave-0-findings.md`).*
+- [x] 3.3 Add what the owner must choose to `docs/build/open-questions.md`, each with a default. Not ticked (4 December 2026): listed under "Proposed edits". *Done in the pass that applied all nine documents' proposed edits, 4 December 2026; the specification's other sections were left for the owner (`docs/research/wave-0-findings.md`).*
+- [x] 3.4 Correct any change this feeds (`add-workflow-layer`, `add-agent-hooks`, `add-service-connections`) where the findings differ from its proposal, and `docs/build/roadmap.json` if a dependency changes. Run `pnpm roadmap:build`. Not ticked (4 December 2026): listed under "Proposed edits"; no dependency changes. *Done in the pass that applied all nine documents' proposed edits, 4 December 2026; the specification's other sections were left for the owner (`docs/research/wave-0-findings.md`).*
 - [ ] 3.5 Check that no key, token, project identifier, name or email address is in anything written, and that nothing from a trial is left running or committed.
 
 ## 4. Finish

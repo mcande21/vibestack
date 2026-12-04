@@ -54,6 +54,18 @@ Design waits on: `spike-vercel-release` (how staging and production are held apa
 - D1: answered, directly with the Vercel tool; the Marketplace path is not built here.
 - D7: answered, two databases, so every setting exists twice.
 - How staging and production are kept apart on the free plan is a spike (owner's table, 4 December 2026). Default until it reports: the main branch's deployment is staging.
+- From wave 0 research. D28: staging and production by a release branch named `release`. Default: yes, to confirm by trying.
+- From wave 0 research. D30: staging stays behind Vercel's sign-in.
+- From wave 0 research. D31: the free plan's walls (organisation-owned repository, agent-authored commit, terms).
+
+## From wave 0 research
+
+Findings of 4 December 2026 to design to. `docs/research/wave-0-findings.md` has the whole list; nothing here changes a requirement.
+
+- Order: write each environment's settings and set the release branch before the first deployment, because a new project's first deployment is always production (`docs/research/vercel-release.md`).
+- Connecting GitHub needs one click by the person the first time (Vercel's GitHub app), then one command; say so when the app is missing. The free plan refuses a repository owned by a GitHub organisation: find that before creating anything on Vercel.
+- The development secret key goes to the Preview settings only. Start the Vercel tool without a shell and write a value to its input; on Windows a `.cmd` file needs its own path, without an argument list passed together with the shell option (`docs/research/testing-command-loop.md`).
+- A setting of the secret type cannot be read back, so "never crossed" is checked on the public values and by asking the running app.
 
 ## Needs
 

@@ -55,6 +55,15 @@ Requirements covered: FR-FLOW-003, FR-FLOW-004, FR-FLOW-005, FR-FLOW-011, FR-FLO
 - D17 (which Superpowers skills): answered, all of them.
 - D15 (how a library entry is fetched): answered, the `skills` installer; this change uses the same installer and lock file.
 - D12 (package manager of a generated app): answered, npm.
+- From wave 0 research. D34: links or copies in `.claude/skills/`.
+- From wave 0 research. D35: the plugin turned on beside the pinned copies.
+
+## From wave 0 research
+
+Findings of 4 December 2026 to design to. `docs/research/wave-0-findings.md` has the whole list; nothing here changes a requirement.
+
+- The template also needs an entry for each pinned skill in `.claude/skills/`, the only project folder one agent documents. The guide's wording for loading a skill uses no agent's syntax (`docs/research/agent-surfaces.md`, question 1).
+- Superpowers' own session-start hook exists in two of its three plugins, so the guide's first line is the only thing that works in all agents.
 
 ## Needs
 

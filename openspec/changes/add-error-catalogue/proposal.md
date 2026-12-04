@@ -48,6 +48,13 @@ Requirements covered: FR-CONC-005, FR-CONC-006. Phase: 1.
 
 - D7 (two databases): answered; two free projects means the free-project limit is the first limit most people meet, and the development database is the one that pauses.
 - D10 (telemetry): none; an unrecognised failure is not reported anywhere.
+- From wave 0 research. D31: the free plan's walls.
+
+## From wave 0 research
+
+Findings of 4 December 2026 to design to. `docs/research/wave-0-findings.md` has the whole list; nothing here changes a requirement.
+
+- Two walls to add: Vercel's free plan refusing a repository owned by a GitHub organisation, and Vercel's GitHub app not allowed to see the repository (`docs/research/testing-cloud-sandbox.md`). And a host blocked by the agent's network rules, told apart from a service that is down (`docs/research/cloud-agents.md`).
 
 ## Needs
 

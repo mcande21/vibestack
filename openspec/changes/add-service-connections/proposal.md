@@ -48,6 +48,13 @@ Design waits on: `spike-agent-surfaces` (where each agent reads a project's MCP 
 
 - D4 (pieces or vendors' bundles): answered, both: pinned pieces always, bundles offered as well. This change builds the pinned pieces.
 - D18 (which agent gets a plugin first): answered, none. Nothing here depends on one agent.
+- From wave 0 research. D21: which third agent.
+
+## From wave 0 research
+
+Findings of 4 December 2026 to design to. `docs/research/wave-0-findings.md` has the whole list; nothing here changes a requirement.
+
+- Every supported agent now has a project-level MCP file; one is TOML in a folder the project must be trusted for, the others JSON. Vercel's MCP server has no token road; Supabase's has one (`docs/research/agent-surfaces.md`, question 5; `docs/research/cloud-agents.md`).
 
 ## Needs
 

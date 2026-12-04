@@ -53,6 +53,19 @@ Requirements covered: FR-UI-006. Phase: 1.
 
 - D4 (vendors' skills piece by piece or as bundles): answered, both; the pinned pieces are always installed.
 - D10 (telemetry): answered, none for now. The detector's own telemetry is turned off.
+- From wave 0 research. D38: the stock destructive colours fail contrast. Default: change them in the template.
+- From wave 0 research. D39: shadcn's skill joins the pinned set, its MCP server does not. Default: yes.
+- From wave 0 research. D40: text under 11 pixels on a control. Default: it advises.
+
+## From wave 0 research
+
+Findings of 4 December 2026 (`docs/research/design-tools.md`) to design to. Nothing here changes a requirement.
+
+- Eight of the detector's 62 rules can block: `script-error`, `content-hidden-at-rest`, `broken-image`, `low-contrast` (at the detector's warning level only), `tiny-text`, `skipped-heading`, `text-overflow`, `text-occlusion`. The rest advise. The check decides from its own list, read from the detector's JSON, and ignores the detector's exit code and severity.
+- Only `broken-image` runs without a browser. The source scan takes about a tenth of a second; the rendered scan about 1.4 seconds a page in one call, plus the time to start the app. It ran in one cloud environment; others are not tried.
+- The detector does not catch a raw colour written as a Tailwind class. The scenario "A raw colour in a component" in this change's spec cannot be met by the detector; that rule is Plumbwell's own and belongs with `add-checks`. The scenario is left as written until the owner rules, and the design must say which check meets it.
+- `plumb-ui` says to use the app's pinned shadcn command, never `@latest`, and that theme tokens come only from `plumbwell design build`.
+- The design no longer waits on the spike for the list of rules; it still waits for the rendered scan to be tried in the other environments.
 
 ## Needs
 

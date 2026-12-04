@@ -28,11 +28,11 @@
 
 - [ ] 3.1 Write `docs/research/supabase-automation.md`: the conclusion first, then each question with its answer, what was tried, and what could not be tried and why.
   - Note: First version written. Finish after the owner's trials.
-- [ ] 3.2 Add each fact relied on to the product specification's section 15, with where it was checked and the date.
+- [x] 3.2 Add each fact relied on to the product specification's section 15, with where it was checked and the date. *Done in the pass that applied all nine documents' proposed edits, 4 December 2026; the specification's other sections were left for the owner (`docs/research/wave-0-findings.md`).*
   - Note: Not done: the rows are listed in the findings under "Proposed edits".
-- [ ] 3.3 Add what the owner must choose to `docs/build/open-questions.md`, each with a default.
+- [x] 3.3 Add what the owner must choose to `docs/build/open-questions.md`, each with a default. *Done in the pass that applied all nine documents' proposed edits, 4 December 2026; the specification's other sections were left for the owner (`docs/research/wave-0-findings.md`).*
   - Note: Not done: the rows are listed under "Proposed edits".
-- [ ] 3.4 Correct any change this feeds (`add-auth-and-starter-schema`, `add-checks`, `add-setup-supabase`, `research-test-app-loop`) where the findings differ from its proposal, and `docs/build/roadmap.json` if a dependency changes. Run `pnpm roadmap:build`.
+- [x] 3.4 Correct any change this feeds (`add-auth-and-starter-schema`, `add-checks`, `add-setup-supabase`, `research-test-app-loop`) where the findings differ from its proposal, and `docs/build/roadmap.json` if a dependency changes. Run `pnpm roadmap:build`. *Done in the pass that applied all nine documents' proposed edits, 4 December 2026; the specification's other sections were left for the owner (`docs/research/wave-0-findings.md`).*
   - Note: Not done: the corrections are listed under "Proposed edits".
 - [ ] 3.5 Check that no key, token, project identifier, name or email address is in anything written, and that nothing from a trial is left running or committed.
   - Note: Checked for this first version; check again after the owner's trials.

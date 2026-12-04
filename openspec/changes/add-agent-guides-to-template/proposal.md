@@ -50,6 +50,13 @@ Requirements covered: FR-FLOW-001, FR-FLOW-010. Phase: 1.
 - D6 (skill prefix): answered, `plumb-`.
 - D13 (how a person starts): answered, any agent; the guide may rely on nothing only one agent has.
 - D18 (which agent gets a plugin first): answered, none.
+- From wave 0 research. D37: Next.js's blocks in the shipped guide. Default: turned off, so the file is only ours.
+
+## From wave 0 research
+
+Findings of 4 December 2026 to design to. `docs/research/wave-0-findings.md` has the whole list; nothing here changes a requirement.
+
+- `next dev` writes its own blocks into `AGENTS.md` in the app. The template must turn that off or the guide must carry the blocks, and the owned-files check must know which (`docs/research/testing-app-loop.md`).
 
 ## Needs
 

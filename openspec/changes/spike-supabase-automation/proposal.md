@@ -56,6 +56,12 @@ Requirements covered: none. Source: Spec 8.1, 8.2; spec 12.4, spikes 3, 5, 7 and
 
 - None of the rows in `docs/build/open-questions.md` affects this change. It may add rows.
 
+## From wave 0 research
+
+Findings of 4 December 2026 to design to. `docs/research/wave-0-findings.md` has the whole list; nothing here changes a requirement.
+
+- `research-test-app-loop` tried the commands against a database address with the same result; only the hosted road remains to confirm. Try `supabase issues` beside `db advisors`.
+
 ## Needs
 
 - Needs: Nothing.

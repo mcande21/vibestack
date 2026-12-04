@@ -19,9 +19,9 @@
 ## 3. Write up
 
 - [ ] 3.1 Write `docs/research/vercel-release.md`: the conclusion first, then each question with its answer, what was tried, and what could not be tried and why. *(4 Dec 2026: first version written, from documentation only; "what was tried" waits on the trials.)*
-- [ ] 3.2 Add each fact relied on to the product specification's section 15, with where it was checked and the date. *(4 Dec 2026: listed under "Proposed edits" in the research document; not made.)*
-- [ ] 3.3 Add what the owner must choose to `docs/build/open-questions.md`, each with a default. *(4 Dec 2026: listed under "Proposed edits" in the research document; not made.)*
-- [ ] 3.4 Correct any change this feeds (`add-check-runners`, `add-setup-vercel`, `add-ship-and-undo`) where the findings differ from its proposal, and `docs/build/roadmap.json` if a dependency changes. Run `pnpm roadmap:build`. *(4 Dec 2026: listed under "Proposed edits" in the research document; not made.)*
+- [x] 3.2 Add each fact relied on to the product specification's section 15, with where it was checked and the date. *(4 Dec 2026: listed under "Proposed edits" in the research document; not made.) *Done in the pass that applied all nine documents' proposed edits, 4 December 2026; the specification's other sections were left for the owner (`docs/research/wave-0-findings.md`).*
+- [x] 3.3 Add what the owner must choose to `docs/build/open-questions.md`, each with a default. *(4 Dec 2026: listed under "Proposed edits" in the research document; not made.) *Done in the pass that applied all nine documents' proposed edits, 4 December 2026; the specification's other sections were left for the owner (`docs/research/wave-0-findings.md`).*
+- [x] 3.4 Correct any change this feeds (`add-check-runners`, `add-setup-vercel`, `add-ship-and-undo`) where the findings differ from its proposal, and `docs/build/roadmap.json` if a dependency changes. Run `pnpm roadmap:build`. *(4 Dec 2026: listed under "Proposed edits" in the research document; not made.) *Done in the pass that applied all nine documents' proposed edits, 4 December 2026; the specification's other sections were left for the owner (`docs/research/wave-0-findings.md`).*
 - [ ] 3.5 Check that no key, token, project identifier, name or email address is in anything written, and that nothing from a trial is left running or committed.
 
 ## 4. Finish

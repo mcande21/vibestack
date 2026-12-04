@@ -51,6 +51,14 @@ Design waits on: `spike-agent-surfaces`, for each agent's hook file, events and 
 
 - D18 (which agent gets a plugin first): answered, none. These are files in the app, not a plugin.
 - D4 (vendors' pieces or bundles): answered, both. The hook files do not rely on a vendor's bundle being present.
+- From wave 0 research. D21: which third agent, and which of its programs.
+- From wave 0 research. D36: an adapter for each agent when two can fire in one.
+
+## From wave 0 research
+
+Findings of 4 December 2026 to design to. `docs/research/wave-0-findings.md` has the whole list; nothing here changes a requirement.
+
+- `plumbwell hook` exits 2 to block and 0 otherwise, the only code all three agents treat as a block; it must be safe to run twice, since one agent also loads another's hook file; a session-start hook does not reach one agent's hosted cloud sessions; the "trust" step is three different prompts, not one sentence (`docs/research/agent-surfaces.md`, questions 2 and 6, which also holds a draft of each file).
 
 ## Needs
 

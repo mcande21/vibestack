@@ -47,6 +47,13 @@ Requirements covered: none. Phase: 1.
 ## Open questions
 
 - D11 (licence): deferred. The walk uses the packages from this repository, not from npm, because nothing is published until a licence is chosen.
+- From wave 0 research. D21 and D48.
+
+## From wave 0 research
+
+Findings of 4 December 2026 to design to. `docs/research/wave-0-findings.md` has the whole list; nothing here changes a requirement.
+
+- The reference features proposed are in `docs/research/testing-agent-runs.md`, section 8; the walk needs the ruling on the third agent.
 
 ## Needs
 

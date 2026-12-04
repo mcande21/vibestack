@@ -20,9 +20,9 @@
 ## 3. Write up
 
 - [ ] 3.1 Write `docs/research/cloud-agents.md`: the conclusion first, then each question with its answer, what was tried, and what could not be tried and why. *(4 Dec 2026: first pass written; to be completed after the trials.)*
-- [ ] 3.2 Add each fact relied on to the product specification's section 15, with where it was checked and the date.
-- [ ] 3.3 Add what the owner must choose to `docs/build/open-questions.md`, each with a default.
-- [ ] 3.4 Correct any change this feeds (`add-assessment`, `add-temporary-deploy`, `add-secret-capture`, `add-setup-flow`) where the findings differ from its proposal, and `docs/build/roadmap.json` if a dependency changes. Run `pnpm roadmap:build`.
+- [x] 3.2 Add each fact relied on to the product specification's section 15, with where it was checked and the date. *Done in the pass that applied all nine documents' proposed edits, 4 December 2026; the specification's other sections were left for the owner (`docs/research/wave-0-findings.md`).*
+- [x] 3.3 Add what the owner must choose to `docs/build/open-questions.md`, each with a default. *Done in the pass that applied all nine documents' proposed edits, 4 December 2026; the specification's other sections were left for the owner (`docs/research/wave-0-findings.md`).*
+- [x] 3.4 Correct any change this feeds (`add-assessment`, `add-temporary-deploy`, `add-secret-capture`, `add-setup-flow`) where the findings differ from its proposal, and `docs/build/roadmap.json` if a dependency changes. Run `pnpm roadmap:build`. *Done in the pass that applied all nine documents' proposed edits, 4 December 2026; the specification's other sections were left for the owner (`docs/research/wave-0-findings.md`).*
 - [ ] 3.5 Check that no key, token, project identifier, name or email address is in anything written, and that nothing from a trial is left running or committed.
 
 ## 4. Finish

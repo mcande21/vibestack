@@ -49,6 +49,13 @@ Design waits on: `research-test-architecture` and the owner's ruling on the reco
 ## Open questions
 
 - The question `research-test-architecture` adds to `docs/build/open-questions.md`: how Plumbwell is tested. Default until answered: as the root guide says today, and this change waits.
+- From wave 0 research. D42 to D46: what joins `pnpm check`, the other operating systems, the two libraries, the published shape, the sandbox.
+
+## From wave 0 research
+
+Findings of 4 December 2026 to design to. `docs/research/wave-0-findings.md` has the whole list; nothing here changes a requirement.
+
+- When its tasks are rewritten: the two no-terminal cases (input closed, input open and silent) asserting the exit code is 0, 1 or 10; the packed package run by its installed name; a gate over recordings for anything key-shaped; the Windows twins of the stand-in programs (`docs/research/testing-command-loop.md`). Sandbox code can live in `scripts/sandbox/`, held by an import check (`docs/research/testing-cloud-sandbox.md`).
 
 ## Needs
 

@@ -49,6 +49,13 @@ Requirements covered: none. Phase: 1.
 ## Open questions
 
 - None of the rows in `docs/build/open-questions.md` affects this change. It adds one: how Plumbwell is tested, with the default "as the root guide says today".
+- From wave 0 research. D25, D42 to D48 all bear on the design this change draws.
+
+## From wave 0 research
+
+Findings of 4 December 2026 to design to. `docs/research/wave-0-findings.md` has the whole list; nothing here changes a requirement.
+
+- Taken as given from the four studies: the fake at the boundary and the stand-in programs read one folder of recordings; the command loop is one command of about 3 seconds; the app loop is two layers (the app in place with no database, and in-process access-rule tests) with a hosted project as a third on demand; the sandbox runs one at a time; agent runs come in three sizes with two kinds of score.
 
 ## Needs
 

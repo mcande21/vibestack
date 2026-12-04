@@ -48,6 +48,13 @@ Requirements covered: FR-UI-001, FR-UI-004, FR-UI-005, FR-UI-007. Phase: 1.
 
 - D14 (what the skeleton contains): answered, the product specification's section 7.5.
 - None of the other rows affects this change.
+- From wave 0 research. D38: change the colours or loosen the rule. Default: change the colours.
+
+## From wave 0 research
+
+Findings of 4 December 2026 to design to. `docs/research/wave-0-findings.md` has the whole list; nothing here changes a requirement.
+
+- shadcn's stock destructive colour pair measures 4.0 to 1 and fails the contrast rule that blocks; the template's pair must meet it before the design checks arrive (`docs/research/design-tools.md`).
 
 ## Needs
 

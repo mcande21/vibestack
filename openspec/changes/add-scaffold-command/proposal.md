@@ -47,6 +47,14 @@ Requirements covered: FR-SCAF-001, FR-SCAF-002. Phase: 1.
 - D11 (licence): deferred. Default: nothing is published; the walk-throughs run the command from this repository.
 - D12 (package manager of a generated app): answered, npm.
 - D13 (how a person starts): answered, a line pasted into any agent runs `npx create-plumbwell`.
+- From wave 0 research. D22: in a cloud agent the repository comes before the scaffold.
+
+## From wave 0 research
+
+Findings of 4 December 2026 to design to. `docs/research/wave-0-findings.md` has the whole list; nothing here changes a requirement.
+
+- The template must be copied inside the package folder and named in `files` before packing; a trial run of the packed package is the check for it. The present "not implemented yet" message names a path that does not exist and must not be copied (`docs/research/testing-command-loop.md`).
+- The module that runs other programs needs a Windows path for `.cmd` files, and every prompt sits behind the check for a terminal.
 
 ## Needs
 

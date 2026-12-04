@@ -56,6 +56,12 @@ Requirements covered: none. Source: Spec 9.1; spec 12.4, spikes 2, 8 and 9. Phas
 
 - None of the rows in `docs/build/open-questions.md` affects this change. It may add rows.
 
+## From wave 0 research
+
+Findings of 4 December 2026 to design to. `docs/research/wave-0-findings.md` has the whole list; nothing here changes a requirement.
+
+- From `docs/research/testing-agent-runs.md`: one agent's documentation says a bare mode that skips the guide and skills is to become the default for runs with no person present. The findings so far are from documentation only; the proposal's "this spike tries them" still waits on the trials.
+
 ## Needs
 
 - Needs: Nothing.

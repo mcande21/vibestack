@@ -54,6 +54,16 @@ Design waits on: `spike-supabase-automation`, for how the database advisors run 
 
 - D3 and D20 (data access): answered. The boundary check allows the sign-in client and the two accepted exceptions (decision record 0007).
 - D2 (how secrets are captured): answered. The `secrets` fix message says to keep the key where the agent's environment keeps secrets, and names no one agent's feature (decision record 0011).
+- From wave 0 research. D27: which command is the advisors check. Default: `db advisors` for now.
+- From wave 0 research. D25: what runs the access-rule tests.
+
+## From wave 0 research
+
+Findings of 4 December 2026 to design to. `docs/research/wave-0-findings.md` has the whole list; nothing here changes a requirement.
+
+- The advisors check reads the tool's JSON `code`, passes the full remote flag, and must choose between `db advisors` (planned for deprecation) and `issues` (`docs/research/supabase-automation.md`).
+- A raw colour written as a Tailwind class is not caught by the design detector, so "a raw colour where a token exists" is a rule of Plumbwell's own and belongs here (`docs/research/design-tools.md`).
+- New tables are granted to the signed-out role by default, so the access-rules check looks at grants as well as Row Level Security.
 
 ## Needs
 

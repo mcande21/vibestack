@@ -50,6 +50,15 @@ Design waits on: `spike-vercel-release`, for how the checks fit the Vercel build
 
 - D12 (package manager of a generated app): answered, npm. The hooks call `npx plumbwell`, and the `prepare` script is npm's.
 - The open questions of `docs/research/hooks.md` are answered (4 December 2026): block; in the Vercel build; strict.
+- From wave 0 research. D25: what runs the access-rule tests.
+- From wave 0 research. D42: what joins `pnpm check` in this repository.
+
+## From wave 0 research
+
+Findings of 4 December 2026 to design to. `docs/research/wave-0-findings.md` has the whole list; nothing here changes a requirement.
+
+- In the Vercel build the checks go in the app's `build` script, in the repository; only checks that need no network, no browser and no more than ten commits of history can run there; the free plan runs one build at a time (`docs/research/vercel-release.md`).
+- Access-rule tests cannot run through `supabase test db` without Docker, so the runner for them waits on D25.
 
 ## Needs
 

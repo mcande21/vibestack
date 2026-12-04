@@ -54,6 +54,15 @@ Design waits on: `spike-supabase-automation` (which commands run with no Docker,
 - D1: answered, directly with the Supabase tools.
 - D7: answered, two projects from the first day.
 - Where the generated database password lives is not a row yet; the spike answers it. Default until then: it is not kept by Plumbwell at all if no command needs it.
+- From wave 0 research. D24: how migrations are applied where the port is refused. Default: the agent's own connection to Supabase or continuous integration.
+- From wave 0 research. D23: sign-in by token in a cloud agent.
+
+## From wave 0 research
+
+Findings of 4 December 2026 to design to. `docs/research/wave-0-findings.md` has the whole list; nothing here changes a requirement.
+
+- No stored database password is needed when every command uses a signed-in session; `config push` sets the sign-in addresses; wait for the project to report healthy before the next step; the two-project limit is counted for the person across organisations, and the message before creating says so (`docs/research/supabase-automation.md`).
+- Every database command passes the full remote flag. `db push` uses the database's own port, which a cloud agent may not reach.
 
 ## Needs
 

@@ -48,6 +48,15 @@ Design waits on: `spike-cloud-agents` (how the agent gets access to a repository
 ## Open questions
 
 - None of the rows in `docs/build/open-questions.md` is open for this change. The owner's ruling of 4 December 2026 that GitHub is required stands.
+- From wave 0 research. D22: the repository before the scaffold in a cloud agent.
+- From wave 0 research. D31: the organisation-owned repository wall.
+
+## From wave 0 research
+
+Findings of 4 December 2026 to design to. `docs/research/wave-0-findings.md` has the whole list; nothing here changes a requirement.
+
+- In a cloud agent the repository is made by the person before the session; the agent cannot create one. Pull requests go through the agent's own road or the REST interface, since the GitHub tool's pull-request commands fail by design in at least one cloud environment (`docs/research/cloud-agents.md`, question 5).
+- Vercel's free plan cannot connect a repository owned by a GitHub organisation, so this step warns before a repository is made under one (`docs/research/testing-cloud-sandbox.md`).
 
 ## Needs
 

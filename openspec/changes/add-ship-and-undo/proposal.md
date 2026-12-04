@@ -51,6 +51,15 @@ Design waits on: `spike-vercel-release` (a release branch or a promoted deployme
 
 - None of the rows in `docs/build/open-questions.md` is open for this change. The owner's rulings of 4 December 2026 on merging, "ship it", undo and test email are the source.
 - How staging is kept apart from production on the free plan is the spike's question. Default until it reports: the main branch's deployment is staging.
+- From wave 0 research. D28 and D29: the release branch, and what a second undo does. FR-SHIP-003's "the previous version" is one step on the free plan.
+- From wave 0 research. D31: a commit an agent authored may not deploy on the free plan; to try first, since FR-SHIP-001 rests on it.
+
+## From wave 0 research
+
+Findings of 4 December 2026 to design to. `docs/research/wave-0-findings.md` has the whole list; nothing here changes a requirement.
+
+- "Ship it" moves the release branch to the staged commit, fast-forward only, with promote as the fallback; it always checks what is live and promotes when automatic assignment is off (`docs/research/vercel-release.md`).
+- "Undo" reaches one release back on the free plan; after it the release branch can disagree with what is live, and the next release must be promoted. A hook refuses any other push to the release branch.
 
 ## Needs
 

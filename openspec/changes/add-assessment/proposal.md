@@ -46,6 +46,15 @@ Design waits on: `spike-cloud-agents`, which says what the command can read to t
 
 - D13 (how a person starts): answered, a line pasted into any agent. This change makes that line safe wherever it is pasted.
 - D18 (which agent gets a plugin first): answered, none. The assessment names no agent in its output.
+- From wave 0 research. D22: in a cloud agent the repository comes before the scaffold. Default: yes.
+- From wave 0 research. D33: how `--assess` learns that a machine will not last. Default: a small table of variable names, plus `--cloud` and `--local`.
+
+## From wave 0 research
+
+Findings of 4 December 2026 to design to. `docs/research/wave-0-findings.md` has the whole list; nothing here changes a requirement.
+
+- Report the capabilities found (a terminal to prompt in, a machine that lasts, a repository the session was opened on, which hosts answer) and derive "cloud" from them. "What is signed in" is found by trying a signed-in request, not by asking a tool for its status, which fails by design in at least one cloud environment (`docs/research/cloud-agents.md`, question 8).
+- A cloud agent cannot create a repository, so the assessment's answer for "a cloud agent with none" is the main road there, not an edge.
 
 ## Needs
 

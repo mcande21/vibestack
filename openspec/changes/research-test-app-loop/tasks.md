@@ -19,9 +19,9 @@
 ## 3. Write up
 
 - [x] 3.1 Write `docs/research/testing-app-loop.md`: the conclusion first, then each question with its answer, what was tried, and what could not be tried and why.
-- [ ] 3.2 Add each fact relied on to the product specification's section 15, with where it was checked and the date. (Not made: listed under "Proposed edits" in the findings.)
-- [ ] 3.3 Add what the owner must choose to `docs/build/open-questions.md`, each with a default. (Not made: listed under "Proposed edits".)
-- [ ] 3.4 Correct any change this feeds (`research-test-architecture`) where the findings differ from its proposal, and `docs/build/roadmap.json` if a dependency changes. Run `pnpm roadmap:build`. (Not made: listed under "Proposed edits". No dependency changes.)
+- [x] 3.2 Add each fact relied on to the product specification's section 15, with where it was checked and the date. (Not made: listed under "Proposed edits" in the findings.) *Done in the pass that applied all nine documents' proposed edits, 4 December 2026; the specification's other sections were left for the owner (`docs/research/wave-0-findings.md`).*
+- [x] 3.3 Add what the owner must choose to `docs/build/open-questions.md`, each with a default. (Not made: listed under "Proposed edits".) *Done in the pass that applied all nine documents' proposed edits, 4 December 2026; the specification's other sections were left for the owner (`docs/research/wave-0-findings.md`).*
+- [x] 3.4 Correct any change this feeds (`research-test-architecture`) where the findings differ from its proposal, and `docs/build/roadmap.json` if a dependency changes. Run `pnpm roadmap:build`. (Not made: listed under "Proposed edits". No dependency changes.) *Done in the pass that applied all nine documents' proposed edits, 4 December 2026; the specification's other sections were left for the owner (`docs/research/wave-0-findings.md`).*
 - [x] 3.5 Check that no key, token, project identifier, name or email address is in anything written, and that nothing from a trial is left running or committed.
 
 ## 4. Finish
