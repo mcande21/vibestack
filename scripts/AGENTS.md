@@ -9,6 +9,7 @@ Repository scripts that are not part of any package. Today that is one: the guid
 - `scripts/guides/rules.mjs`: the rules as pure functions, and the list of working directories.
 - `scripts/guides/check.mjs`: reads the repository and applies the rules (`pnpm guides:check`).
 - `scripts/guides/rules.test.mjs`: tests for the rules.
+- `scripts/spec-pdf/build.py` and `scripts/spec-pdf/spec.css`: build the product specification as a PDF. Needs pandoc and the Python package weasyprint; not part of `pnpm check`. Run it after the specification changes.
 
 ## Before you work here
 

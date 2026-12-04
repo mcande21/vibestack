@@ -7,6 +7,7 @@ Everything written for people and agents that is not code: the product specifica
 ## Layout
 
 - `docs/spec/01-product-specification.md`: the product specification. Requirements carry stable IDs (`FR-SCAF-`, `FR-FLOW-`, `FR-CONC-`, `FR-METH-`, `FR-UI-`).
+- `docs/spec/plumbwell-product-specification.pdf`: the same document laid out for people to read. Built by `scripts/spec-pdf/build.py`, never edited; rebuild it when the specification changes.
 - `docs/conventions.md`: names, the shape of the code and the system, how commands behave. Every guide sends its reader here.
 - `docs/decisions/`: the decision records, one file each, and `docs/decisions/README.md`, their list and format.
 - `docs/build/decisions.md`: every smaller ruling, who made it and why.

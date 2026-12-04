@@ -7,7 +7,7 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!**/*.md", "!templates/default", "!.agents", "!.claude", "!pnpm-lock.yaml"]
+    "includes": ["**", "!**/*.md", "!templates/default", "!scripts/spec-pdf", "!.agents", "!.claude", "!pnpm-lock.yaml"]
   },
   "formatter": {
     "enabled": true,
