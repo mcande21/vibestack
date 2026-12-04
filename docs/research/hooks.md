@@ -121,3 +121,11 @@ Nothing in the table depends on one agent. The honest gap is row 10: without an 
 3. Do the agent adapters ship in the generated repository by default (three small committed files, a trust prompt in each agent) or only when `vibestack` detects that agent?
 4. How strict is "no code without an open change": a warning for ever, or a block once the person has finished their first feature?
 5. Is the destructive-command guard (row 10) worth an agent-specific hook in phase 1, given it is the one rule with no full neutral equivalent?
+
+**Answered by the owner, 4 December 2026** (recorded in `docs/build/decisions.md`; the table above still shows the research's own proposals):
+
+1. Block, with a message written for the agent that says what is wrong and how to fix it.
+2. Yes, the checks run in the Vercel build.
+3. The adapters are proactive: shipped by default.
+4. Strict, with a flag to bypass.
+5. Yes, in the first phase.
