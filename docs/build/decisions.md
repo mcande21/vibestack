@@ -37,6 +37,7 @@ owner had not ruled; the owner can overturn any of those.
 | 4 Dec 2026 | Nothing VibeStack ships may depend on Docker: it is hard to set up in agents' cloud environments. Database commands run against the hosted project with the Supabase command's own flag (`--remote`). A policy test per table is a library entry, not part of the base set, and runs the same way | Spec 8, 9; every `supabase` command |
 | 4 Dec 2026 | A commit message is one plain sentence; no typed prefixes | Generated app's conventions |
 | 4 Dec 2026 | The base set keeps its 23 always-read rules | `docs/research/conventions-catalogue.md` |
+| 4 Dec 2026 | Hallmark is a library entry, for the public landing page; it is not part of the base set | Spec 7.5; `docs/research/frontend-design-tools.md` |
 
 ## Agent's calls
 

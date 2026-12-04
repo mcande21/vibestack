@@ -33,3 +33,25 @@ No tool does everything, and two of them should not be installed together: each 
 - Does Impeccable's detector give useful results on Tailwind class names, or mostly on plain CSS?
 - Rendered checks (contrast, layout on a phone) need a browser. That conflicts with "testing is light" and with cloud agents that have none. A library entry, or run only where a browser exists.
 - A third-party skill is code and instructions we did not write. Each is pinned to a commit and read before the pin moves.
+
+## Trial of Impeccable's detector, 4 December 2026
+
+Run on a fresh Next.js app with shadcn/ui and Tailwind, with version 4.13.1 of the `impeccable` package, telemetry off. Two pages were written: one with about twelve planted faults of the usual kind (a purple gradient, gradient text, an eyebrow chip, three identical cards with a side stripe, a card in a card, grey text on colour, 11-pixel text, a skipped heading level, a bounce), and one plain account form using only theme tokens.
+
+| Scan | Time | Faulty page | Plain page |
+|---|---|---|---|
+| Source files (`detect src/`) | 1 second | 4 findings from 3 rules: the purple palette, gradient text, the bounce | None |
+| Rendered page (`detect http://localhost…`) | 3 seconds a page | 29 findings from 12 rules: all of the above plus the eyebrow chip, the side stripe, the nested cards, grey on colour, low contrast with the measured ratio, tiny text, the skipped heading, a word left alone on a line | None; exit code 0 |
+
+What this shows:
+
+- **It understands Tailwind and shadcn code**, but on source alone it sees about a third of what it can. The rendered scan is the one worth having.
+- **No false alarm on the plain page**, in either mode.
+- **It fits the agent contract**: JSON with the rule, the file and line or the element, and exit codes 0 (clean), 2 (findings), 1 (could not scan).
+- **The rendered scan needs a browser and a running app.** It found Chromium through the `CHROME_PATH` setting. It does not need Docker.
+- **The detector needs no account.** `login` belongs to an account service for extra design catalogues, with a paid tier the documentation says is not on sale yet. The detector left no files in the project or the home folder.
+- **The engine is a compiled program** fetched by the package for each operating system (Windows, macOS, Linux), so the pin covers a binary we cannot read line by line.
+- Every finding is a "warning" or an "advisory"; none is an error. Which ones block a commit would be our choice, per rule.
+
+**Result:** good enough to adopt. Source scan before a commit (one second, no browser); rendered scan where a browser exists, before a push or as part of the review before a deploy.
+
