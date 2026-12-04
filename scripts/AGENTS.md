@@ -2,13 +2,16 @@
 
 ## What this directory is for
 
-Repository scripts that are not part of any package: the guides check and the roadmap check, which run inside `pnpm check`, and two that are run by hand.
+Repository scripts that are not part of any package: the guides check and the roadmap check, which run inside `pnpm check`, the conventions check, and two that are run by hand.
 
 ## Layout
 
 - `scripts/guides/rules.mjs`: the rules as pure functions, and the list of working directories.
 - `scripts/guides/check.mjs`: reads the repository and applies the rules (`pnpm guides:check`).
 - `scripts/guides/rules.test.mjs`: tests for the rules.
+- `scripts/conventions/rules.mjs`: the rules of a rule file in `conventions/base` as pure functions: its fields, its body's four parts, unique ids and the limit on the always tier.
+- `scripts/conventions/check.mjs`: reads `conventions/base` and applies them.
+- `scripts/conventions/rules.test.mjs`: tests for the rules.
 - `scripts/roadmap/rules.mjs`: the rules of `docs/build/roadmap.json` as pure functions: what makes it valid, the wave of each item, and the build plan and issue text written from it.
 - `scripts/roadmap/build.mjs`: writes `docs/build/build-plan.md` (`pnpm roadmap:build`) or checks it and the change folders (`pnpm roadmap:check`).
 - `scripts/roadmap/issues.mjs`: makes GitHub's issues match the roadmap (`pnpm roadmap:issues`). Run by hand; it needs `gh` signed in, and it never closes or deletes an issue.
@@ -44,14 +47,16 @@ None.
 pnpm exec vitest run scripts
 pnpm guides:check
 pnpm roadmap:check
+node scripts/conventions/check.mjs
 ```
 
 ## How it connects
 
 - **Reads:** every `AGENTS.md` and `CLAUDE.md` outside dot-folders and templates, the `package.json` files (for script names), `.agents/skills` and `openspec/changes`.
+- **Reads also:** `conventions/base`, for the conventions check. Its format is written for authors in `conventions/AGENTS.md`; a change to a rule of that check changes that guide too.
 - **Run by:** `pnpm check` and continuous integration. The roadmap scripts read `docs/build/roadmap.json` and the folders under `openspec/changes`.
 - **Came from:** the owner's WildSignal repository, adapted to this one's directories.
 
 ## When to change this guide
 
-When a script is added, moved or removed, or when a rule of the guides check changes. The change that does it updates this guide in the same pull request and names it in its proposal.
+When a script is added, moved or removed, or when a rule of the guides check or the conventions check changes. The change that does it updates this guide in the same pull request and names it in its proposal.

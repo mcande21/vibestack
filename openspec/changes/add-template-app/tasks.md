@@ -22,5 +22,5 @@
 
 ## 4. Finish
 
-- [ ] 4.1 Update each directory guide the proposal names, and run `pnpm guides:check`.
-- [ ] 4.2 Run `OPENSPEC_TELEMETRY=0 pnpm check` and report what ran and what happened.
+- [x] 4.1 Update each directory guide the proposal names, and run `pnpm guides:check`.
+- [x] 4.2 Run `OPENSPEC_TELEMETRY=0 pnpm check` and report what ran and what happened.

@@ -7,7 +7,7 @@ Plumbwell gives a non-technical builder a production-ready Next.js, Supabase and
 - `docs/spec/01-product-specification.md` is the product specification. It is the source of intent. `docs/build/decisions.md` overrides it where they differ.
 - `docs/conventions.md` is how everything here is named, shaped and built. `docs/decisions/README.md` lists the decision records behind it. Read both before you plan; every directory guide sends you to them.
 - `openspec/` holds planned and completed work. See `openspec/README.md`. The first phase is planned there as changes, none of them started.
-- Almost nothing in the specification is built yet. `packages/create-plumbwell` and `packages/plumbwell` answer `--help` and `--version`; `packages/plumbwell` holds the contract every subcommand keeps and has no subcommand yet. `templates/default` is a Next.js app with its primitives and first page, and no sign-in or database yet. `README.md` lists what is installed.
+- Almost nothing in the specification is built yet. `packages/create-plumbwell` and `packages/plumbwell` answer `--help` and `--version`; `packages/plumbwell` holds the contract every subcommand keeps and has no subcommand yet. `templates/default` is a Next.js app with its primitives and first page, and no sign-in or database yet. `conventions` holds the 47 rules a generated app starts with; nothing assembles them yet. `README.md` lists what is installed.
 - The owner's WildSignal repository is the model for how this one is organised. It is a separate product; do not copy product code from it.
 
 ## How work is done here
@@ -33,6 +33,7 @@ One rule lives in one guide; the others refer to it. Rules that apply everywhere
 | [`packages/plumbwell`](packages/plumbwell/AGENTS.md) | You touch the command a generated app carries, or the contract its subcommands keep |
 | [`skills`](skills/AGENTS.md) | You write or change one of Plumbwell's own skills |
 | [`library`](library/AGENTS.md) | You write or change a DevOps or best-practice entry |
+| [`conventions`](conventions/AGENTS.md) | You write or change a rule a generated app starts with |
 | [`plugins`](plugins/AGENTS.md) | You touch a wrapper for one agent's plugin system |
 | [`templates`](templates/AGENTS.md) | You touch the app a person receives |
 | [`docs`](docs/AGENTS.md) | You read or add to the specification, the decisions or the open questions |
@@ -60,6 +61,7 @@ Node.js 22.20 or later and pnpm 10.
 | `pnpm spec <args>` | Runs the pinned `openspec` |
 | `pnpm spec:validate` | Checks every change and spec |
 | `pnpm guides:check` | Checks every directory guide against the repository |
+| `pnpm conventions:check` | Checks every rule file in `conventions` against the format (part of `pnpm check`) |
 | `pnpm template:check` | Proves a fresh copy of the template installs, type-checks, lints, tests and builds with no edits. About a minute; not part of `pnpm check` |
 | `pnpm roadmap:build` | Writes `docs/build/build-plan.md` from `docs/build/roadmap.json`. `pnpm roadmap:check` (part of `pnpm check`) fails when it is stale or a change is missing from the roadmap |
 

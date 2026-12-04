@@ -16,11 +16,12 @@
     "spec": "openspec",
     "spec:validate": "openspec validate --all --strict",
     "guides:check": "node scripts/guides/check.mjs",
-    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm guides:check && pnpm roadmap:check && pnpm spec:validate && pnpm build",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm guides:check && pnpm conventions:check && pnpm roadmap:check && pnpm spec:validate && pnpm build",
     "roadmap:build": "node scripts/roadmap/build.mjs",
     "roadmap:check": "node scripts/roadmap/build.mjs --check",
     "roadmap:issues": "node scripts/roadmap/issues.mjs",
-    "template:check": "node scripts/template/check.mjs"
+    "template:check": "node scripts/template/check.mjs",
+    "conventions:check": "node scripts/conventions/check.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
