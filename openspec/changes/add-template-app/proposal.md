@@ -12,7 +12,7 @@ Tracked in: [mcande21/vibestack#11](https://github.com/mcande21/vibestack/issues
 - The folder layout of the product specification's section 7.1, as far as this change reaches: `src/app`, `src/features`, `src/components/ui`, `src/components`, `src/lib`, `src/server/actions`, `src/server/queries`, `src/types`.
 - `src/lib/env.ts`: the app's settings checked for shape when the app starts, with secrets readable only on the server and no secret under a `NEXT_PUBLIC_` name (spec 7.3, 8.3).
 - The page a person first sees: a plain landing page that says the app is running, with a neutral look.
-- The app's own `lint`, `typecheck` and `build` scripts, which pass on a fresh copy with no edits and no settings present (FR-SCAF-003).
+- The app's own `lint`, `typecheck`, `test` and `build` scripts, which pass on a fresh copy with no edits and no settings present (FR-SCAF-003).
 - Exact versions in the template's `package.json`; the package manager of a generated app is npm.
 - A check in this repository that a copy of the template still installs, type-checks, lints and builds, run on demand and not inside `pnpm check`.
 

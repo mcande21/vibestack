@@ -7,7 +7,7 @@ Plumbwell gives a non-technical builder a production-ready Next.js, Supabase and
 - `docs/spec/01-product-specification.md` is the product specification. It is the source of intent. `docs/build/decisions.md` overrides it where they differ.
 - `docs/conventions.md` is how everything here is named, shaped and built. `docs/decisions/README.md` lists the decision records behind it. Read both before you plan; every directory guide sends you to them.
 - `openspec/` holds planned and completed work. See `openspec/README.md`. The first phase is planned there as changes, none of them started.
-- Almost nothing in the specification is built yet. `packages/create-plumbwell` and `packages/plumbwell` answer `--help` and `--version`; `packages/plumbwell` holds the contract every subcommand keeps and has no subcommand yet. `README.md` lists what is installed.
+- Almost nothing in the specification is built yet. `packages/create-plumbwell` and `packages/plumbwell` answer `--help` and `--version`; `packages/plumbwell` holds the contract every subcommand keeps and has no subcommand yet. `templates/default` is a Next.js app with its primitives and first page, and no sign-in or database yet. `README.md` lists what is installed.
 - The owner's WildSignal repository is the model for how this one is organised. It is a separate product; do not copy product code from it.
 
 ## How work is done here
@@ -60,6 +60,7 @@ Node.js 22.20 or later and pnpm 10.
 | `pnpm spec <args>` | Runs the pinned `openspec` |
 | `pnpm spec:validate` | Checks every change and spec |
 | `pnpm guides:check` | Checks every directory guide against the repository |
+| `pnpm template:check` | Proves a fresh copy of the template installs, type-checks, lints, tests and builds with no edits. About a minute; not part of `pnpm check` |
 | `pnpm roadmap:build` | Writes `docs/build/build-plan.md` from `docs/build/roadmap.json`. `pnpm roadmap:check` (part of `pnpm check`) fails when it is stale or a change is missing from the roadmap |
 
 Set `OPENSPEC_TELEMETRY=0` when you run these. The OpenSpec skills call `openspec` directly; install the same version globally: `npm install -g @fission-ai/openspec@2.2.0`.

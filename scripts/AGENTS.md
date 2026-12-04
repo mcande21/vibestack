@@ -13,6 +13,7 @@ Repository scripts that are not part of any package: the guides check and the ro
 - `scripts/roadmap/build.mjs`: writes `docs/build/build-plan.md` (`pnpm roadmap:build`) or checks it and the change folders (`pnpm roadmap:check`).
 - `scripts/roadmap/issues.mjs`: makes GitHub's issues match the roadmap (`pnpm roadmap:issues`). Run by hand; it needs `gh` signed in, and it never closes or deletes an issue.
 - `scripts/roadmap/rules.test.mjs`: tests for the rules.
+- `scripts/template/check.mjs`: copies `templates/default` to a fresh folder and installs, type-checks, lints, tests and builds it with no edits (`pnpm template:check`). About a minute and it needs the network, so it is not part of `pnpm check`; run it after any change to the template.
 - `scripts/spec-pdf/build.py` and `scripts/spec-pdf/spec.css`: build the product specification as a PDF. Needs pandoc and the Python package weasyprint; not part of `pnpm check`. Run it after the specification changes.
 
 ## Before you work here

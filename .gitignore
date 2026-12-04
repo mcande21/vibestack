@@ -8,3 +8,5 @@ coverage/
 .DS_Store
 .vercel/
 supabase/.temp/
+.next/
+next-env.d.ts
