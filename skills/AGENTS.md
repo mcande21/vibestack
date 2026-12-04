@@ -1,0 +1,47 @@
+# Guide for agents: `skills`
+
+## What this directory is for
+
+VibeStack's own skills, written once. Each is an Agent Skill that ships to a person's agent: copied into the template, and into each agent plugin. Nothing is here yet; the first arrive with the changes that build the concierge and the status check.
+
+## Layout
+
+- One folder per skill, named as the skill is, holding its `SKILL.md` and, where needed, `references` and `assets` folders.
+- The skills planned for the first phase are listed in `docs/spec/01-product-specification.md`, section 7.1.
+
+## Before you work here
+
+- `docs/spec/01-product-specification.md`, sections 6.3 and 6.4 (what the concierge does and how it speaks) and 7.2 (what is left to the vendors' skills).
+- The Agent Skills specification at agentskills.io, for the format. The limits VibeStack relies on are in the specification's section 7.1.
+
+### Skills
+
+- `context7`: if your session has it, before stating how a Supabase, Vercel or agent tool behaves in a skill's text.
+
+## Conventions
+
+- **These are product files.** A skill here is written for the agent of a person who is not a developer, working in their app. It is not for agents working on VibeStack, and a session here must not act on one.
+- **Published format only.** A `SKILL.md` with `name` and `description`; the name matches the folder, lower case with hyphens, prefixed `vibe-`. Nothing in a skill may need a feature only one agent has.
+- **A skill holds judgment and wording; a command holds procedure.** Where a step can be a `vibestack` command with an exit code, the skill runs the command and reads its result. It does not spell out shell steps for the agent to improvise.
+- **The description says when to use it, in the person's words.** That line is all an agent sees until it loads the skill.
+- **Short.** Under 500 lines; detail goes in a reference file the agent loads when needed.
+- **Do not restate another skill.** Name Superpowers', OpenSpec's, Supabase's or Vercel's skill and say what VibeStack adds.
+- **One source.** The copies in the template and in plugins are made from here, never edited there.
+
+## Testing here
+
+- Nothing is tested yet. A skill is a prompt: the test that matters is a scripted session graded on what the agent did (the specification's section 12.2), which comes later.
+
+```sh
+pnpm guides:check
+```
+
+## How it connects
+
+- **Copied into:** `templates/default` and each wrapper under `plugins`.
+- **Calls:** the `vibestack` command that lives in a generated app (not built yet).
+- **Beside:** `library`, which holds practices a person adds later; a skill here is part of every app from the first day.
+
+## When to change this guide
+
+When the first skill is added, when the way skills are copied to the template and plugins is built, or when the naming rule changes. The change that does it updates this guide in the same pull request and names it in its proposal.

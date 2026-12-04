@@ -85,6 +85,9 @@ describe("workingDirectories", () => {
     expect(workingDirectories(["packages/x", "apps/web"])).toEqual([
       "apps/web",
       "packages/x",
+      "skills",
+      "library",
+      "plugins",
       "templates",
       "docs",
       "openspec",

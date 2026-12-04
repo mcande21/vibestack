@@ -13,7 +13,15 @@
 import { posix } from "node:path";
 
 /** Working directories that are not workspaces. Workspaces are found on disk (WORKSPACE_ROOTS). */
-export const WORKING_DIRECTORIES_FIXED = ["templates", "docs", "openspec", "scripts"];
+export const WORKING_DIRECTORIES_FIXED = [
+  "skills",
+  "library",
+  "plugins",
+  "templates",
+  "docs",
+  "openspec",
+  "scripts",
+];
 /** Every folder under these that holds a package.json is a working directory. */
 export const WORKSPACE_ROOTS = ["packages"];
 

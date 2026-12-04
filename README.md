@@ -17,6 +17,9 @@ The repository holds the product specification, the OpenSpec set-up, the guides 
 | [`openspec/`](openspec/README.md) | Planned work (`changes/`) and built behaviour (`specs/`) |
 | [`AGENTS.md`](AGENTS.md) | The guide every coding agent reads first |
 | `packages/create-vibestack/` | The command a person runs to get a new app |
+| `skills/` | VibeStack's own skills, written once and copied into the template and plugins |
+| `library/` | DevOps and best-practice entries a person adds when they need one |
+| `plugins/` | Optional wrappers for agents that have a plugin system |
 | `templates/default/` | The app a person receives, with its own agent files |
 | `scripts/` | Repository checks |
 

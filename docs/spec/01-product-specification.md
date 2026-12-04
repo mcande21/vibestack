@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Version** | 0.3.0 (draft for review) |
+| **Version** | 0.4.0 (draft for review) |
 | **Supersedes** | 0.2.0 and 0.1.0 (see git history) |
 | **Last updated** | 2026-12-04 |
 | **Status** | Decisions marked **PROPOSED** are recommendations awaiting the owner (§13). Nothing is built yet. |
@@ -60,6 +60,21 @@ These are the substantive changes; each is explained where it appears.
    `/vibe-plan` and `/vibe-build` are gone (§6.2).
 3. Requirements carry stable IDs (`FR-SCAF-001` and so on) that OpenSpec changes cite.
 4. Decisions and open questions moved to `docs/build/` (§13).
+
+### What changed in 0.4.0
+
+Owner's decisions of 4 December 2026 (`docs/build/decisions.md`).
+
+1. **Harness-agnostic, on published protocols.** Everything VibeStack ships is an Agent Skill
+   (`SKILL.md`), an `AGENTS.md`, or an MCP server configuration. A plugin for one agent is a
+   thin wrapper around those, never the only way in (§5.1, §9.1).
+2. **Superpowers is a locked dependency inside the generated app**, not a per-person install.
+   Its skills are installed into `.agents/skills/` at a pinned commit, so `AGENTS.md` can name
+   `using-superpowers` directly and it is there in every agent (§6.2, §7.2a).
+3. **No example feature in the skeleton.** Instead there is a **library** of DevOps and
+   best-practice entries a person can add when they need one (§7.5).
+4. **The person sees a little of OpenSpec, as teaching.** The agent shows a short summary and
+   says where the plan is kept and why, without requiring them to read it (§6.4).
 
 ---
 
@@ -195,8 +210,16 @@ same concierge steps, minus provisioning.
 | --- | --- | --- | --- |
 | **`create-vibestack`** | npm package, run via `npx` | Once, at project creation | Prerequisite checks, scaffold from template, install, first commit, then hand off to `vibestack setup` |
 | **`vibestack`** (runtime CLI) | devDependency of the generated app | Throughout the project's life | `doctor`, `setup`, `secret set`, `env sync`, `mcp install`, `update`. The deterministic layer skills call |
-| **The plugin** | Files in the generated repo | Loaded by the agent each session | `AGENTS.md`, skills, MCP config, hooks |
+| **The agent files** | Files in the generated repo | Loaded by the agent each session | `AGENTS.md`, skills, MCP config. Published formats only, so any agent can read them |
 | **The template** | Directory in this repo, copied by the scaffolder | — | The Next.js app and its conventions |
+| **The skills** | Agent Skills, written once in this repo | Copied into the template; installable on their own | VibeStack's own skills: concierge, status, the stack's rules |
+| **The library** | Agent Skills, one per practice | Added to an app on request, through an OpenSpec change | DevOps and best practices: continuous integration, backups, a staging environment, error tracking and so on (§7.5) |
+| **Agent plugins** | One thin wrapper per agent that has a plugin system | Before a project exists | A start command and the concierge, so "install VibeStack" works where people expect it. Each declares Superpowers as a dependency where the agent's plugin format allows |
+
+**Published protocols only.** The three formats every part is written in are Agent Skills
+(<https://agentskills.io>), `AGENTS.md`, and the Model Context Protocol. A plugin is a
+convenience for one agent and holds nothing the repository does not also hold; a hook is an
+optimisation, never the only thing that makes a step happen.
 
 The 0.1.0 draft had one CLI that ran once. The runtime CLI is new, and is the main structural
 change. The reasoning: a skill that says "append the key to `.env.local`, check `.gitignore`,
@@ -302,7 +325,8 @@ Priorities: **P0** = required for the phase listed · **P1** = should have · **
 | FR-FLOW-004 | The agent builds only from an approved change, task by task, and archives it when the user accepts the result | P0 | 1 |
 | FR-FLOW-005 | OpenSpec is installed and initialised in the generated app, pinned, with its skills in `.agents/skills/` and a `config.yaml` carrying the stack's rules | P0 | 1 |
 | FR-FLOW-010 | `AGENTS.md` routes every kind of request to the right OpenSpec and Superpowers skills, so the user never needs to type a command to get the right process | P0 | 1 |
-| FR-FLOW-011 | Superpowers is installed for the user's agent during setup (a human step where the agent's plugin system needs one), and the app still works by `AGENTS.md` alone when it is absent | P0 | 1 |
+| FR-FLOW-011 | Superpowers' skills are installed into the generated app at a pinned commit, recorded in a lock file, and `AGENTS.md` names `using-superpowers` as the first skill of every session | P0 | 1 |
+| FR-FLOW-013 | The first time each step happens, the agent says in one or two sentences what the step is and why it exists (a proposal, a task list, an archive), and where the file is. It does not repeat the lesson | P1 | 1 |
 | FR-FLOW-012 | A small fix takes a short path: no proposal ceremony, but still recorded | P1 | 1 |
 | FR-FLOW-006 | Debug loop: on a failed build, deploy, or query, the agent fetches logs itself (CLI or MCP) and proposes a fix; it asks the human only after two failed attempts, with a summary rather than a trace | P0 | 2 |
 | FR-FLOW-007 | RLS audit runs before a change is called done and in CI; a table without RLS fails the check | P0 | 2 |
@@ -335,9 +359,18 @@ plain words first, who can see and change each piece of data, and make every tas
 the checks. A proposal without the access section does not validate. Approval is asked for in a
 short plain summary; the user is never required to read the change folder.
 
-**Without Superpowers.** It is a plugin installed per agent and per person, so a teammate or a
-cloud agent may not have it. `AGENTS.md` therefore states each step directly and names the
-Superpowers skill as the better way to do it "if your session has it".
+**Superpowers as a dependency (FR-FLOW-011).** Its skills are plain Agent Skills under an MIT
+licence. The scaffolder installs the ones VibeStack uses into `.agents/skills/` with the
+cross-agent `skills` installer, which writes `skills-lock.json` with the commit and a content
+hash for each. That is the dependency declaration: it is in the repository, the same for every
+agent and every teammate, and updated on purpose. Superpowers' own plugin starts each session
+by loading `using-superpowers` through a hook; here the first line of `AGENTS.md` does that
+job, because not every agent has hooks.
+
+Where an agent has a plugin system with dependencies (Claude Code's `plugin.json` has a
+`dependencies` field), VibeStack's plugin for that agent also declares Superpowers there.
+Whether a session that has both the plugin and the in-repo copies sees each skill twice is a
+spike (§12.4).
 
 ### 6.3 Concierge
 
@@ -371,6 +404,10 @@ Key format validation (FR-CONC-002) catches the commonest mistake cheaply: pasti
 - No jargon without a five-word gloss the first time ("an API key — a password for apps").
 - Never show a stack trace as the message. Offer it: "Want the technical details?"
 - End with what to reply: *"Say **done** when you see the dashboard."*
+- Teach a little, once. The first time a step of the process appears, say what it is and why:
+  "I've written the plan down in `openspec/changes/add-recipes/` so that I, or any other agent,
+  can pick this up later. Here it is in three sentences." Never require the person to read the
+  file, and never give the same lesson twice.
 
 ---
 
@@ -384,6 +421,7 @@ my-app/
 ├── CLAUDE.md                      # One line: @AGENTS.md
 ├── .agents/skills/                # VibeStack skills (cross-agent location)
 │   ├── openspec*/                 # OpenSpec's skills, written by `openspec init`
+│   ├── using-superpowers/ …       # Superpowers' skills, pinned in skills-lock.json
 │   ├── vibe-concierge/SKILL.md    # Accounts, secrets, limits, recovery
 │   ├── vibe-status/SKILL.md       # Render `doctor` as a checklist with one next step
 │   ├── vibe-data/SKILL.md         # House rules for migrations, queries, RLS
@@ -395,6 +433,7 @@ my-app/
 │   └── settings.json              # Session-start hook, permissions
 ├── .mcp.json                      # Claude Code MCP servers (project scope)
 ├── .cursor/mcp.json               # Cursor MCP servers
+├── skills-lock.json               # Commit and hash of every installed outside skill
 ├── .vibestack/project.json        # Non-secret project identity
 ├── openspec/
 │   ├── config.yaml                # The stack's rules for every proposal and task list
@@ -440,13 +479,14 @@ those instead of assembling the parts is part of D4.
 
 ### 7.2a The workflow layer
 
-| Tool | Where it lives | How it gets there | Pinned |
+| Tool | Where it lives | How it gets there | Pinned by |
 | --- | --- | --- | --- |
-| OpenSpec | In the repo: `openspec/`, its skills in `.agents/skills/`, the CLI as a devDependency | Scaffolded | Yes, in `package.json` |
-| Superpowers | In the user's agent, as a plugin | Installed during setup, per agent (each agent has its own plugin command) | By the agent's marketplace |
+| OpenSpec | `openspec/`, its skills in `.agents/skills/`, the CLI as a devDependency | `openspec init` during scaffolding | `package.json` |
+| Superpowers | Its skills in `.agents/skills/` | The `skills` installer during scaffolding | `skills-lock.json` |
+| Supabase and Vercel skills | `.agents/skills/` | The same installer | `skills-lock.json` |
 
-Because Superpowers lives outside the repo, `doctor` reports whether the current agent has it
-and the concierge offers the install. Nothing in the app fails without it.
+`doctor` compares the installed skills with the lock file and reports any that were edited or
+are missing. `vibestack update` moves the pins forward on purpose.
 
 ### 7.3 Architecture rules (enforced)
 
@@ -473,6 +513,38 @@ functions, `supabase-js` with generated types, no ORM, no tRPC.
   who need it.
 - Fewer moving parts for an agent to get wrong.
 - Consequence: the app does not need a `DATABASE_URL`. Migrations go through the Supabase CLI.
+
+### 7.5 The skeleton and the library
+
+**The skeleton** is what a person has on the first day. It proves the whole chain works
+(browser, sign-in, a database with access rules, a deploy) with as little code as possible for
+an agent to trip over later. It holds no example feature.
+
+| Layer | In the skeleton |
+| --- | --- |
+| App | A landing page, sign-up, sign-in, sign-out, one signed-in page |
+| Design | Tailwind, theme tokens, a small set of shadcn/ui primitives |
+| Data | A `profiles` table with RLS, one query, one server action, generated types |
+| Agent | `AGENTS.md` with the routing table; OpenSpec; Superpowers' skills; VibeStack's skills |
+| Tooling | The `vibestack` command, lint, type-check, the RLS check, MCP configuration |
+| Record | `openspec/specs/` already describing accounts and profiles, so the first feature is an ordinary change |
+
+**The library** is where everything else lives: DevOps and best practices, not components. An
+entry is one practice a growing app eventually needs. Candidates: continuous integration ·
+a staging environment · database backups and a restore drill · error tracking · uptime and
+cost alerts · a secret scan · dependency updates · a custom domain · rate limiting · tests for
+the parts that matter.
+
+An entry is an Agent Skill, so any agent can use it and it can be installed on its own:
+
+- its description says when a person needs it, in their words ("my app went down and I didn't know");
+- its body tells the agent how to apply it to a VibeStack app, as an OpenSpec change;
+- its `references/` explain the practice in plain language, for the teaching moment;
+- its `assets/` hold any files it adds.
+
+Entries are not installed into a new app. `AGENTS.md` tells the agent the library exists and
+how to look in it; `doctor` may suggest one when it sees the need (a deployed app with no
+backups). How entries are named, versioned and fetched is open (`docs/build/open-questions.md`).
 
 ---
 
@@ -569,8 +641,13 @@ production data; the template follows it.
 
 ### 9.1 Agents
 
+VibeStack is not built for one agent. These three are the ones tested first; any agent that
+reads `AGENTS.md` and Agent Skills should work, and nothing may depend on a feature only one
+of them has.
+
 | Capability | Claude Code | Codex CLI | Cursor |
 | --- | --- | --- | --- |
+| Has a plugin system (for the optional wrapper) | Yes, with dependencies | Yes *(dependencies: verify)* | Yes *(verify)* |
 | Reads `AGENTS.md` | Via `CLAUDE.md` import | Yes | Yes |
 | Skills | `.claude/skills` | `.agents/skills` *(verify)* | *(verify)* |
 | Project-level MCP config | `.mcp.json` | No (user-level) | `.cursor/mcp.json` |
@@ -725,6 +802,10 @@ running it against real agents and grading the transcript and the resulting repo
 4. Where should the generated database password live?
 5. Exact non-interactive form of `vercel env add` for sensitive values on Windows shells.
 6. Can Supabase Auth URL configuration be set from the CLI or Management API?
+7. Does a session with both the Superpowers plugin and the in-repo copies of its skills see
+   each skill twice, and does it matter?
+8. Does `using-superpowers`, loaded from `AGENTS.md` rather than a hook, change behaviour as
+   reliably in each agent?
 
 ---
 
@@ -746,7 +827,7 @@ The codes D1 to D12 used above are the question numbers in those files.
 
 **Scope:** `create-vibestack` · template with auth and starter schema · `vibestack setup`,
 `doctor`, `secret set`, `env sync` · `AGENTS.md` with the routing table · OpenSpec initialised
-and Superpowers installed · `vibe-concierge` and `vibe-status` skills ·
+and Superpowers' skills pinned · `vibe-concierge` and `vibe-status` skills ·
 error catalog v1 · Claude Code as the reference agent, Codex and Cursor working via `AGENTS.md`.
 
 **Exit criteria:**
@@ -805,7 +886,9 @@ Facts about vendor behavior were checked against these pages on 2026-12-04. Anyt
 | Vercel MCP | <https://vercel.com/docs/agent-resources/vercel-mcp> |
 | Vercel skills | <https://vercel.com/docs/agent-resources/skills> |
 | OpenSpec layout, workflow and skills | <https://github.com/Fission-AI/OpenSpec> · `openspec init` 2.2.0, run in this repository |
-| Superpowers install per agent; what `using-superpowers` does | <https://github.com/obra/superpowers> |
+| Superpowers: licence, skills, what `using-superpowers` does | <https://github.com/obra/superpowers> |
+| Installing skills across agents with a lock file | <https://github.com/vercel-labs/skills> · `npx skills add obra/superpowers`, run 4 December 2026 |
+| Plugin dependencies in Claude Code | <https://code.claude.com/docs/en/plugin-dependencies> |
 | Comparable projects | <https://github.com/alexpeclub/ai-coding-starter-kit> · <https://github.com/soumatheusgomes/vibe-coding-toolkit> · <https://github.com/Fission-AI/OpenSpec> |
 
 Referenced but not reviewed for this version: Makerkit's agent docs, and the hosted builders

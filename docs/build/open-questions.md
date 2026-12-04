@@ -18,5 +18,9 @@ product specification cites (D1 to D12); D8 is answered and listed for the recor
 | D10 | Is there telemetry? | Without it nobody knows how many people finish setup | Opt-in, anonymous, step-level only. Not built in the first phase |
 | D11 | What is the licence, and is there a business model? | Decides whether the repository can be public and what may be bundled | None chosen. The repository stays private and nothing is published |
 | D12 | Which package manager does a generated app use? | npm arrives with Node; pnpm is one more thing to install | npm |
-| D13 | How does a person start: a plugin installed into their agent, a line pasted into the agent, or a command in a terminal? | Decides what "install VibeStack" means and where the first skill comes from | A line pasted into the agent, which runs `npx create-vibestack`; a plugin as a second way in |
-| D14 | What does the skeleton project contain on the first day? | It is the product a person first sees, and everything an agent builds on | See the product specification, 7.1; under discussion |
+| D13 | *Answered 4 Dec 2026.* How does a person start? | | Any agent: a line pasted into it runs `npx create-vibestack`. A plugin per agent is an optional wrapper |
+| D14 | *Partly answered 4 Dec 2026.* What does the skeleton contain? | | No example feature; the table in the product specification, 7.5. The exact list of primitives and pages is still to agree |
+| D15 | How is a library entry fetched into an app: from this repository with the `skills` installer, from npm with the `vibestack` command, or both? | Decides how entries are versioned and whether the library can be used without VibeStack | The `skills` installer, from this repository |
+| D16 | Which library entries come first? | They set the pattern for the rest | Continuous integration, a secret scan, database backups |
+| D17 | Which of Superpowers' skills are installed: all of them, or the ones the routing table names? | All is simpler and matches what `using-superpowers` expects; fewer is less for an agent to load | All of them |
+| D18 | Which agents get a plugin wrapper first? | Each is a format to keep working | Claude Code only, after the agent-neutral path works |
