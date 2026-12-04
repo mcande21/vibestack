@@ -30,4 +30,4 @@ Run from the repo root with pnpm:
   spawning processes.
 - Never write real secrets into the repo, fixtures, or test snapshots.
 - Facts about Supabase, Vercel, and agent tooling change quickly. Check current docs before
-  relying on a CLI flag, env var name, or URL, and update spec §14 when one changes.
+  relying on a CLI flag, env var name, or URL, and update spec §15 when one changes.

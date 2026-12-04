@@ -1,119 +1,763 @@
-# Product Requirements Document (PRD): VibeStack CLI & Agent Plugin
+# VibeStack — Product Specification
 
-**Version:** 0.1.0 (Draft)  
-**Target Audience:** Vibe Coders, Non-Technical Builders, Curious Creators, AI Coding Agents (Claude Code, OpenAI Codex, Cursor)  
-**Core Stack:** Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui, Supabase (Postgres + Auth), Vercel  
+| | |
+| --- | --- |
+| **Version** | 0.2.0 (draft for review) |
+| **Supersedes** | 0.1.0 draft (see git history of this file) |
+| **Last updated** | 2026-12-04 |
+| **Status** | Decisions marked **PROPOSED** are recommendations awaiting sign-off (§13). Nothing is built yet. |
 
----
-
-## 1. Executive Summary & Vision
-
-**VibeStack** is a dual-layer developer tool—combining a **Zero-Config CLI** with a **Stateful Agent Plugin**—designed to give vibe coders a production-ready, scalable web application foundation from their very first prompt.
-
-Unlike traditional boilerplates that leave beginners stranded in configuration files, or closed browser builders that lock users into proprietary ecosystems, VibeStack runs directly inside modern agent environments (Claude Code, OpenAI Codex, Cursor). Its defining feature is a **"Human-in-the-Loop Concierge" architecture**: when a setup step requires human action (account creation, OAuth login, third-party API keys), the plugin instructs the AI agent to pause coding, act as a plain-English onboarding guide with exact deep links, accept pasted secrets directly in chat, and automatically wire them into local and cloud environments.
+**Core stack:** Next.js (App Router) · TypeScript · Tailwind CSS · shadcn/ui · Supabase (Postgres + Auth) · Vercel
 
 ---
 
-## 2. Target Users & Core Problems
+## 1. Summary
 
-* **Primary Persona (The Vibe Coder):** Has strong product ideas and knows how to prompt AI agents, but gets blocked by terminal errors, `.env` configuration, database schemas, Row-Level Security (RLS), and deployment pipelines.
-* **Core Pain Points:**
-  1. **Setup Friction:** Creating accounts, finding API keys, and wiring Supabase + Vercel manually before writing a single line of app logic.
-  2. **Architectural Drift:** Without guardrails, AI agents invent inconsistent folder structures, bypass database security, or generate messy UI components.
-  3. **The "Human Wall":** When an agent hits an auth wall or missing third-party key, it dumps technical stack traces instead of guiding the user through the 3 clicks needed to unblock it.
+VibeStack gives a non-technical builder a production-grade web app foundation from their first
+prompt, and an AI agent that knows how to finish the setup with them.
 
----
+It has two layers:
 
-## 3. System Architecture: The "CLI + Plugin" Split
+- **The CLI** does everything deterministic: scaffolding, provisioning cloud projects, writing
+  env vars, checking health.
+- **The plugin** is a set of files inside the generated repo (`AGENTS.md`, skills, MCP config)
+  that makes any coding agent follow the architecture, plan before building, and act as a
+  plain-English guide whenever a step needs a human.
 
-VibeStack separates physical infrastructure automation from conversational agent behavior.
+The defining behavior is the **concierge**: when the agent reaches something only a human can do
+(create an account, approve an OAuth screen, copy a key from a dashboard), it stops coding, says
+exactly what to click with a deep link, waits, verifies the result itself, and carries on.
 
-| Layer | Component | Responsibility |
-| :--- | :--- | :--- |
-| **The CLI** | `npx create-vibestack` | **Infrastructure & Scaffolding.** Checks system prerequisites, triggers browser OAuth flows, provisions Supabase & Vercel projects, writes `.env.local`, scaffolds the Next.js + shadcn/ui + typed API foundation, and registers MCP servers. |
-| **The Plugin** | `.agents/` & `.claude/` | **Agent Brain, Guardrails & Concierge UX.** Lives inside the repository so any cloud or local AI agent automatically loads architecture rules, spec-first workflows, and interactive human onboarding skills. |
+### What changed from 0.1.0
 
----
+These are the substantive changes; each is explained where it appears.
 
-## 4. Functional Requirements
-
-### 4.1 Automated Capabilities (Zero-Friction Out of the Box)
-* **One-Command Scaffolding:** Initializes Next.js (App Router), TypeScript, Tailwind CSS, a locked-in design system (`shadcn/ui` pre-configured with core primitives), and a strict, typed data-access layer (Server Actions / tRPC).
-* **Programmatic Project Provisioning:** Once authenticated, uses the Supabase CLI/Management API and Vercel CLI to create cloud projects, wait for database readiness, fetch `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and `DATABASE_URL`, and populate `.env.local` and Vercel environment variables.
-* **MCP Server Auto-Wiring:** Configures local Model Context Protocol (MCP) connections for Supabase and Vercel so the agent can inspect live schemas, run SQL migrations, and read deployment logs directly.
-* **Spec-First Architecture Loop (`/plan` -> `/build`):** Forces the agent to translate user prompts into a plain-English feature spec, database schema, and RLS policy plan for user approval before generating application code.
-* **Self-Healing Debug Loop:** Teaches the agent to query Vercel build logs and Supabase Postgres errors autonomously and propose fixes without requiring the user to copy-paste stack traces.
-
-### 4.2 Human-in-the-Loop Concierge Skills (Bridging Human Boundaries)
-Because security, billing, and browser CAPTCHAs prevent full automation of account creation and third-party keys, the plugin provides **Concierge Skills** that turn the agent into an interactive guide:
-
-1. **Stateful Health-Check Engine (`/status` / Auto-Boot):**
-   * Runs a lightweight check whenever a session starts (`[x] Git`, `[ ] Supabase Auth`, `[ ] Vercel Linked`, `[ ] Initial Schema`).
-   * Instructs the agent on the exact next human or automated step required rather than letting the agent fail mid-task.
-2. **Zero-to-One Account Concierge (`/setup-accounts`):**
-   * Detects missing Supabase or Vercel authentication.
-   * Provides the exact sign-up deep link (e.g., `https://supabase.com/dashboard/sign-up`), instructs the user to use 1-click GitHub OAuth, and triggers `supabase login` / `vercel login` as soon as the user confirms.
-3. **Deep-Linked Secret & API Key Injection (`/connect-service`):**
-   * When a user requests integrations (e.g., Stripe payments, Resend emails, OpenAI), the agent scaffolds the integration code, pauses, and provides the exact dashboard URL to copy the key (e.g., `https://dashboard.stripe.com/test/apikeys`).
-   * Accepts the pasted key directly in chat, appends it safely to `.env.local` (verifying `.gitignore` coverage), and syncs it to Vercel via `vercel env add`.
-4. **Free-Tier & Billing Guardrails:**
-   * Detects common limits (such as Supabase's 2-project free tier cap) and gives the user the exact dashboard link (`https://supabase.com/dashboard/projects`) with step-by-step instructions to pause an old project and reply `"retry"`.
-5. **Guided Live Preview QA (`/review`):**
-   * After deploying a Vercel preview URL, generates a plain-English 3-step manual test checklist tailored to the newly built feature so the human can verify visual taste and user flow on mobile/desktop.
+1. **Supabase key names updated.** `anon` / `service_role` keys are legacy and scheduled for
+   deprecation in early 2027. The spec now uses publishable and secret keys (§8.3).
+2. **Secrets are not pasted into chat by default.** A hidden terminal prompt is the primary
+   path; chat paste is an explicit fallback (§6.3, decision D2).
+3. **A second CLI, `vibestack`, lives inside the generated app.** Skills call its deterministic
+   commands instead of having the agent improvise shell (§5).
+4. **Health state is derived, not stored.** `state.json` no longer tracks whether you are logged
+   in; a `doctor` command checks reality each time (§5.3).
+5. **A live URL before any account exists.** Vercel now supports account-less temporary
+   deployments, which lets the first "it's on the internet" moment come before sign-up (§9.2).
+6. **Official Supabase and Vercel skills are installed, not rewritten.** VibeStack's own skills
+   are the thin opinionated layer on top (§7.2).
+7. **Command names are namespaced** (`/vibe-plan`, not `/plan`) to avoid colliding with agents'
+   built-in commands (§6, decision D6).
+8. Added: personas beyond the primary, user journeys, agent/OS support matrix, environments
+   model, error catalog, security model, success metrics, testing strategy, risks, milestones
+   with exit criteria.
 
 ---
 
-## 5. Repository & Plugin Structure
+## 2. Users and problems
 
-```text
-my-vibe-app/
-├── .agents/
-│   ├── skills/
-│   │   ├── concierge-onboarding/SKILL.md   # Deep-link account & env key wizard
-│   │   ├── spec-architect/SKILL.md         # Plan-first DB schema & RLS enforcement
-│   │   ├── supabase-patterns/SKILL.md      # Safe queries, migrations, & RLS rules
-│   │   ├── vercel-deploy-qa/SKILL.md       # Preview deployments & human QA checklists
-│   │   └── ui-design-system/SKILL.md       # Strict shadcn/ui + Tailwind token usage
-│   └── state.json                          # Tracks onboarding & infra setup state
-├── .claude/                                # Symlinked or mirrored commands for Claude Code
-├── AGENTS.md                               # Universal agent constitution & safety rules
-├── CLAUDE.md                               # Claude Code entry-point pointer
-├── src/
-│   ├── app/                                # Next.js App Router pages & layouts
-│   ├── components/ui/                      # Pre-installed shadcn/ui design system
-│   ├── lib/supabase/                       # Pre-wired client, server, & admin helpers
-│   └── server/api/                         # Typed API / Server Action boundary
-└── .env.local                              # Auto-populated & gitignored
+### 2.1 Personas
+
+| Persona | Who they are | What they need from VibeStack |
+| --- | --- | --- |
+| **Vibe coder** (primary) | Has product ideas and can prompt an agent. Has never configured a `.env` file. May not know what a terminal "working directory" is. | Never see a stack trace as the *answer*. Always know the one next thing to do. |
+| **Technical builder** (secondary) | A developer who wants a fast, sane start and good agent guardrails. | Skip the hand-holding (`--yes`, flags), eject or override any convention. |
+| **The coding agent** (first-class user) | Claude Code, Codex, Cursor, and others, local or cloud. Runs most CLI commands on the human's behalf. | Machine-readable output, non-interactive flags, idempotent commands, explicit "a human is needed now" signals. |
+
+Treating the agent as a user is a design constraint, not a slogan: in practice the human pastes
+one line into an agent and the agent drives the CLI. Every command must work without a TTY.
+
+### 2.2 Problems
+
+1. **Setup friction.** Accounts, keys, and wiring Supabase to Vercel come before any app logic.
+2. **Architectural drift.** Unguided agents invent folder structures, skip Row Level Security,
+   and hand-roll UI that ignores the design system.
+3. **The human wall.** At an auth wall or missing key, agents dump a trace or loop, instead of
+   asking for the three clicks that would unblock them.
+4. **Silent insecurity.** Apps ship with tables readable by anyone, or a secret key in client
+   code. The builder cannot tell.
+5. **The second-week cliff.** Free projects pause, tokens expire, limits get hit. Nothing in a
+   boilerplate helps on day 10.
+
+### 2.3 Positioning
+
+| Alternative | What it does well | Where VibeStack differs |
+| --- | --- | --- |
+| Hosted builders (Lovable, Bolt, v0, Replit, Base44) | Zero setup, instant preview | You own the repo and the cloud accounts; no platform lock-in; works in the agent you already use |
+| Agent starter kits (e.g. AI Coding Starter Kit, Vibe Coding Toolkit) | Good rules, skills, and workflows in-repo | Those leave cloud setup manual (clone, copy `.env.local.example`, paste keys). VibeStack automates provisioning and guides the human parts |
+| Spec workflows (OpenSpec) | Rigorous propose → apply → archive loop for any codebase | VibeStack's planning loop is narrower and stack-aware (schema + RLS are mandatory parts of a plan), and written for non-developers |
+| Plain `create-next-app` + official skills/MCP | Canonical, maintained by the vendors | VibeStack composes these and adds onboarding, guardrails, and health checks |
+
+---
+
+## 3. Goals, non-goals, principles
+
+### 3.1 Goals (v1)
+
+- From one pasted line to a deployed, authenticated, database-backed app in under 15 minutes,
+  for someone with no accounts.
+- Zero manual edits to env files.
+- Every generated table has RLS enabled with policies, enforced by checks rather than by hope.
+- Works in Claude Code, Codex CLI, and Cursor on macOS, Windows, and Linux.
+
+### 3.2 Non-goals (v1)
+
+- **No automated account creation.** No CAPTCHA bypassing, no ToS workarounds.
+- **No hosting of our own.** VibeStack has no backend, no accounts, no dashboard.
+- **No stack choice.** One stack. No "pick your ORM" prompts.
+- **No mobile apps, no monorepos, no multi-tenant SaaS billing kit.**
+- **No local Supabase (Docker) requirement.** Too heavy for the primary persona.
+
+### 3.3 Product principles
+
+1. **One next step.** At any moment the user is told exactly one thing to do next.
+2. **Deterministic where possible, conversational where necessary.** If a step can be a CLI
+   command with an exit code, it is not left to prompt-following.
+3. **Verify, don't trust.** After a human step, the agent checks it worked (`whoami`, a test
+   query) rather than asking "did that work?".
+4. **Idempotent and resumable.** Any command can be re-run after a failure, a closed laptop, or
+   a new agent session, and picks up where it left off.
+5. **Safe by default, explicit to override.** Destructive and money-spending actions need a
+   human yes each time.
+6. **Compose, don't fork.** Use vendor CLIs, MCP servers, and skills as they ship.
+
+---
+
+## 4. User journeys
+
+### 4.1 Zero to deployed (primary)
+
+Starting point: the user has a coding agent installed and an idea. They paste the line from the
+VibeStack homepage into the agent.
+
+| # | What happens | Who acts |
+| --- | --- | --- |
+| 1 | Agent runs `npx create-vibestack my-app --agent` | Agent |
+| 2 | CLI checks prerequisites (Node, git), scaffolds the app, installs dependencies, makes the first commit | CLI |
+| 3 | App runs locally; agent shows the URL | Agent |
+| 4 | *(Proposed, D5)* CLI makes a temporary Vercel deployment and returns a live URL. No account yet | CLI |
+| 5 | Concierge: "You need two free accounts. Open this link, click *Continue with GitHub*, tell me when done." | Human |
+| 6 | CLI runs the login flows; browser opens; human approves | Human + CLI |
+| 7 | CLI creates the Supabase project, waits for the database, creates/links the Vercel project, writes env vars in both places, applies the starter migration | CLI |
+| 8 | CLI registers MCP servers; human approves each OAuth prompt on first use | CLI + Human |
+| 9 | `vibestack doctor` is all green; agent says what was set up, in plain English, and asks what to build | Agent |
+
+Steps 5–8 are the only ones that need the human, and total about six clicks.
+
+### 4.2 Add a feature
+
+1. User: "Let people save recipes and share them with a link."
+2. `/vibe-plan` → agent writes a plan: what the feature does, the tables, **who can read and
+   write each table**, the screens. No code yet.
+3. User approves or edits in plain English.
+4. `/vibe-build` → migration (with RLS), server actions, UI from the design system.
+5. Checks run (types, lint, RLS audit, build). Failures feed the debug loop, not the user.
+6. Preview deploy → `/vibe-review` gives a three-step manual test list for the human.
+
+### 4.3 Connect a service
+
+"Add Stripe payments" → agent scaffolds the integration → stops → gives the dashboard deep link
+and says which key to copy → user stores it through the secure prompt (§6.3) → CLI writes it
+locally and to Vercel → agent verifies with a harmless API call → continues.
+
+### 4.4 Come back later
+
+New session, ten days on. Auto-boot runs `vibestack doctor`. It finds the Supabase project
+paused for inactivity. The agent opens with: "Your database went to sleep because the app wasn't
+used for a week. Open this link and click *Restore*; it takes about a minute. I'll check when
+you're back." No failed command comes first.
+
+### 4.5 Someone else clones the repo
+
+`vibestack doctor` sees a linked project but no local env file and no logins, and routes to the
+same concierge steps, minus provisioning.
+
+---
+
+## 5. Architecture
+
+### 5.1 Components
+
+| Component | Ships as | Runs when | Responsibility |
+| --- | --- | --- | --- |
+| **`create-vibestack`** | npm package, run via `npx` | Once, at project creation | Prerequisite checks, scaffold from template, install, first commit, then hand off to `vibestack setup` |
+| **`vibestack`** (runtime CLI) | devDependency of the generated app | Throughout the project's life | `doctor`, `setup`, `secret set`, `env sync`, `mcp install`, `update`. The deterministic layer skills call |
+| **The plugin** | Files in the generated repo | Loaded by the agent each session | `AGENTS.md`, skills, MCP config, hooks |
+| **The template** | Directory in this repo, copied by the scaffolder | — | The Next.js app and its conventions |
+
+The 0.1.0 draft had one CLI that ran once. The runtime CLI is new, and is the main structural
+change. The reasoning: a skill that says "append the key to `.env.local`, check `.gitignore`,
+then run `vercel env add` for three environments" will be executed slightly differently by
+every model on every run. A skill that says "run `vibestack secret set STRIPE_SECRET_KEY`" will
+not. Skills hold judgment and conversation; the CLI holds procedure.
+
+> The npm name `vibestack` is taken by an unrelated package, so the runtime CLI needs a scoped
+> or different package name. `create-vibestack` is available. See D9.
+
+### 5.2 The agent contract
+
+Every `vibestack` command supports:
+
+- `--json`: a single JSON document on stdout; human-readable progress on stderr.
+- **No prompts without a TTY.** If input is needed and none can be given, exit with a structured
+  result rather than hanging.
+- **Exit codes:** `0` done · `1` failed · `10` human action required.
+- **Human-action payload** on exit 10:
+
+```json
+{
+  "status": "human_action_required",
+  "step": "supabase_login",
+  "say": "You need a free Supabase account. Open the link and choose Continue with GitHub.",
+  "url": "https://supabase.com/dashboard/sign-up",
+  "then": "vibestack setup --resume",
+  "verify": "vibestack doctor --only supabase_auth"
+}
 ```
 
+The concierge skill is then mostly a renderer for this payload, which keeps wording consistent
+across agents and lets us fix a broken link in one place.
+
+### 5.3 State
+
+The 0.1.0 draft tracked onboarding in `.agents/state.json`. Stored state like "Supabase Auth:
+done" goes stale: tokens expire, projects pause, a teammate clones the repo. So:
+
+| File | Committed | Contains |
+| --- | --- | --- |
+| `.vibestack/project.json` | Yes | Non-secret identity: template version, Supabase project ref, Vercel project and team IDs, chosen region |
+| `.vibestack/local.json` | No (gitignored) | Per-machine cache: last doctor result, resume point of an interrupted setup, user's stated preferences (e.g. "skipped GitHub") |
+| Auth status, env completeness, project health | — | **Never stored.** `vibestack doctor` computes them live |
+
+### 5.4 `vibestack doctor`
+
+Checks, in dependency order. Each has an id, a plain-English label, a status
+(`ok` / `todo_auto` / `todo_human` / `warn`), and a next step.
+
+| Group | Checks |
+| --- | --- |
+| Machine | Node version · git installed · package manager · inside a VibeStack project |
+| Accounts | Supabase CLI authenticated · Vercel CLI authenticated |
+| Cloud | Supabase project exists and is active (not paused) · Vercel project linked |
+| Wiring | Required env vars present locally · same vars present on Vercel · values match the linked project |
+| Database | Starter migration applied · no migration drift · every table in `public` has RLS enabled |
+| Agent | Skills present and unmodified vs. template version · MCP servers registered for the detected agent |
+| Safety | `.env*` gitignored · no secret-looking strings in tracked files · no secret key under a `NEXT_PUBLIC_` name |
+
+`doctor` output is what the session-start auto-boot shows the agent.
+
+### 5.5 Auto-boot
+
+| Agent | Mechanism |
+| --- | --- |
+| Claude Code | A session-start hook in `.claude/settings.json` runs `vibestack doctor --json --quick` and injects the result |
+| Others | `AGENTS.md` opens with: "Before your first action in a session, run `vibestack doctor --json`." |
+
+`--quick` skips network calls so the hook adds well under a second; the full check runs on
+demand or when the quick check finds something.
+
 ---
 
-## 6. Non-Goals & Safety Guardrails (v1)
+## 6. Functional requirements
 
-* **No Automated Account Creation:** The CLI will not attempt to bypass CAPTCHAs or Terms of Service to create accounts programmatically; it relies on the Concierge UX + OAuth.
-* **Destructive Action Locks:** Agents are strictly prohibited by `AGENTS.md` from dropping production tables, deleting Supabase projects, or promoting to custom production domains without explicit human confirmation.
-* **No Secret Echoing:** When a user pastes an API key into chat, the agent must inject it into `.env.local` and Vercel immediately without printing the raw key back in subsequent messages.
+Priorities: **P0** = required for the phase listed · **P1** = should have · **P2** = later.
+
+### 6.1 Scaffolding and provisioning
+
+| ID | Requirement | Pri | Phase |
+| --- | --- | --- | --- |
+| F-1 | `npx create-vibestack <name>` produces a running app with one command; interactive for humans, flag-driven for agents | P0 | 1 |
+| F-2 | Prerequisite check with plain-English fixes and install links (Node version, git, git identity) | P0 | 1 |
+| F-3 | Scaffolded app builds, type-checks, and lints clean with zero edits | P0 | 1 |
+| F-4 | `vibestack setup` provisions Supabase and Vercel end-to-end, and resumes after interruption | P0 | 1 |
+| F-5 | Env vars written to `.env.local` and to Vercel (production, preview, development) with no human editing | P0 | 1 |
+| F-6 | Starter schema applied: `profiles` table tied to auth users, RLS on | P0 | 1 |
+| F-7 | Working auth out of the box: sign up, sign in, sign out, protected route | P0 | 1 |
+| F-8 | First production deploy and returned URL | P0 | 1 |
+| F-9 | Optional GitHub repo creation and Vercel Git connection, so pushes create previews | P1 | 1 |
+| F-10 | Account-less temporary deploy before sign-up (D5) | P1 | 1 |
+| F-11 | MCP servers for Supabase and Vercel registered for the detected agent(s), scoped to this project | P0 | 2 |
+| F-12 | `vibestack update` pulls newer plugin files (skills, `AGENTS.md` sections) without touching app code | P1 | 2 |
+
+### 6.2 Agent workflow
+
+| ID | Requirement | Pri | Phase |
+| --- | --- | --- | --- |
+| F-20 | `AGENTS.md` constitution: architecture rules, safety rules, where things go, when to stop and ask | P0 | 1 |
+| F-21 | `/vibe-status`: renders `doctor` as a checklist with the single next step | P0 | 1 |
+| F-22 | `/vibe-plan`: turns a request into a written plan — behavior, data model, access rules per table, screens — and stops for approval | P0 | 2 |
+| F-23 | `/vibe-build`: implements an approved plan only; refuses if none exists for the feature | P0 | 2 |
+| F-24 | Plans are saved in the repo (`specs/`) so later sessions and other agents can read them | P0 | 2 |
+| F-25 | Debug loop: on a failed build, deploy, or query, the agent fetches logs itself (CLI or MCP) and proposes a fix; it asks the human only after two failed attempts, with a summary rather than a trace | P0 | 2 |
+| F-26 | RLS audit runs as part of `/vibe-build` and in CI; a table without RLS fails the check | P0 | 2 |
+| F-27 | `/vibe-review`: after a preview deploy, a three-step manual test list specific to the feature, for phone and desktop | P1 | 2 |
+| F-28 | `/vibe-launch`: pre-production checklist (separate production database, auth email settings, custom domain, plan limits) | P1 | 3 |
+
+**Plan format (F-22).** One markdown file per feature: *What it does* (user-visible behavior) ·
+*Data* (tables and columns in plain words, then SQL) · *Who can see and change what* (one
+sentence per table per role, then the policies) · *Screens* · *Out of scope*. The access section
+is mandatory; a plan without it is invalid. We deliberately do not adopt OpenSpec's full
+proposal/design/tasks/archive structure in v1: it is built for developers and adds ceremony the
+primary persona will not read. Compatibility with it stays open (D8).
+
+### 6.3 Concierge
+
+| ID | Requirement | Pri | Phase |
+| --- | --- | --- | --- |
+| F-40 | **Account concierge.** Detects missing Supabase/Vercel auth, gives the sign-up deep link, recommends GitHub sign-in, runs the login flow when the user says ready, verifies with `whoami` | P0 | 1 |
+| F-41 | **Secret capture.** `vibestack secret set <NAME>` prompts with hidden input, validates the format, writes `.env.local`, syncs to Vercel, prints only a masked confirmation | P0 | 1 |
+| F-42 | **Chat-paste fallback.** If the user pastes a key into chat anyway, or cannot use a terminal, the agent stores it via `vibestack secret set <NAME> --stdin`, never repeats it, and tells the user once that the key is now in their chat history and how to rotate it | P0 | 1 |
+| F-43 | **Service connect** (`/vibe-connect <service>`): scaffold integration → deep link to the exact key page → capture → verify with a harmless call | P0 | 3 |
+| F-44 | **Limit guardrails.** Recognize known limit and billing errors and translate them into a link plus steps (catalog in §10) | P0 | 1 |
+| F-45 | **Paused-project recovery.** Detect a paused Supabase project at session start and guide the restore | P0 | 1 |
+| F-46 | Every concierge message follows the voice rules in §6.4 | P0 | 1 |
+
+**Why paste-in-chat is not the default (F-41 vs. the 0.1.0 draft).** A key typed into chat is
+sent to the model provider, stored in the conversation transcript, and may be logged by the
+agent harness. "Don't echo it back" does not undo that. A hidden terminal prompt keeps the
+secret off that path entirely, and costs the user one extra step: the agent says "run this,
+then paste your key where it asks." Chat paste remains because some users will do it regardless
+and some agent surfaces have no terminal the user can type into. This is decision D2.
+
+Key format validation (F-41) catches the commonest mistake cheaply: pasting the wrong key.
+`sk_live_…` when a test key was asked for, a publishable key where a secret belongs, or a legacy
+`eyJ…` Supabase JWT, each get a specific message.
+
+### 6.4 Concierge voice
+
+- One action per message. Never a numbered list of five things across three websites.
+- Say what the user will see: "a green **Continue with GitHub** button", not "authenticate".
+- Always include the exact URL.
+- Say how long it takes and what happens next.
+- No jargon without a five-word gloss the first time ("an API key — a password for apps").
+- Never show a stack trace as the message. Offer it: "Want the technical details?"
+- End with what to reply: *"Say **done** when you see the dashboard."*
 
 ---
 
-## 7. Phased Roadmap
+## 7. The generated app
 
-* **Phase 1 (MVP):** CLI scaffolder (`Next.js + Tailwind + shadcn/ui`), Supabase & Vercel OAuth automation, `.env.local` auto-sync, and core `AGENTS.md` + `concierge-onboarding` skill.
-* **Phase 2 (Spec & MCP Integration):** Pre-wired Supabase & Vercel MCP servers, `/plan` spec-first workflow, and automated RLS policy generation.
-* **Phase 3 (Third-Party Concierge Library):** One-prompt concierge skills for Stripe, Resend, UploadThing, and OpenAI key injection + webhook configuration.
+### 7.1 Layout
+
+```text
+my-app/
+├── AGENTS.md                      # Constitution: read by Codex, Cursor, and others
+├── CLAUDE.md                      # One line: @AGENTS.md
+├── .agents/skills/                # VibeStack skills (cross-agent location)
+│   ├── vibe-concierge/SKILL.md    # Accounts, secrets, limits, recovery
+│   ├── vibe-plan/SKILL.md         # Plan-first: behavior, schema, access rules
+│   ├── vibe-build/SKILL.md        # Implement an approved plan; run checks
+│   ├── vibe-data/SKILL.md         # House rules for migrations, queries, RLS
+│   ├── vibe-ui/SKILL.md           # Design-system rules
+│   ├── vibe-ship/SKILL.md         # Deploy, preview, review checklist, debug loop
+│   └── vibe-connect/              # Phase 3: one reference file per service
+├── .claude/
+│   ├── skills/                    # Mirror of .agents/skills (generated; see below)
+│   └── settings.json              # Session-start hook, permissions
+├── .mcp.json                      # Claude Code MCP servers (project scope)
+├── .cursor/mcp.json               # Cursor MCP servers
+├── .vibestack/project.json        # Non-secret project identity
+├── specs/                         # Approved feature plans
+├── supabase/
+│   ├── config.toml
+│   └── migrations/                # SQL migrations, the only way schema changes
+├── src/
+│   ├── app/                       # Routes, layouts; (auth) and (app) groups
+│   ├── components/ui/             # shadcn/ui primitives (do not hand-edit)
+│   ├── components/                # App components composed from ui/
+│   ├── lib/supabase/              # browser, server, and admin clients
+│   ├── lib/env.ts                 # Validated env access; server-only secrets
+│   ├── server/actions/            # All writes: validated Server Actions
+│   ├── server/queries/            # All reads: typed query functions
+│   └── types/database.ts          # Generated from the live schema
+├── .env.example                   # Names only, committed
+└── .env.local                     # Values, gitignored, written by the CLI
+```
+
+**Skill locations.** `.agents/skills/` is the cross-client convention in the Agent Skills
+guidance; clients also commonly scan their own directory, and many scan `.claude/skills/`.
+Symlinks would avoid duplication but break on Windows without developer mode, so
+`.claude/skills/` is a generated copy, kept in step by `vibestack update` and verified by
+`doctor`. Which clients need the mirror at all is a spike (§12).
+
+**Skill rules** (from the Agent Skills specification): `name` must match its directory, be
+lowercase with hyphens, at most 64 characters; `description` at most 1024 characters and must
+say when to use the skill; keep `SKILL.md` under 500 lines and push detail into `references/`.
+
+### 7.2 Vendor skills
+
+Supabase and Vercel both publish maintained skills (`npx skills add supabase/agent-skills`,
+Vercel's `vercel-react-best-practices`, `deploy-to-vercel`, and others). VibeStack installs a
+pinned set of these at scaffold time rather than writing its own Postgres or React guidance.
+VibeStack's own skills cover only what the vendors cannot: this project's conventions, the
+plan/build loop, and the concierge. `vibe-data` says "migrations only, RLS always, reads in
+`server/queries`"; it defers to the Supabase skill for *how* to write a good policy.
+
+Both vendors also ship bundled agent plugins (skills + MCP in one install). Whether to use
+those instead of assembling the parts is part of D4.
+
+### 7.3 Architecture rules (enforced)
+
+Rules are only as good as their enforcement. Each has a mechanism beyond prose.
+
+| Rule | Enforcement |
+| --- | --- |
+| Schema changes only through files in `supabase/migrations/` | `AGENTS.md` + `doctor` drift check |
+| Every table has RLS enabled and at least one policy | RLS audit script in `vibe-build` and CI |
+| The secret key is used only in `lib/supabase/admin.ts`, which is server-only | `server-only` import + lint rule restricting the import path |
+| No secret under a `NEXT_PUBLIC_` name | `lib/env.ts` schema + `doctor` |
+| Reads go through `server/queries`, writes through `server/actions`, inputs validated with a schema | Lint rule banning Supabase client imports elsewhere |
+| UI uses `components/ui` primitives and theme tokens; no raw hex colors | Lint rule + `vibe-ui` skill |
+| No new dependency without saying why | `AGENTS.md` |
+
+### 7.4 Data access (decision D3)
+
+The 0.1.0 draft left "Server Actions / tRPC" open. **PROPOSED:** Server Actions and plain query
+functions, `supabase-js` with generated types, no ORM, no tRPC.
+
+- Requests run as the signed-in user, so RLS is the real authorization layer and holds even if
+  the agent forgets a check in application code. An ORM connecting with the database password
+  bypasses RLS unless carefully configured, which removes the safety net for exactly the users
+  who need it.
+- Fewer moving parts for an agent to get wrong.
+- Consequence: the app does not need a `DATABASE_URL`. Migrations go through the Supabase CLI.
 
 ---
 
-## 8. Sources & Referenced Ecosystem Links
+## 8. Provisioning in detail
 
-* **Agent Skills Open Standard:** [Agent Skills Specification](https://agentskills.io/home) — Standardized `SKILL.md` format for cross-agent capability packaging.
-* **Spec-Driven AI Workflows:** [OpenSpec](https://openspec.dev/) — Spec-first planning and change-proposal workflows for AI coding agents.
-* **Official Infrastructure Agent Skills:**
-  * [Supabase Agent Skills](https://supabase.com/features/agent-skills) — Official Postgres, RLS, and schema design rules for AI agents.
-  * [Vercel Agent Skills](https://vercel.com/docs/agent-resources/skills) — Official React/Next.js architecture, accessibility, and deployment skills.
-* **Reference Open-Source Kits & Toolkits:**
-  * [AlexPEClub AI Coding Starter Kit](https://github.com/alexpeclub/ai-coding-starter-kit) — Next.js + Supabase + shadcn/ui starter with `.claude/` sub-agents and workflows.
-  * [Makerkit AI Agentic Development Docs](https://makerkit.dev/docs/next-supabase-turbo/installation/ai-agents) — SaaS starter architecture integrating `AGENTS.md` and Supabase/Vercel agent skills.
-  * [Vibe Coding Toolkit](https://github.com/soumatheusgomes/vibe-coding-toolkit) — Bootstrap repository for `.agents/skills/` across Claude Code and Codex.
-* **Hosted Vibe Coding Benchmarks:**
-  * [Lovable](https://lovable.dev/), [Bolt.new](https://bolt.new/), [v0 by Vercel](https://v0.dev/), [Replit](https://replit.com/), and [Base44](https://base44.com/) — Browser-based full-stack app builders representing the closed-platform UX benchmark.
+### 8.1 Flow
+
+`vibestack setup` is a resumable sequence. Each step checks whether it is already satisfied.
+
+1. **Supabase auth.** `supabase login` (browser flow; `--no-browser` prints a link instead;
+   `--token` for environments with no browser).
+2. **Choose organization.** Use the only one; ask if several.
+3. **Create project.** `supabase projects create <name> --org-id … --region … --db-password …`
+   with a generated password. Where that password is kept is a spike (§12.4). Region
+   defaults to the nearest one.
+4. **Wait for readiness** with a progress message; typical wait is a minute or two.
+5. **Fetch keys**, write `.env.local`.
+6. **Link and migrate.** Apply the starter migration; generate types.
+7. **Vercel auth.** `vercel login`.
+8. **Create and link the Vercel project** (`vercel link --yes --project <name>`, with `--scope`
+   when the user has more than one team).
+9. **Sync env vars** to production, preview, and development.
+10. **Deploy.** Return the URL.
+11. **Set Supabase Auth URLs** (site URL and redirect allow-list) to the deployed domain and
+    `localhost`, or sign-in links will point at the wrong place.
+12. **Register MCP servers** (Phase 2).
+
+Step 11 is easy to miss and is a classic "auth works locally, breaks in production" failure.
+
+### 8.2 Alternative: Vercel Marketplace (decision D1)
+
+Vercel's Marketplace can create the Supabase project *through* Vercel: one account instead of
+two, billing on the Vercel invoice, and env vars synced into the Vercel project automatically.
+
+| | Direct (Supabase CLI + Vercel CLI) | Via Vercel Marketplace |
+| --- | --- | --- |
+| Accounts the user creates | Two | One (Supabase account is created and linked for them) |
+| Env sync to Vercel | We do it | Automatic |
+| Works without Vercel | Yes | No |
+| Fully CLI-drivable | Yes | **Unclear.** Vercel documents `vercel integration add <name>`; Supabase's page says Marketplace projects "can only be created from the Vercel dashboard" |
+| Custom domains for Supabase | Supported | Not supported |
+| Ownership | Independent accounts | Supabase org tied one-to-one to the Vercel team |
+
+**PROPOSED:** build the direct path for v1, because every step is verifiably scriptable and it
+keeps the two services independent. Run a spike on the Marketplace path; if it is CLI-drivable
+end to end, the one-account experience may be worth making the default later.
+
+### 8.3 Environment variables
+
+| Variable | Where it is used | Notes |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Browser and server | |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Browser and server | `sb_publishable_…`. Safe to expose. Replaces the `anon` key |
+| `SUPABASE_SECRET_KEY` | Server only | `sb_secret_…`. Bypasses RLS. Replaces `service_role`. Marked sensitive on Vercel |
+
+The 0.1.0 draft listed `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and
+`DATABASE_URL`. Supabase documents the first two as legacy with deprecation in early 2027, so a
+tool launching now should not teach them. `DATABASE_URL` is dropped per D3.
+
+### 8.4 Environments (decision D7)
+
+A beginner's instinct is one database. Professional practice is separate development and
+production. Local Supabase needs Docker, which is out of scope.
+
+**PROPOSED for v1:** one cloud Supabase project, used by local dev, previews, and production,
+with the project explicitly labeled "pre-launch" in `doctor`. `/vibe-launch` (Phase 3) creates a
+second project for production and repoints Vercel's production env at it. The free plan allows
+two projects, so this fits without paying. Supabase branching is the eventual better answer but
+is a paid feature.
+
+The trade-off is real: until launch, a bad migration hits the only database. Mitigations: the
+agent must show destructive SQL and get a yes; migrations are files, so the schema can be
+rebuilt; pre-launch data is by definition not yet precious.
+
+### 8.5 MCP servers
+
+| Server | URL | Auth | Scoping |
+| --- | --- | --- | --- |
+| Supabase | `https://mcp.supabase.com/mcp` | OAuth in browser on first use | `?project_ref=<ref>` limits it to this project and disables account-level tools; `?read_only=true`; `?features=…` |
+| Vercel | `https://mcp.vercel.com` | OAuth in browser on first use | — |
+
+Registration per agent: Claude Code via project-scope `.mcp.json`; Cursor via
+`.cursor/mcp.json`; Codex via `codex mcp add` (user-level config, so it cannot be committed and
+must be run on each machine by `vibestack mcp install`).
+
+Defaults: always project-scoped. Write access is allowed against the pre-launch project so the
+agent can run migrations. Once a separate production project exists, its MCP connection is
+read-only. Supabase's own guidance is to keep per-call approval on and not to point agents at
+production data; the template follows it.
+
+---
+
+## 9. Platform support
+
+### 9.1 Agents
+
+| Capability | Claude Code | Codex CLI | Cursor |
+| --- | --- | --- | --- |
+| Reads `AGENTS.md` | Via `CLAUDE.md` import | Yes | Yes |
+| Skills | `.claude/skills` | `.agents/skills` *(verify)* | *(verify)* |
+| Project-level MCP config | `.mcp.json` | No (user-level) | `.cursor/mcp.json` |
+| Session-start hook | Yes | *(verify)* | *(verify)* |
+| Skill invocation | `/name` | `$name` *(verify)* | *(verify)* |
+
+Cells marked *(verify)* are spikes for Phase 1 (§12). Where an agent lacks skills support
+entirely, `AGENTS.md` carries a short index: "for X, read `.agents/skills/…/SKILL.md`".
+
+### 9.2 Local vs. cloud agents
+
+Cloud agents (Claude Code on the web, Codex cloud, background agents) run in a remote sandbox:
+no browser on that machine, often a restricted network, and a container that is thrown away.
+
+| Concern | Local agent | Cloud agent |
+| --- | --- | --- |
+| Browser OAuth | Works | Does not work on the sandbox. Use print-a-link flows where the CLI supports them, otherwise access tokens supplied through the platform's own secret settings |
+| `.env.local` | Persists | Lost with the container. Pull from Vercel at session start (`vercel env pull`) |
+| First-time provisioning | Supported | **PROPOSED: not supported in v1.** Provision locally once; cloud agents then work on the linked repo |
+
+**Account-less first deploy (D5).** Vercel supports `vercel deploy --temporary`: a live
+production URL with no login, which expires unless claimed. Proposed use: step 4 of journey 4.1,
+so the user sees their app on the internet before being asked to create anything. Caveats to
+design around: it is unavailable in CI and in already-linked directories, the claim link is a
+credential and must not be shown in shared contexts, and the app at that point has no database
+(the starter page must look intentional without one).
+
+### 9.3 Operating systems
+
+macOS, Linux, and Windows (native PowerShell, not only WSL) are P0. Known Windows hazards to
+test: symlinks, path separators in generated config, shell quoting when piping secrets, and
+`npx` shims.
+
+---
+
+## 10. Guardrail and error catalog
+
+Each entry maps a detectable condition to a concierge response. The catalog lives in the CLI so
+it can be updated without changing skills.
+
+| Condition | Detection | Response |
+| --- | --- | --- |
+| Supabase free project limit (two free projects per user across organizations) | Project-create error | Link to the projects list; steps to pause one; "say **retry**" |
+| Supabase project paused (low activity over 7 days on the free plan) | Project status at session start | Link to the project; restore steps; offer to wait and re-check |
+| Supabase project still starting | Readiness poll | Progress message; no user action |
+| Vercel token expired or revoked | CLI auth error | Re-run login via concierge |
+| Vercel: multiple teams | `link` cannot choose | Ask which, in plain words; remember the answer |
+| Env var missing on Vercel but present locally (or the reverse) | `doctor` wiring check | Offer one-command sync |
+| Wrong kind of key pasted | Format validation | Say which key was expected and where it sits on the page |
+| Auth redirect goes to `localhost` in production | `doctor` checks Auth URL config | Fix automatically; explain in one sentence |
+| Table without RLS | RLS audit | Block the build step; propose policies via `/vibe-plan` |
+| Port in use, stale `node_modules`, Node too old | Prerequisite and dev-server checks | Specific fix, never a raw trace |
+| Hosting plan limits or terms relevant to launch | `/vibe-launch` | Plain-English summary with links to the current pricing pages |
+
+Limits and prices change. The catalog stores the link and the detection pattern, and quotes
+numbers only where the source page is cited in §15.
+
+---
+
+## 11. Security and safety model
+
+### 11.1 Rules in `AGENTS.md`
+
+**Always requires an explicit human yes, each time:**
+
+- Dropping or truncating tables, or any migration that deletes columns or data
+- Deleting or pausing a Supabase project; deleting a Vercel project
+- Anything that costs money: plan upgrades, paid add-ons, paid integrations
+- Promoting to a custom production domain; changing DNS
+- Rotating or deleting keys
+- Force-pushing, or rewriting git history
+
+**Never:**
+
+- Print, log, or commit a secret; put one in a URL, a test fixture, or a commit message
+- Use the secret key in client code, or disable RLS to "make it work"
+- Create accounts, accept terms of service, or enter payment details on the user's behalf
+
+### 11.2 Enforcement beyond prose
+
+Instructions are advisory; models sometimes ignore them. Defense in depth:
+
+| Layer | Mechanism |
+| --- | --- |
+| Agent permissions | Template ships deny rules for known destructive commands where the agent supports them (e.g. Claude Code settings) |
+| CLI | `vibestack` has no command that deletes cloud resources. Destructive SQL through `vibestack` requires `--i-understand` plus an interactive confirmation that an agent without a TTY cannot give |
+| MCP | Project-scoped; read-only against production |
+| Repo | `.gitignore` for env files, a pre-commit secret scan, `doctor` safety checks |
+| Database | RLS on everything; the secret key is confined to one server-only module |
+
+### 11.3 Threats considered
+
+| Threat | Mitigation |
+| --- | --- |
+| Secret leaks into chat transcript | Terminal-first capture (F-41); rotation guidance on fallback (F-42) |
+| Secret committed to git | Gitignore, pre-commit scan, `doctor` |
+| Prompt injection via database content or web pages read over MCP | Project scoping, per-call approval left on, read-only for production, no account-level tools |
+| Agent "fixes" a permission error by weakening RLS | RLS audit fails the build; `AGENTS.md` rule; plan must state access rules up front |
+| Malicious or compromised third-party skill | Vendor skills pinned by version; `doctor` flags modified skill files |
+| Supply chain of the CLI itself | Minimal dependencies; npm provenance on publish; lockfile in template |
+
+---
+
+## 12. Quality, metrics, and risks
+
+### 12.1 Success metrics
+
+| Metric | Target (v1) | How measured |
+| --- | --- | --- |
+| Time from first command to deployed URL, user with no accounts | Median under 15 min | Moderated tests; opt-in telemetry |
+| Setup completion rate (scaffold started → `doctor` all green) | Over 70% | Opt-in telemetry |
+| Human actions in the zero-to-deployed journey | At most 8 clicks, 0 file edits | Scripted walkthrough |
+| Generated tables with RLS and policies | 100% | Eval suite |
+| Feature requests where the agent planned before coding | Over 90% | Eval suite |
+| Unassisted recovery from the cataloged errors | Over 80% | Eval suite with injected faults |
+
+**Telemetry (decision D10).** Without it, completion rate is unknowable. **PROPOSED:** opt-in
+only, asked once in plain English, anonymous step-level events (which step, success or failure,
+error category, OS, agent). Never project names, paths, prompts, or code.
+
+### 12.2 Testing strategy
+
+| Layer | What | When |
+| --- | --- | --- |
+| Unit | CLI logic with injected I/O | Every commit |
+| Template | Scaffold to a temp directory → install → typecheck → lint → build | Every commit, on macOS, Windows, Linux |
+| Provisioning | Full `setup` against real Supabase and Vercel test accounts, then teardown | Nightly, and before release |
+| Skill evals | Scripted agent sessions graded on behavior: planned first? RLS present? secret echoed? stopped at the human wall? | Before release, per supported agent |
+| Usability | Moderated sessions with people who match the primary persona | Before each phase ships |
+
+Skill evals matter most and are the least conventional. A skill is a prompt; the only test is
+running it against real agents and grading the transcript and the resulting repo.
+
+### 12.3 Risks
+
+| Risk | Likelihood | Impact | Response |
+| --- | --- | --- | --- |
+| Vendor CLIs, flags, key formats, and dashboard URLs change under us | High | High | Nightly provisioning test; all links and patterns in one catalog; pin CLI versions in the template |
+| Agents differ in skill and hook support, so behavior is inconsistent | High | Medium | `AGENTS.md` carries the essentials on its own; the rest is progressive enhancement; per-agent evals |
+| Agents ignore guardrails | Medium | High | Enforcement layers in §11.2 that do not depend on obedience |
+| Primary persona cannot get past installing Node or opening a terminal | Medium | High | Prerequisite concierge; lean on the agent the user already has to run commands |
+| Vendors ship this themselves (bundled plugins, one-click starters already exist) | Medium | High | Stay a thin composition layer; differentiate on the cross-vendor concierge and the guardrails |
+| Free-tier changes break the "free to start" promise | Medium | Medium | Catalog is updatable independently; never hard-code the promise |
+| Template rots as Next.js and shadcn move | High | Medium | Template CI on a schedule, not only on commits |
+
+### 12.4 Spikes (answer before or during Phase 1)
+
+1. Skill discovery paths, invocation syntax, and hook support in Codex CLI and Cursor.
+2. Can the Vercel Marketplace create a Supabase project entirely from the CLI?
+3. Which login flows complete when the CLI is launched by an agent rather than a human shell,
+   on each OS? (Browser opening, device codes, callback ports.)
+4. Where should the generated database password live?
+5. Exact non-interactive form of `vercel env add` for sensitive values on Windows shells.
+6. Can Supabase Auth URL configuration be set from the CLI or Management API?
+
+---
+
+## 13. Decisions needed
+
+Each has a recommendation; the spec above is written as if it is accepted.
+
+| # | Decision | Recommendation | Main alternative |
+| --- | --- | --- | --- |
+| D1 | How to provision Supabase | Direct CLI path for v1; spike the Marketplace path | Marketplace by default (one account, but ties Supabase to Vercel) |
+| D2 | How secrets are captured | Hidden terminal prompt first; chat paste as a disclosed fallback | Chat paste as primary, as in 0.1.0 (smoother, but the key lands in the transcript) |
+| D3 | Data access layer | Server Actions + `supabase-js` + generated types; no ORM, no tRPC | Drizzle or tRPC (more familiar to developers; weakens RLS as the safety net) |
+| D4 | Vendor skills and MCP | Install pinned vendor skills and configure MCP ourselves | Install the vendors' bundled plugins (less control over scoping and versions) |
+| D5 | Account-less first deploy | Include as P1 after the core flow works | Skip; go straight to accounts |
+| D6 | Command naming | `vibe-` prefix on all skills and commands | Bare names like `/plan`, `/status`, `/review` (shorter; collide with built-ins in some agents) |
+| D7 | Environments | One pre-launch project; split at `/vibe-launch` | Two projects from day one (safer; uses both free slots immediately) |
+| D8 | Planning format | Own lightweight plan file | Adopt OpenSpec (rigorous, maintained elsewhere; heavier for non-developers) |
+| D9 | Runtime CLI package name | Scoped package exposing a `vibestack` binary | Fold everything into `create-vibestack` |
+| D10 | Telemetry | Opt-in, anonymous, step-level | None (no completion data) |
+| D11 | License and business model | Not yet discussed | — |
+| D12 | Package manager in generated apps | npm (already present with Node; one less install) | pnpm (faster; one more prerequisite) |
+
+---
+
+## 14. Roadmap
+
+### Phase 1 — MVP: zero to deployed
+
+**Scope:** `create-vibestack` · template with auth and starter schema · `vibestack setup`,
+`doctor`, `secret set`, `env sync` · `AGENTS.md` · `vibe-concierge` skill and `/vibe-status` ·
+error catalog v1 · Claude Code as the reference agent, Codex and Cursor working via `AGENTS.md`.
+
+**Exit criteria:**
+
+- Journey 4.1 completes on macOS, Windows, and Linux from a machine with no accounts.
+- Five people matching the primary persona complete it unaided; median under 15 minutes.
+- Nightly provisioning test green for two consecutive weeks.
+- No secret appears in any transcript, log, or commit in the eval suite.
+
+### Phase 2 — Plan, build, and self-heal
+
+**Scope:** MCP auto-wiring · `/vibe-plan` and `/vibe-build` · RLS audit · debug loop ·
+`/vibe-review` · `vibestack update` · full skill support in Codex and Cursor.
+
+**Exit criteria:**
+
+- Ten reference feature prompts each produce: an approved plan, a migration with RLS, passing
+  checks, and a preview URL, on all three agents.
+- Injected build and database faults are resolved without human help in over 80% of runs.
+
+### Phase 3 — Connect and launch
+
+**Scope:** `/vibe-connect` for Stripe, Resend, an upload provider, and an AI provider, including
+webhook setup · `/vibe-launch` with the production split and custom domain.
+
+**Exit criteria:**
+
+- Each service goes from request to a verified working call with at most three human actions.
+- `/vibe-launch` produces a separate production database with data-safe migration steps.
+
+### Later
+
+Supabase branching for previews · team onboarding flows · more templates · cloud-agent
+first-run · an optional web page that generates the one-line start command.
+
+---
+
+## 15. Sources
+
+Facts about vendor behavior were checked against these pages on 2026-12-04. Anything marked
+*(verify)* in the spec was not confirmed.
+
+| Topic | Source |
+| --- | --- |
+| Skill format, `name`/`description` limits, directory conventions | <https://agentskills.io/specification> · <https://agentskills.io/client-implementation/adding-skills-support> |
+| Publishable and secret keys; legacy key deprecation; env var names | <https://supabase.com/docs/guides/api/api-keys> |
+| Supabase MCP URL, scoping parameters, security guidance | <https://supabase.com/docs/guides/getting-started/mcp> |
+| Supabase skills and bundled plugin | <https://supabase.com/docs/guides/getting-started/ai-skills> · <https://supabase.com/docs/guides/ai-tools/plugins> |
+| Free plan project limit | <https://supabase.com/docs/guides/platform/billing-on-supabase> |
+| Free project pausing | <https://supabase.com/docs/guides/platform/free-project-pausing> |
+| Marketplace integration, synced variables, limitations | <https://supabase.com/docs/guides/integrations/vercel-marketplace> · <https://vercel.com/docs/cli/integration> |
+| Supabase CLI flags (`login`, `projects create`) | `supabase --help`, CLI 3.5.0 |
+| Vercel CLI login, link, env | <https://vercel.com/docs/cli/login> · <https://vercel.com/docs/cli/link> · <https://vercel.com/docs/cli/env> |
+| Account-less deploys | <https://vercel.com/docs/deployments/deploy-without-logging-in> |
+| Vercel MCP | <https://vercel.com/docs/agent-resources/vercel-mcp> |
+| Vercel skills | <https://vercel.com/docs/agent-resources/skills> |
+| Comparable projects | <https://github.com/alexpeclub/ai-coding-starter-kit> · <https://github.com/soumatheusgomes/vibe-coding-toolkit> · <https://github.com/Fission-AI/OpenSpec> |
+
+Referenced but not reviewed for this version: Makerkit's agent docs, and the hosted builders
+named in §2.3 (described from general knowledge, not from a current review).
