@@ -57,4 +57,7 @@ Design waits on: `spike-vercel-release` (how staging and production are held apa
 
 ## Needs
 
-- `add-setup-github`, `add-setup-supabase` and `spike-vercel-release`. Unblocks `add-ship-and-undo` and `add-set-up-change`.
+- Needs: `add-setup-github`, `add-setup-supabase`, `spike-vercel-release`.
+- Unblocks: `add-ship-and-undo`, `add-set-up-change`.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

@@ -53,4 +53,7 @@ Design waits on: `spike-cloud-agents` for how a cloud agent is recognised and wh
 
 ## Needs
 
-- `add-doctor` (a step's "already done" check is a `doctor` check) and `spike-cloud-agents`. Unblocks `add-setup-github`, `add-setup-supabase` and `add-service-connections`.
+- Needs: `add-doctor`, `spike-cloud-agents`.
+- Unblocks: `add-setup-github`, `add-setup-supabase`, `add-service-connections`, `add-error-catalogue`.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

@@ -52,4 +52,7 @@ Design waits on: `research-test-architecture` and the owner's ruling on the reco
 
 ## Needs
 
-- `research-test-architecture` (what to build), `add-template-app` and `add-runtime-cli` (something to test). Unblocks `verify-phase-1`.
+- Needs: `research-test-architecture`, `add-template-app`, `add-runtime-cli`.
+- Unblocks: `verify-phase-1`.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

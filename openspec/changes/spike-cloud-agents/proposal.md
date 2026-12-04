@@ -57,3 +57,10 @@ Requirements covered: none. Source: Spec 9.2; spec 12.4, spikes 1 and 4. Phase: 
 ## Open questions
 
 - None of the rows in `docs/build/open-questions.md` affects this change. It may add rows.
+
+## Needs
+
+- Needs: Nothing.
+- Unblocks: `add-assessment`, `add-temporary-deploy`, `add-secret-capture`, `add-setup-flow`.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

@@ -55,3 +55,10 @@ Requirements covered: none. Source: Spec 9.1; spec 12.4, spikes 2, 8 and 9. Phas
 ## Open questions
 
 - None of the rows in `docs/build/open-questions.md` affects this change. It may add rows.
+
+## Needs
+
+- Needs: Nothing.
+- Unblocks: `add-workflow-layer`, `add-agent-hooks`, `add-service-connections`.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

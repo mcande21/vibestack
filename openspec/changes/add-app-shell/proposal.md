@@ -51,4 +51,7 @@ Requirements covered: FR-UI-001, FR-UI-004, FR-UI-005, FR-UI-007. Phase: 1.
 
 ## Needs
 
-- `add-auth-and-starter-schema` and `add-design-file`. Unblocks `verify-phase-1`.
+- Needs: `add-auth-and-starter-schema`, `add-design-file`.
+- Unblocks: `verify-phase-1`.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

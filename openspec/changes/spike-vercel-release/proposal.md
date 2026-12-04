@@ -55,3 +55,10 @@ Requirements covered: none. Source: Spec 8.4; spec 12.4, spikes 6, 11 and 14. Ph
 ## Open questions
 
 - None of the rows in `docs/build/open-questions.md` affects this change. It may add rows.
+
+## Needs
+
+- Needs: Nothing.
+- Unblocks: `add-check-runners`, `add-setup-vercel`.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

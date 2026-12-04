@@ -57,4 +57,7 @@ Design waits on: `spike-supabase-automation`, for how the database advisors run 
 
 ## Needs
 
-- `add-conventions-build` (rule ids, fixes and bodies to print), `spike-supabase-automation` (the advisors with no Docker). Unblocks `add-design-checks`, `add-check-runners`, `add-agent-hooks` and `add-owned-files`.
+- Needs: `add-conventions-build`, `spike-supabase-automation`.
+- Unblocks: `add-design-checks`, `add-check-runners`, `add-agent-hooks`, `add-owned-files`.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

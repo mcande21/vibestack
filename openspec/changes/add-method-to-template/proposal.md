@@ -51,4 +51,7 @@ Requirements covered: FR-METH-002, FR-METH-003. Phase: 1.
 
 ## Needs
 
-- `add-conventions-build` (the marked section each guide carries, and the root guide it is built into). Unblocks `verify-phase-1`.
+- Needs: `add-conventions-build`.
+- Unblocks: `verify-phase-1`.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

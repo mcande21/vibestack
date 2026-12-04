@@ -51,4 +51,7 @@ Requirements covered: FR-CONC-005, FR-CONC-006. Phase: 1.
 
 ## Needs
 
-- `add-concierge`. Unblocks `verify-phase-1`.
+- Needs: `add-concierge`, `add-setup-flow`.
+- Unblocks: `verify-phase-1`.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

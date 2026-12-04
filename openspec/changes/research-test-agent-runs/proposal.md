@@ -58,3 +58,10 @@ Requirements covered: none. Source: Spec 12.1, 12.2; owner's request, 4 December
 ## Open questions
 
 - None of the rows in `docs/build/open-questions.md` affects this change. It may add rows.
+
+## Needs
+
+- Needs: Nothing.
+- Unblocks: `research-test-architecture`.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

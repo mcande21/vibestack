@@ -51,4 +51,7 @@ Design waits on: `spike-cloud-agents` (how the agent gets access to a repository
 
 ## Needs
 
-- `add-setup-flow`. Unblocks `add-setup-vercel`.
+- Needs: `add-setup-flow`.
+- Unblocks: `add-setup-vercel`.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

@@ -50,4 +50,7 @@ Requirements covered: FR-METH-007. Phase: 1.
 
 ## Needs
 
-- `add-conventions-catalogue` (the rule files), `add-runtime-cli` (the command frame), `add-agent-guides-to-template` (the root guide the index is named in). Unblocks `add-method-to-template` and `add-checks`.
+- Needs: `add-conventions-catalogue`, `add-runtime-cli`, `add-agent-guides-to-template`.
+- Unblocks: `add-method-to-template`, `add-checks`.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

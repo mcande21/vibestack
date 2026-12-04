@@ -50,4 +50,7 @@ Requirements covered: FR-METH-005. Phase: 1.
 
 ## Needs
 
-- `add-workflow-layer`, `add-setup-vercel`, `add-service-connections`. Unblocks `verify-phase-1`.
+- Needs: `add-workflow-layer`, `add-setup-vercel`, `add-service-connections`.
+- Unblocks: `verify-phase-1`.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

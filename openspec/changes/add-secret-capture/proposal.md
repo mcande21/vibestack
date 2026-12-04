@@ -51,4 +51,7 @@ Design waits on: `spike-cloud-agents`, which finds how each environment places a
 
 ## Needs
 
-- `add-runtime-cli` (the contract and the function that hides secrets) and `spike-cloud-agents` (how a secret is placed and read). Unblocks `add-library-foundation`.
+- Needs: `add-runtime-cli`, `spike-cloud-agents`, `add-doctor`.
+- Unblocks: `add-library-foundation`.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

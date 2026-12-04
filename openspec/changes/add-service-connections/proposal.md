@@ -51,4 +51,7 @@ Design waits on: `spike-agent-surfaces` (where each agent reads a project's MCP 
 
 ## Needs
 
-- `add-setup-flow` and `spike-agent-surfaces`. Unblocks `add-set-up-change`.
+- Needs: `add-setup-flow`, `spike-agent-surfaces`, `add-setup-supabase`.
+- Unblocks: `add-set-up-change`.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

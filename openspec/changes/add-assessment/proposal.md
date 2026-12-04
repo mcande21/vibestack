@@ -49,4 +49,7 @@ Design waits on: `spike-cloud-agents`, which says what the command can read to t
 
 ## Needs
 
-- `add-scaffold-command` (the command it extends) and `spike-cloud-agents` (what can be read). Unblocks `verify-phase-1`.
+- Needs: `add-scaffold-command`, `spike-cloud-agents`.
+- Unblocks: `verify-phase-1`.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

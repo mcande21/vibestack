@@ -49,4 +49,7 @@ Requirements covered: FR-UI-002, FR-UI-003. Phase: 1.
 
 ## Needs
 
-- `add-template-app`. Unblocks `add-app-shell` and `add-design-checks`.
+- Needs: `add-template-app`, `add-runtime-cli`.
+- Unblocks: `add-app-shell`, `add-design-checks`.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

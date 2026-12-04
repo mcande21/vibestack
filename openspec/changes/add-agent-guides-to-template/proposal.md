@@ -53,4 +53,7 @@ Requirements covered: FR-FLOW-001, FR-FLOW-010. Phase: 1.
 
 ## Needs
 
-- `add-template-app`. Unblocks `add-workflow-layer` and `add-conventions-build`.
+- Needs: `add-template-app`.
+- Unblocks: `add-workflow-layer`, `add-conventions-build`, `add-ship-and-undo`.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

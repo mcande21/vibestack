@@ -53,4 +53,7 @@ Requirements covered: FR-SCAF-006, FR-SCAF-007. Phase: 1.
 
 ## Needs
 
-- `add-template-app` and `spike-supabase-automation`. Unblocks `add-app-shell` and `add-setup-supabase`.
+- Needs: `add-template-app`, `spike-supabase-automation`.
+- Unblocks: `add-app-shell`, `add-setup-supabase`.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

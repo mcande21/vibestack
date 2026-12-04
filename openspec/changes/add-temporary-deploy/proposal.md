@@ -48,4 +48,7 @@ Design waits on: `spike-cloud-agents`, which finds whether the temporary deploy 
 
 ## Needs
 
-- `add-scaffold-command` (there must be an app to deploy) and `spike-cloud-agents` (whether and how it works in each). Unblocks `verify-phase-1`.
+- Needs: `add-scaffold-command`, `spike-cloud-agents`.
+- Unblocks: `verify-phase-1`.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

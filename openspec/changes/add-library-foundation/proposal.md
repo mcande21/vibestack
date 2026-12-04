@@ -53,4 +53,7 @@ Requirements covered: FR-CONC-004. Phase: 1 (the foundation; the entries themsel
 
 ## Needs
 
-- `add-workflow-layer`, `add-secret-capture` and `add-concierge`. Unblocks `verify-phase-1`.
+- Needs: `add-workflow-layer`, `add-secret-capture`, `add-concierge`.
+- Unblocks: `verify-phase-1`.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

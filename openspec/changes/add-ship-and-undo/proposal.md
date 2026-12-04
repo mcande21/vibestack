@@ -54,4 +54,7 @@ Design waits on: `spike-vercel-release` (a release branch or a promoted deployme
 
 ## Needs
 
-- `add-setup-vercel` and `add-check-runners`. Unblocks `verify-phase-1`.
+- Needs: `add-setup-vercel`, `add-check-runners`, `add-agent-guides-to-template`.
+- Unblocks: `verify-phase-1`.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

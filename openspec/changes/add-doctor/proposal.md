@@ -50,4 +50,7 @@ Requirements covered: FR-FLOW-002. Phase: 1.
 
 ## Needs
 
-- `add-runtime-cli`. Unblocks `add-setup-flow` and `add-concierge`.
+- Needs: `add-runtime-cli`.
+- Unblocks: `add-secret-capture`, `add-agent-hooks`, `add-setup-flow`, `add-concierge`.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

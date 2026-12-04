@@ -54,4 +54,7 @@ Requirements covered: FR-SCAF-003. Phase: 1.
 
 ## Needs
 
-- Nothing. Unblocks `add-scaffold-command`, `add-design-file`, `add-auth-and-starter-schema`, `add-agent-guides-to-template` and `add-test-harness`.
+- Needs: Nothing.
+- Unblocks: `add-test-harness`, `add-scaffold-command`, `add-design-file`, `add-auth-and-starter-schema`, `add-agent-guides-to-template`.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

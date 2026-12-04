@@ -50,4 +50,7 @@ Requirements covered: none. Phase: 1.
 
 ## Needs
 
-- Every other change in the phase. `docs/build/build-plan.md` has the list.
+- Needs: `add-app-shell`, `add-assessment`, `add-temporary-deploy`, `add-method-to-template`, `add-design-checks`, `add-agent-hooks`, `add-owned-files`, `add-ship-and-undo`, `add-error-catalogue`, `add-set-up-change`, `add-library-foundation`, `add-test-harness`.
+- Unblocks: Nothing.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

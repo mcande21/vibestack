@@ -57,4 +57,7 @@ Design waits on: `spike-supabase-automation` (which commands run with no Docker,
 
 ## Needs
 
-- `add-setup-flow`, `add-auth-and-starter-schema` and `spike-supabase-automation`. Unblocks `add-setup-vercel`.
+- Needs: `add-setup-flow`, `add-auth-and-starter-schema`, `spike-supabase-automation`.
+- Unblocks: `add-setup-vercel`, `add-service-connections`.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

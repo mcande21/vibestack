@@ -52,4 +52,7 @@ Requirements covered: none. Phase: 1.
 
 ## Needs
 
-- `research-test-command-loop`, `research-test-app-loop`, `research-test-cloud-sandbox`, `research-test-agent-runs`.
+- Needs: `research-test-command-loop`, `research-test-app-loop`, `research-test-cloud-sandbox`, `research-test-agent-runs`.
+- Unblocks: `add-test-harness`.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

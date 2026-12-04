@@ -58,4 +58,7 @@ Requirements covered: FR-FLOW-003, FR-FLOW-004, FR-FLOW-005, FR-FLOW-011, FR-FLO
 
 ## Needs
 
-- `add-agent-guides-to-template`, `spike-agent-surfaces`. Unblocks `add-set-up-change` and `add-library-foundation`.
+- Needs: `add-agent-guides-to-template`, `spike-agent-surfaces`.
+- Unblocks: `add-design-checks`, `add-set-up-change`, `add-library-foundation`.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

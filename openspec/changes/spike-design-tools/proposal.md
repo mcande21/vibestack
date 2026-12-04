@@ -54,3 +54,10 @@ Requirements covered: none. Source: Spec 7.5; spec 12.4, spikes 12 and 13. Phase
 ## Open questions
 
 - None of the rows in `docs/build/open-questions.md` affects this change. It may add rows.
+
+## Needs
+
+- Needs: Nothing.
+- Unblocks: `add-design-checks`.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

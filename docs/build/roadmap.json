@@ -259,7 +259,7 @@
       "source": "Spec 6.3; decision records 0010 and 0011",
       "requirements": ["FR-CONC-002", "FR-CONC-003"],
       "capabilities": ["secrets"],
-      "needs": ["add-runtime-cli", "spike-cloud-agents"],
+      "needs": ["add-runtime-cli", "spike-cloud-agents", "add-doctor"],
       "touches": ["packages/plumbwell", "skills"],
       "issue": 19
     },
@@ -272,7 +272,7 @@
       "source": "Spec 7.5",
       "requirements": ["FR-UI-002", "FR-UI-003"],
       "capabilities": ["design-file"],
-      "needs": ["add-template-app"],
+      "needs": ["add-template-app", "add-runtime-cli"],
       "touches": ["templates/default", "packages/plumbwell"],
       "issue": 20
     },
@@ -383,7 +383,7 @@
       "source": "Spec 7.2, 7.5",
       "requirements": ["FR-UI-006"],
       "capabilities": ["design-checks"],
-      "needs": ["add-checks", "add-design-file", "spike-design-tools"],
+      "needs": ["add-checks", "add-design-file", "spike-design-tools", "add-workflow-layer"],
       "touches": ["packages/plumbwell", "templates/default", "skills"],
       "issue": 28
     },
@@ -409,7 +409,7 @@
       "source": "Spec 7.6, 11.2",
       "requirements": ["FR-METH-010"],
       "capabilities": ["agent-hooks"],
-      "needs": ["add-checks", "spike-agent-surfaces"],
+      "needs": ["add-checks", "spike-agent-surfaces", "add-doctor"],
       "touches": ["packages/plumbwell", "templates/default"],
       "issue": 30
     },
@@ -422,8 +422,8 @@
       "source": "Spec 7.7",
       "requirements": [],
       "capabilities": ["owned-files"],
-      "needs": ["add-checks"],
-      "touches": ["packages/plumbwell", "templates/default"],
+      "needs": ["add-checks", "add-scaffold-command"],
+      "touches": ["packages/plumbwell", "templates/default", "packages/create-plumbwell"],
       "issue": 31
     },
     {
@@ -487,7 +487,7 @@
       "source": "Spec 8.5",
       "requirements": ["FR-SCAF-011"],
       "capabilities": ["service-connections"],
-      "needs": ["add-setup-flow", "spike-agent-surfaces"],
+      "needs": ["add-setup-flow", "spike-agent-surfaces", "add-setup-supabase"],
       "touches": ["packages/plumbwell", "templates/default"],
       "issue": 36
     },
@@ -507,7 +507,7 @@
         "FR-FLOW-009"
       ],
       "capabilities": ["release"],
-      "needs": ["add-setup-vercel", "add-check-runners"],
+      "needs": ["add-setup-vercel", "add-check-runners", "add-agent-guides-to-template"],
       "touches": ["packages/plumbwell", "skills"],
       "issue": 37
     },
@@ -533,7 +533,7 @@
       "source": "Spec 10",
       "requirements": ["FR-CONC-005", "FR-CONC-006"],
       "capabilities": ["error-catalogue"],
-      "needs": ["add-concierge"],
+      "needs": ["add-concierge", "add-setup-flow"],
       "touches": ["packages/plumbwell", "skills"],
       "issue": 39
     },
@@ -560,7 +560,7 @@
       "requirements": ["FR-CONC-004"],
       "capabilities": ["library"],
       "needs": ["add-workflow-layer", "add-secret-capture", "add-concierge"],
-      "touches": ["library", "packages/plumbwell"],
+      "touches": ["library", "packages/plumbwell", "scripts", "templates/default"],
       "issue": 41
     },
     {

@@ -50,4 +50,7 @@ Requirements covered: FR-SCAF-001, FR-SCAF-002. Phase: 1.
 
 ## Needs
 
-- `add-template-app` (there must be a template to copy) and `add-runtime-cli` (the contract). Unblocks `add-assessment` and `add-temporary-deploy`.
+- Needs: `add-template-app`, `add-runtime-cli`.
+- Unblocks: `add-assessment`, `add-temporary-deploy`, `add-owned-files`.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

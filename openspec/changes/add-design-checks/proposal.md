@@ -56,4 +56,7 @@ Requirements covered: FR-UI-006. Phase: 1.
 
 ## Needs
 
-- `add-checks`, `add-design-file` and `spike-design-tools`. Unblocks `verify-phase-1`.
+- Needs: `add-checks`, `add-design-file`, `spike-design-tools`, `add-workflow-layer`.
+- Unblocks: `verify-phase-1`.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

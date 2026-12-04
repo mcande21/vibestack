@@ -55,3 +55,10 @@ Requirements covered: none. Source: Spec 8.1, 8.2; spec 12.4, spikes 3, 5, 7 and
 ## Open questions
 
 - None of the rows in `docs/build/open-questions.md` affects this change. It may add rows.
+
+## Needs
+
+- Needs: Nothing.
+- Unblocks: `add-auth-and-starter-schema`, `add-checks`, `add-setup-supabase`.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

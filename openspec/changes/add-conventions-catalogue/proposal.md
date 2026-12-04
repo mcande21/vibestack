@@ -49,4 +49,7 @@ Requirements covered: FR-METH-001. Phase: 1.
 
 ## Needs
 
-- Nothing. Unblocks `add-conventions-build`.
+- Needs: Nothing.
+- Unblocks: `add-conventions-build`.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

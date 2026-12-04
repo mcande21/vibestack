@@ -53,4 +53,7 @@ Requirements covered: none; this builds the product specification's section 5.2,
 
 ## Needs
 
-- Nothing. Unblocks `add-scaffold-command`, `add-doctor`, `add-secret-capture`, `add-conventions-build` and `add-test-harness`.
+- Needs: Nothing.
+- Unblocks: `add-test-harness`, `add-scaffold-command`, `add-doctor`, `add-secret-capture`, `add-design-file`, `add-conventions-build`.
+
+`docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.
