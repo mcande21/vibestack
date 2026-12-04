@@ -24,5 +24,5 @@ product specification cites (D1 to D12); D8 is answered and listed for the recor
 | D16 | *Answered 4 Dec 2026.* Which library entries come first? | | The basics of a good foundation: continuous integration, a secret scan, dependency updates, database backups, error tracking, a staging environment |
 | D17 | *Answered 4 Dec 2026.* Which Superpowers skills? | | All of them |
 | D18 | *Answered 4 Dec 2026.* Which agent gets a plugin first? | | None. Agent-neutral from the start |
-| D19 | Do generated apps get a guide in every working directory and the guides check from the first day, or only when the app grows past a certain size? | It is the heaviest part of the method for a small app | From the first day, with short guides |
+| D19 | *Answered 4 Dec 2026.* Do generated apps get directory guides and the guides check from the first day? | | Yes, from the first day |
 | D20 | Is "the browser never talks to the database" absolute in a generated app, or may the browser read public data directly under Row Level Security? | The strict rule is simpler to check and matches WildSignal; the loose one is how most Supabase tutorials work, so agents will drift towards it | Absolute. This also settles D3 if accepted |

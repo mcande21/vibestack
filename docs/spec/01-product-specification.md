@@ -626,7 +626,7 @@ app outgrows.
 | --- | --- | --- | --- |
 | FR-METH-001 | A generated app has `docs/conventions.md` covering the areas above, and every guide in the app sends the agent to it | P0 | 1 |
 | FR-METH-002 | A generated app has `docs/decisions/` with its first records and a format; the agent adds a record when a change makes a choice that is costly to reverse | P0 | 1 |
-| FR-METH-003 | Every working directory in a generated app has a guide, and `vibestack guides check` fails when a guide is missing, incomplete or names something that does not exist | P1 | 1 |
+| FR-METH-003 | From the first day, every working directory in a generated app has a guide, and `vibestack guides check` fails when a guide is missing, incomplete or names something that does not exist | P0 | 1 |
 | FR-METH-004 | The browser in a generated app reaches data only through the app's server, and a check fails when browser code imports a database client or names a database address | P0 | 1 |
 | FR-METH-005 | A generated app's first OpenSpec change is its own set-up, with tasks ticked from `doctor` | P0 | 1 |
 | FR-METH-006 | A library entry that brings a new practice adds its section to the app's conventions | P1 | 2 |

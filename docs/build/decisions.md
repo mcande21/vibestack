@@ -24,6 +24,8 @@ owner had not ruled; the owner can overturn any of those.
 | 4 Dec 2026 | A library entry is fetched with the `skills` installer from this repository. Settles D15 | Spec 7.5 |
 | 4 Dec 2026 | Agent-neutral from the start: no plugin for one agent comes first. Settles D18 | Decision record 0001 |
 | 4 Dec 2026 | The building method is written down where agents read it: decision records, a conventions document (naming, coding, backend for the frontend, DevOps and architecture conventions), named in the guides. The aim is enterprise building methods carried by tools, skills and well-placed files | `docs/conventions.md`, `docs/decisions/`, spec 7.6 |
+| 4 Dec 2026 | A generated app has a guide in every working directory, and the guides check, from the first day. Settles D19 | Spec 7.6, FR-METH-003 |
+| 4 Dec 2026 | Research what good foundational conventions are for this use case before fixing them, and consider a stored list of conventions an agent draws on to build an app's rule set | `docs/research/` |
 
 ## Agent's calls
 
@@ -39,5 +41,4 @@ owner had not ruled; the owner can overturn any of those.
 | 4 Dec 2026 | What "openspec starts with set-up" means exactly | The app arrives with one open change, `set-up-project`, whose tasks are the set-up steps; archiving it writes the first specs. It replaces the earlier idea of specs written in advance | It teaches the whole method on work the person needs anyway, and the specs then describe what was really done | Spec 7.5 |
 | 4 Dec 2026 | Does the method apply to this repository or to generated apps | Both. This repository has its own conventions and records; the template carries its own, written with the template | We test the method on ourselves first | Decision record 0006 |
 | 4 Dec 2026 | Is "every guide names the conventions" enforced | Yes, by the guides check | A rule with no check is forgotten | `scripts/guides/rules.mjs` |
-| 4 Dec 2026 | Do generated apps get directory guides and the guides check | Yes, as FR-METH-003, at lower priority than the conventions and records | It is the part of the method most likely to feel heavy in a small app; to confirm with the owner | Spec 7.6 |
 | 4 Dec 2026 | Requirement IDs | `FR-SCAF-`, `FR-FLOW-`, `FR-CONC-` with three digits; an ID is never reused | So an OpenSpec change can cite one requirement | Spec 6 |
