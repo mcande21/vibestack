@@ -78,6 +78,7 @@ Every command Plumbwell ships follows one contract (product specification, secti
 
 - Plain English, conclusion first. Short sentences. No jargon without a few words of explanation the first time.
 - One rule has one home. Other documents point to it.
+- **Name the outcome, not one agent's feature.** Text that ships to a person's agent says what is wanted and tells the agent to use its environment's own way: where it keeps secrets, how it shows a web preview, how it signs in to a service. It never names one agent's button, file or command for these. The vagueness is deliberate: each agent then uses its native feature, and the sentence is true in all of them (decision record 0011).
 - A document says what is, not what was. History is in Git and in `docs/build/decisions.md`.
 - A commit message says what changed and why, in a sentence a person outside the session can follow. One OpenSpec change is one pull request.
 

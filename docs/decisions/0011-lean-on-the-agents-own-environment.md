@@ -22,6 +22,7 @@ Where an agent's environment already manages something, Plumbwell relies on it a
 | Connections to outside services (MCP sign-ins, connectors) | Ships the configuration; the agent runs the sign-in |
 | What runs when a session starts | Asks for one command, `plumbwell doctor`, by a hook where there is one and by a line in `AGENTS.md` everywhere |
 | Access to the person's GitHub, and opening and merging pull requests | Uses whatever the agent has; set-up checks it works |
+| Showing the person the running app (a web preview, a forwarded port, a built-in browser) | Starts the app and says it wants the person to see it; the agent shows it its own way. The deployed preview and staging addresses are the fallback everywhere |
 | Memory, sub-agents, a browser | Uses them when present; nothing requires them |
 
 What Plumbwell still owns, because it is not the agent's environment: the settings of the running app (in Vercel, and for the two Supabase projects), the checks and their messages, and everything in the repository.
@@ -33,7 +34,8 @@ What Plumbwell still owns, because it is not the agent's environment: the settin
 
 ## What follows
 
-- Skills and messages describe what is needed, not how one agent provides it. The how, where it must be said, is a short reference per agent, kept in one place and expected to go stale.
+- **What Plumbwell ships is vague about the how, on purpose.** A skill or a guide names the outcome and tells the agent to use its environment's own way: "keep this where your environment keeps secrets", "show the person the running app the way your environment shows a web preview". It does not name one agent's feature, button or file. Said like that, each agent reaches for its native feature, and the same sentence is true in all of them. A per-agent how-to list would be out of date in a month and would favour the agents we happened to write up.
+- The exception is a step only the person can do in a screen the agent cannot see. Then the agent explains its own environment to the person; Plumbwell's text still does not.
 - `doctor` is where a missing piece is found, in plain words with the one step to fix it.
 - `plumbwell secret set` is no longer the main road. It remains for a local machine with no better place, and for writing a value to the running app's settings.
 - This narrows decision record 0010: the hidden terminal prompt is the local fallback, not the first choice.

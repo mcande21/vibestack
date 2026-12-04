@@ -67,6 +67,7 @@ owner had not ruled; the owner can overturn any of those.
 | 4 Dec 2026 | A check is bypassed only with the person's yes, after the agent has said what is skipped and why, and the bypass is written into the change. The secret scan and the access-rule checks cannot be bypassed | Spec 7.7 |
 | 4 Dec 2026 | How long an agent keeps trying to pass a check is left to the agent; there is no fixed limit | Spec 4.2 |
 | 4 Dec 2026 | Plumbwell relies on each agent's own environment for what it already manages (secrets above all, also network access, permissions, service sign-ins and session start) and embraces that; it says what is needed and checks it is there | Decision record 0011; spec 3.3, 6.3 |
+| 4 Dec 2026 | A web preview is the agent's own business: each agent shows the running app by its own method. What Plumbwell ships is intentionally vague about how an agent's environment does such things: it names the outcome and tells the agent to use its own way, so native features are encouraged and the text stays agent-neutral | Decision record 0011; `docs/conventions.md` section 7 |
 
 ## Agent's calls
 

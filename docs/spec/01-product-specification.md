@@ -229,8 +229,10 @@ one line into an agent and the agent drives the CLI. Every command must work wit
 6. **Compose, don't fork.** Use vendor CLIs, MCP servers, and skills as they ship.
 7. **Lean on the agent's own environment.** Where the agent already manages something
    (secrets, network access, permissions, service sign-ins, what runs at the start of a
-   session), Plumbwell says what is needed and checks it is there; it does not build a second
-   version (decision record 0011).
+   session, showing a web preview), Plumbwell says what is needed and checks it is there; it
+   does not build a second version. Its wording is vague about the how on purpose: it names
+   the outcome and tells the agent to use its environment's own way, so each agent reaches
+   for its native feature and the same sentence holds in all of them (decision record 0011).
 
 ---
 
@@ -1011,7 +1013,8 @@ there; the local form is the easier case.
 | --- | --- | --- |
 | Where the code is | A GitHub repository the agent was opened in. The assessment (§5.5) says whether it is the right one | A folder |
 | Signing in to a service | A link the person opens on their own device; where a command-line tool has no such flow, a token placed in the agent's secret settings | The browser opens |
-| A secret | The agent's own secret or environment settings, with steps for that agent | A hidden terminal prompt |
+| A secret | The agent's own secret or environment settings; the agent, which knows its own environment, tells the person where | The agent's own place for secrets if it has one; otherwise a hidden terminal prompt |
+| Seeing the running app | The agent's own web preview; the deployed preview address always works too | The agent's own preview, or the local address |
 | Settings on the machine | Lost with the machine; pulled again at the start of each session | Persist |
 | Network | The hosts set-up needs must be allowed; `doctor` names any that are blocked and where the person allows them | Open |
 | A browser for the rendered design checks | Often none; those checks are skipped and say so | Usually present |

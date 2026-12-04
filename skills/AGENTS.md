@@ -26,6 +26,7 @@ Plumbwell's own skills, written once. Each is an Agent Skill that ships to a per
 - **Published format only.** A `SKILL.md` with `name` and `description`; the name matches the folder, lower case with hyphens, prefixed `plumb-`. Nothing in a skill may need a feature only one agent has.
 - **A skill holds judgment and wording; a command holds procedure.** Where a step can be a `plumbwell` command with an exit code, the skill runs the command and reads its result. It does not spell out shell steps for the agent to improvise.
 - **The description says when to use it, in the person's words.** That line is all an agent sees until it loads the skill.
+- **Vague about the how, on purpose.** For anything the agent's own environment manages (secrets, a web preview, service sign-ins, permissions), a skill names the outcome and says "use your environment's own way". It does not name an agent or its features (`docs/conventions.md`, section 7).
 - **Short.** Under 500 lines; detail goes in a reference file the agent loads when needed.
 - **Do not restate another skill.** Name Superpowers', OpenSpec's, Supabase's or Vercel's skill and say what Plumbwell adds.
 - **One source.** The copies in the template and in plugins are made from here, never edited there.
