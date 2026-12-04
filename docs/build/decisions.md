@@ -66,6 +66,7 @@ owner had not ruled; the owner can overturn any of those.
 | 4 Dec 2026 | Plumbwell owns a marked set of files in an app (its skills, the base rules, the checks and hooks, marked sections of the guides) and `plumbwell update` replaces only those, as an OpenSpec change the person can refuse | Spec 7.7; FR-SCAF-012 |
 | 4 Dec 2026 | A check is bypassed only with the person's yes, after the agent has said what is skipped and why, and the bypass is written into the change. The secret scan and the access-rule checks cannot be bypassed | Spec 7.7 |
 | 4 Dec 2026 | How long an agent keeps trying to pass a check is left to the agent; there is no fixed limit | Spec 4.2 |
+| 4 Dec 2026 | Plumbwell relies on each agent's own environment for what it already manages (secrets above all, also network access, permissions, service sign-ins and session start) and embraces that; it says what is needed and checks it is there | Decision record 0011; spec 3.3, 6.3 |
 
 ## Agent's calls
 

@@ -153,6 +153,8 @@ Owner's decisions of 4 December 2026 on how a person starts, releases and grows 
 7. **A check is bypassed only with the person's yes**, never for secrets or access rules.
 8. The roadmap, the exit criteria and the library's first entries are brought into line with
    everything decided since 0.5.0.
+9. **Plumbwell leans on the agent's own environment** for what it already manages, secrets
+   above all (§3.3, §6.3).
 
 ---
 
@@ -225,6 +227,10 @@ one line into an agent and the agent drives the CLI. Every command must work wit
 5. **Safe by default, explicit to override.** Destructive and money-spending actions need a
    human yes each time.
 6. **Compose, don't fork.** Use vendor CLIs, MCP servers, and skills as they ship.
+7. **Lean on the agent's own environment.** Where the agent already manages something
+   (secrets, network access, permissions, service sign-ins, what runs at the start of a
+   session), Plumbwell says what is needed and checks it is there; it does not build a second
+   version (decision record 0011).
 
 ---
 
@@ -517,10 +523,12 @@ spike (§12.4).
 | FR-CONC-006 | **Paused-project recovery.** Detect a paused Supabase project at session start and guide the restore | P0 | 1 |
 | FR-CONC-007 | Every concierge message follows the voice rules in §6.4 | P0 | 1 |
 
-**Where a secret goes** (decided 4 December 2026). On a local machine: the hidden terminal
-prompt. In a cloud agent, where the person has no terminal: the agent's own secret or
-environment settings, with the exact steps for that agent, so the key never passes through
-chat. Pasting into chat is the disclosed last resort in both.
+**Where a secret goes** (decided 4 December 2026; decision record 0011). The agent's own
+environment manages the secrets it works with, and Plumbwell embraces that: it names each
+secret, says what it is for, and `doctor` checks it is present and has the right shape without
+reading it out. A secret the running app needs is written to the app's settings on Vercel.
+The hidden terminal prompt (`plumbwell secret set`) is the fallback on a local machine whose
+agent has no better place. Pasting into chat is the disclosed last resort.
 
 **Why paste-in-chat is not the default (FR-CONC-002 vs. the 0.1.0 draft).** A key typed into chat is
 sent to the model provider, stored in the conversation transcript, and may be logged by the

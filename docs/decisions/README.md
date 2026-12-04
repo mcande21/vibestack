@@ -17,7 +17,8 @@ Smaller rulings go in [`docs/build/decisions.md`](../build/decisions.md). The co
 | [0007](0007-the-server-reaches-data-as-the-signed-in-person.md) | The app's server reaches the database as the signed-in person, so Row Level Security is the real lock | Accepted |
 | [0008](0008-supabase-is-provisioned-directly.md) | Supabase is provisioned directly, not through the Vercel Marketplace | Accepted |
 | [0009](0009-two-databases-from-the-first-day.md) | Two databases from the first day: development and production | Accepted |
-| [0010](0010-secrets-are-typed-into-a-terminal-prompt.md) | A secret is typed into a hidden terminal prompt, not pasted into chat | Accepted |
+| [0010](0010-secrets-are-typed-into-a-terminal-prompt.md) | A secret is typed into a hidden terminal prompt, not pasted into chat | Accepted; narrowed by 0011 |
+| [0011](0011-lean-on-the-agents-own-environment.md) | What an agent's environment already manages, Plumbwell does not rebuild | Accepted |
 
 ## Format
 
