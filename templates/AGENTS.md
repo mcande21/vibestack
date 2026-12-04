@@ -2,12 +2,19 @@
 
 ## What this directory is for
 
-The app a person receives. `create-plumbwell` copies `templates/default` into a new folder, so every file under it is a product file: it is read by the person's agent and run on the person's machine, not here. Today it holds only a placeholder.
+The app a person receives. `create-plumbwell` copies `templates/default` into a new folder, so every file under it is a product file: it is read by the person's agent and run on the person's machine, not here. Today it holds the bare app: a landing page, the primitives, a neutral theme and the checked settings. Sign-in, the database code, `DESIGN.md`, the app shell and the person's agent guide come with later changes.
 
 ## Layout
 
-- `templates/default/`: the one template. `templates/default/README.md` is a placeholder until the first change fills the folder.
-- The layout the template will have is in `docs/spec/01-product-specification.md`, section 7.1.
+- `templates/default/`: the one template, a Next.js app (App Router, TypeScript, Tailwind, shadcn/ui on Base UI). Its package manager is npm; it is not a member of this repository's pnpm workspace.
+- `templates/default/package.json`: exact versions, and the scripts `dev`, `build`, `start`, `typecheck`, `lint` and `test`. Later changes add scripts; none renames these.
+- `templates/default/src/app/`: routes and layouts. `templates/default/src/app/globals.css` holds the theme tokens, light and dark.
+- `templates/default/src/components/ui/`: the fifteen shadcn/ui primitives. `templates/default/components.json` is the shadcn command's settings.
+- `templates/default/src/components/`: shared parts built from the primitives.
+- `templates/default/src/lib/env.ts`: the settings, checked; the only module that reads them. `templates/default/.env.example` lists their names.
+- `templates/default/src/lib/app-config.ts`: the app's name and description, the one place the scaffolder fills in.
+- `templates/default/src/features/`, `templates/default/src/server/actions/`, `templates/default/src/server/queries/`, `templates/default/src/types/`: empty, each kept by a `.gitkeep`, until a later change fills them.
+- The full layout the template grows into is in `docs/spec/01-product-specification.md`, section 7.1.
 
 ## Before you work here
 
@@ -27,14 +34,21 @@ The app a person receives. `create-plumbwell` copies `templates/default` into a 
 
 - **Two audiences, kept apart.** This guide is for agents working on Plumbwell. The `AGENTS.md`, `CLAUDE.md` and skills inside a template are written for the person's agent. When you edit files inside a template your session may load the template's own guide as if it were instructions for you: it is not. This guide and the root guide are.
 - **The guides check skips a template's contents.** `pnpm guides:check` does not treat an `AGENTS.md` inside a template as a guide to this repository.
-- **Nothing here is linted or built by this repository yet.** Biome skips `templates/default`. The template gets its own checks when it has code.
+- **The template is checked by its own tools, not this repository's.** Biome and `pnpm check` skip `templates/default`; its own ESLint, TypeScript and Vitest check it, on a copy (see "Testing here").
+- **Never leave build output in the template.** Install and run in a copy outside the repository. If you run it in place, delete `node_modules`, `.next`, `next-env.d.ts` and any `AGENTS.md` that `next dev` wrote before you finish. `templates/default/.gitignore` ships with the app and hides most of these from Git, but they would still be copied into a person's folder.
+- **A primitive is added with the shadcn command**, pinned to the version in `templates/default/package.json`, and is not edited by hand afterwards. Run it in a copy and bring the new file back.
+- **Versions are exact.** After the shadcn command or `npm install <name>`, check that `templates/default/package.json` holds no range, and commit `templates/default/package-lock.json`.
+- **A fresh copy needs no settings.** Every setting is optional until the change that needs it; a missing one is "not configured", in one plain sentence, and never stops a page.
+- **Text that ships names no one agent's feature**, and no file under `templates/default` holds a secret or a real project's identifier.
 - **No symbolic links.** They break on Windows without developer mode. Where two agents need the same skill in two places, the files are copied and a check compares them.
 - **Every table has Row Level Security and a policy; the secret key is used in one server-only file.** The specification's section 7.3 lists the rules and how each is enforced.
 - **Words a person reads are plain.** The specification's section 6.4 has the voice rules for anything the agent says during setup.
 
 ## Testing here
 
-- Nothing is tested yet: there is no template code. When there is, the check is that a copy of the template installs, type-checks, lints and builds with no edits.
+- The check is that a fresh copy is clean with no edits and no settings: copy `templates/default` (without `node_modules` and `.next`) to a folder outside the repository, and there run `npm ci`, `npm run typecheck`, `npm run lint`, `npm test` and `npm run build`. Each must exit 0. It takes about forty seconds and needs the network, so it is not part of `pnpm check`.
+- Unit tests in the template are for pure logic only, beside the file they test (`templates/default/src/lib/env.test.ts`). They ship with the app.
+- After a change to a page, start the copy and look at the page at a phone's width and a desktop's. Stop the server afterwards.
 
 ```sh
 pnpm guides:check
