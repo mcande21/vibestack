@@ -48,7 +48,7 @@ owner had not ruled; the owner can overturn any of those.
 | 4 Dec 2026 | D6: VibeStack's own skills are prefixed `vibe-` | `skills/` |
 | 4 Dec 2026 | D7: two databases from the first day, development and production. This uses both of the free plan's projects on one app | Spec 8.4 |
 | 4 Dec 2026 | D9: the in-app command is published as a scoped package and installs a command named `vibestack` | Spec 5.1 |
-| 4 Dec 2026 | D10: no telemetry, ever | Spec 12.1 |
+| 4 Dec 2026 | D10: no telemetry now, with the door left open. If it is added later it is opt-in, anonymous and step-level only, and the owner decides when. This replaces the same day's first answer, "never" | Spec 12.1 |
 | 4 Dec 2026 | D11: the licence is decided later. The repository stays private and nothing is published until then | Root guide |
 | 4 Dec 2026 | D12: a generated app uses npm | Template |
 

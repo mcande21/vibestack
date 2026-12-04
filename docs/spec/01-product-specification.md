@@ -122,7 +122,7 @@ The owner answered the open questions on 4 December 2026.
 1. **Two databases from the first day**: development and production (§8.4). This replaces
    "one until launch".
 2. **A live address before any account exists** is in the first phase (§4.1, §9.2).
-3. **No telemetry, ever** (§12.1).
+3. **No telemetry for now** (§12.1). The door stays open to opt-in telemetry later.
 4. Supabase is provisioned directly; secrets go through a hidden terminal prompt first; the
    vendors' pieces are always pinned in the app and their bundles are offered as well; skills
    are prefixed `vibe-`; the in-app command is a scoped package; generated apps use npm.
@@ -985,9 +985,12 @@ Instructions are advisory; models sometimes ignore them. Defense in depth:
 | Feature requests where the agent planned before coding | Over 90% | Eval suite |
 | Unassisted recovery from the cataloged errors | Over 80% | Eval suite with injected faults |
 
-**Telemetry.** None, ever (decided 4 December 2026). VibeStack sends no usage data, and turns
+**Telemetry.** None for now (decided 4 December 2026). VibeStack sends no usage data, and turns
 off the telemetry of the tools it installs where they have a switch. Completion is learnt from
-moderated tests and from what people report.
+moderated tests and from what people report. The door stays open: if telemetry is added later
+it is the owner's decision, opt-in, asked once in plain words, anonymous and step-level only
+(which step, success or failure, error category, operating system, agent), never project
+names, paths, prompts or code.
 
 ### 12.2 Testing strategy
 

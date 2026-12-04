@@ -15,7 +15,7 @@ product specification cites (D1 to D12); D8 is answered and listed for the recor
 | D7 | *Answered 4 Dec 2026.* One database until launch, or separate development and production databases from the first day? | | Two from the first day: development and production |
 | D8 | *Answered 4 Dec 2026.* Which planning format ships? | | OpenSpec, with Superpowers |
 | D9 | *Answered 4 Dec 2026.* What is the name of the command-line tool that lives inside a generated app? | | A scoped package that installs a `vibestack` command. Whether the scope is free on npm is still to check |
-| D10 | *Answered 4 Dec 2026.* Is there telemetry? | | None, ever |
+| D10 | *Answered 4 Dec 2026.* Is there telemetry? | | None for now; opt-in telemetry may be added later, at the owner's decision |
 | D11 | *Deferred by the owner, 4 Dec 2026.* What is the licence, and is there a business model? | Decides whether the repository can be public and what may be bundled | None chosen. The repository stays private and nothing is published |
 | D12 | *Answered 4 Dec 2026.* Which package manager does a generated app use? | | npm |
 | D13 | *Answered 4 Dec 2026.* How does a person start? | | Any agent: a line pasted into it runs `npx create-vibestack`. A plugin per agent is an optional wrapper |
