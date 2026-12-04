@@ -14,15 +14,10 @@ Smaller rulings go in [`docs/build/decisions.md`](../build/decisions.md). The co
 | [0004](0004-derive-state-do-not-store-it.md) | State that can be checked is derived, not stored | Accepted |
 | [0005](0005-a-guide-in-every-directory.md) | Every working directory has a guide, and a check keeps the guides true | Accepted |
 | [0006](0006-methodology-ships-as-files.md) | The building method ships as files an agent reads: conventions, decision records, guides | Accepted |
-
-## To write when the question is settled
-
-| Decision | Waiting on |
-|---|---|
-| The data layer of a generated app, and that the browser reaches data only through the server | Open question D3 |
-| How Supabase is provisioned | Open question D1 |
-| One database until launch | Open question D7 |
-| How secrets are captured | Open question D2 |
+| [0007](0007-the-server-reaches-data-as-the-signed-in-person.md) | The app's server reaches the database as the signed-in person, so Row Level Security is the real lock | Accepted |
+| [0008](0008-supabase-is-provisioned-directly.md) | Supabase is provisioned directly, not through the Vercel Marketplace | Accepted |
+| [0009](0009-two-databases-from-the-first-day.md) | Two databases from the first day: development and production | Accepted |
+| [0010](0010-secrets-are-typed-into-a-terminal-prompt.md) | A secret is typed into a hidden terminal prompt, not pasted into chat | Accepted |
 
 ## Format
 

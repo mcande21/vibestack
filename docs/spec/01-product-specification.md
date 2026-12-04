@@ -2,10 +2,10 @@
 
 | | |
 | --- | --- |
-| **Version** | 0.7.0 (draft for review) |
+| **Version** | 0.8.0 (draft for review) |
 | **Supersedes** | 0.2.0 and 0.1.0 (see git history) |
 | **Last updated** | 2026-12-04 |
-| **Status** | Decisions marked **PROPOSED** are recommendations awaiting the owner (§13). Nothing is built yet. |
+| **Status** | The owner has answered every open question except the licence (§13). Nothing is built yet. |
 
 **Core stack:** Next.js (App Router) · TypeScript · Tailwind CSS · shadcn/ui · Supabase (Postgres + Auth) · Vercel
 
@@ -115,6 +115,18 @@ Owner's decisions of 4 December 2026 on the front end, after the research in
    with its detector as a check; Vercel's `web-design-guidelines` is the review before a
    deploy; Hallmark is a library entry for the public landing page.
 
+### What changed in 0.8.0
+
+The owner answered the open questions on 4 December 2026.
+
+1. **Two databases from the first day**: development and production (§8.4). This replaces
+   "one until launch".
+2. **A live address before any account exists** is in the first phase (§4.1, §9.2).
+3. **No telemetry, ever** (§12.1).
+4. Supabase is provisioned directly; secrets go through a hidden terminal prompt first; the
+   vendors' pieces are always pinned in the app and their bundles are offered as well; skills
+   are prefixed `vibe-`; the in-app command is a scoped package; generated apps use npm.
+
 ---
 
 ## 2. Users and problems
@@ -198,7 +210,7 @@ VibeStack homepage into the agent.
 | 1 | Agent runs `npx create-vibestack my-app --agent` | Agent |
 | 2 | CLI checks prerequisites (Node, git), scaffolds the app, installs dependencies, makes the first commit | CLI |
 | 3 | App runs locally; agent shows the URL | Agent |
-| 4 | *(Proposed, D5)* CLI makes a temporary Vercel deployment and returns a live URL. No account yet | CLI |
+| 4 | CLI makes a temporary Vercel deployment and returns a live URL. No account yet | CLI |
 | 5 | Concierge: "You need two free accounts. Open this link, click *Continue with GitHub*, tell me when done." | Human |
 | 6 | CLI runs the login flows; browser opens; human approves | Human + CLI |
 | 7 | CLI creates the Supabase project, waits for the database, creates/links the Vercel project, writes env vars in both places, applies the starter migration | CLI |
@@ -266,8 +278,8 @@ then run `vercel env add` for three environments" will be executed slightly diff
 every model on every run. A skill that says "run `vibestack secret set STRIPE_SECRET_KEY`" will
 not. Skills hold judgment and conversation; the CLI holds procedure.
 
-> The npm name `vibestack` is taken by an unrelated package, so the runtime CLI needs a scoped
-> or different package name. `create-vibestack` is available. See D9.
+> The npm name `vibestack` is taken by an unrelated package, so the runtime CLI is published as a
+> scoped package that installs a `vibestack` command. `create-vibestack` is available.
 
 ### 5.2 The agent contract
 
@@ -528,8 +540,9 @@ program, so its version is pinned exactly and moved only on purpose. `vibe-ui` h
 these cannot know: use the tokens, use the primitives, where a component goes, and which of
 the above to use when.
 
-Both vendors also ship bundled agent plugins (skills + MCP in one install). Whether to use
-those instead of assembling the parts is part of D4.
+Both vendors also ship bundled agent plugins (skills + MCP in one install). The pinned pieces
+are always installed in the app, so every agent works. Where a person's agent supports a
+vendor's bundle, the concierge offers to install it as well (decided 4 December 2026).
 
 ### 7.2a The workflow layer
 
@@ -725,7 +738,7 @@ are generated and never edited by hand. The proposed base set, 23 always-read ru
 directory guides, is in `docs/research/conventions-catalogue.md`.
 
 **The first decision records** arrive written: why this stack; why the browser reaches data
-only through the server; why changes go through OpenSpec; why one database until launch. Each
+only through the server; why changes go through OpenSpec; why two databases from the first day. Each
 gives the reason in a few plain paragraphs, so the person can read why their app is built the
 way it is.
 
@@ -789,7 +802,7 @@ two, billing on the Vercel invoice, and env vars synced into the Vercel project 
 | Custom domains for Supabase | Supported | Not supported |
 | Ownership | Independent accounts | Supabase org tied one-to-one to the Vercel team |
 
-**PROPOSED:** build the direct path for v1, because every step is verifiably scriptable and it
+**Decided 4 December 2026:** build the direct path for v1, because every step is verifiably scriptable and it
 keeps the two services independent. Run a spike on the Marketplace path; if it is CLI-drivable
 end to end, the one-account experience may be worth making the default later.
 
@@ -805,20 +818,26 @@ The 0.1.0 draft listed `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_K
 `DATABASE_URL`. Supabase documents the first two as legacy with deprecation in early 2027, so a
 tool launching now should not teach them. `DATABASE_URL` is dropped per D3.
 
-### 8.4 Environments (decision D7)
+### 8.4 Environments
 
-A beginner's instinct is one database. Professional practice is separate development and
-production. Local Supabase needs Docker, which is out of scope.
+Decided by the owner on 4 December 2026: **two Supabase projects from the first day**,
+development and production. Nothing done while building can touch real data. There is no
+local database, because that needs Docker.
 
-**PROPOSED for v1:** one cloud Supabase project, used by local dev, previews, and production,
-with the project explicitly labeled "pre-launch" in `doctor`. `vibe-launch` (Phase 3) creates a
-second project for production and repoints Vercel's production env at it. The free plan allows
-two projects, so this fits without paying. Supabase branching is the eventual better answer but
-is a paid feature.
+| Where the app runs | Database |
+| --- | --- |
+| On the person's machine, or in a cloud agent | Development |
+| A Vercel preview | Development |
+| Vercel production | Production |
 
-The trade-off is real: until launch, a bad migration hits the only database. Mitigations: the
-agent must show destructive SQL and get a yes; migrations are files, so the schema can be
-rebuilt; pre-launch data is by definition not yet precious.
+- A migration is applied to development first. It reaches production as its own step, which
+  shows what will change and asks for a yes.
+- Vercel's settings carry the development keys for previews and the production keys for
+  production; `doctor` checks that neither is crossed.
+- **The cost:** the free plan allows two projects, so one app uses both. A person who wants a
+  second app on the free plan must pause or delete a project, or pay. The set-up change says
+  so before the second project is created.
+- Supabase branching is the eventual better answer but is a paid feature.
 
 ### 8.5 MCP servers
 
@@ -831,9 +850,8 @@ Registration per agent: Claude Code via project-scope `.mcp.json`; Cursor via
 `.cursor/mcp.json`; Codex via `codex mcp add` (user-level config, so it cannot be committed and
 must be run on each machine by `vibestack mcp install`).
 
-Defaults: always project-scoped. Write access is allowed against the pre-launch project so the
-agent can run migrations. Once a separate production project exists, its MCP connection is
-read-only. Supabase's own guidance is to keep per-call approval on and not to point agents at
+Defaults: always project-scoped. Write access is allowed against the development project so the
+agent can run migrations. The production project's MCP connection is read-only. Supabase's own guidance is to keep per-call approval on and not to point agents at
 production data; the template follows it.
 
 ---
@@ -869,8 +887,8 @@ no browser on that machine, often a restricted network, and a container that is 
 | `.env.local` | Persists | Lost with the container. Pull from Vercel at session start (`vercel env pull`) |
 | First-time provisioning | Supported | **PROPOSED: not supported in v1.** Provision locally once; cloud agents then work on the linked repo |
 
-**Account-less first deploy (D5).** Vercel supports `vercel deploy --temporary`: a live
-production URL with no login, which expires unless claimed. Proposed use: step 4 of journey 4.1,
+**Account-less first deploy.** In the first phase (decided 4 December 2026). Vercel supports `vercel deploy --temporary`: a live
+production URL with no login, which expires unless claimed. It is step 4 of journey 4.1,
 so the user sees their app on the internet before being asked to create anything. Caveats to
 design around: it is unavailable in CI and in already-linked directories, the claim link is a
 credential and must not be shown in shared contexts, and the app at that point has no database
@@ -960,16 +978,16 @@ Instructions are advisory; models sometimes ignore them. Defense in depth:
 
 | Metric | Target (v1) | How measured |
 | --- | --- | --- |
-| Time from first command to deployed URL, user with no accounts | Median under 15 min | Moderated tests; opt-in telemetry |
-| Setup completion rate (scaffold started → `doctor` all green) | Over 70% | Opt-in telemetry |
+| Time from first command to deployed URL, user with no accounts | Median under 15 min | Moderated tests |
+| Setup completion rate (scaffold started → `doctor` all green) | Over 70% | Moderated tests and what people report |
 | Human actions in the zero-to-deployed journey | At most 8 clicks, 0 file edits | Scripted walkthrough |
 | Generated tables with RLS and policies | 100% | Eval suite |
 | Feature requests where the agent planned before coding | Over 90% | Eval suite |
 | Unassisted recovery from the cataloged errors | Over 80% | Eval suite with injected faults |
 
-**Telemetry (decision D10).** Without it, completion rate is unknowable. **PROPOSED:** opt-in
-only, asked once in plain English, anonymous step-level events (which step, success or failure,
-error category, OS, agent). Never project names, paths, prompts, or code.
+**Telemetry.** None, ever (decided 4 December 2026). VibeStack sends no usage data, and turns
+off the telemetry of the tools it installs where they have a switch. Completion is learnt from
+moderated tests and from what people report.
 
 ### 12.2 Testing strategy
 

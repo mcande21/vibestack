@@ -41,6 +41,16 @@ owner had not ruled; the owner can overturn any of those.
 | 4 Dec 2026 | The skeleton's front end: an app shell, an account page, error, not-found, loading and empty states, one worked form and one worked list, dark mode from the first day, and a style page in development | Spec 7.5 |
 | 4 Dec 2026 | The app's look lives in `DESIGN.md` (Google's format), written at set-up from a few plain questions; the theme tokens are generated from it | Spec 7.5 |
 | 4 Dec 2026 | Impeccable ships in the skeleton, pinned, with telemetry off; its detector is one of the checks. Vercel's `web-design-guidelines` is the review before a deploy. VibeStack writes no design guidance of its own beyond the stack's rules | Spec 7.2, 7.5 |
+| 4 Dec 2026 | D1: Supabase is provisioned directly with its own command-line tool, not through the Vercel Marketplace | Spec 8.1, 8.2 |
+| 4 Dec 2026 | D2: a secret is captured by a hidden terminal prompt first; pasting into chat is a fallback the agent discloses | Spec 6.3 |
+| 4 Dec 2026 | D4: both. The vendors' skills and MCP servers are always installed in the app as pinned pieces, so every agent works; where a person's agent supports a vendor's bundled plugin, the concierge offers it as well | Spec 7.2 |
+| 4 Dec 2026 | D5: a live address before any account exists (Vercel's temporary deployment) is in the first phase | Spec 4.1, 9.2; FR-SCAF-010 |
+| 4 Dec 2026 | D6: VibeStack's own skills are prefixed `vibe-` | `skills/` |
+| 4 Dec 2026 | D7: two databases from the first day, development and production. This uses both of the free plan's projects on one app | Spec 8.4 |
+| 4 Dec 2026 | D9: the in-app command is published as a scoped package and installs a command named `vibestack` | Spec 5.1 |
+| 4 Dec 2026 | D10: no telemetry, ever | Spec 12.1 |
+| 4 Dec 2026 | D11: the licence is decided later. The repository stays private and nothing is published until then | Root guide |
+| 4 Dec 2026 | D12: a generated app uses npm | Template |
 
 ## Agent's calls
 
@@ -57,3 +67,4 @@ owner had not ruled; the owner can overturn any of those.
 | 4 Dec 2026 | Does the method apply to this repository or to generated apps | Both. This repository has its own conventions and records; the template carries its own, written with the template | We test the method on ourselves first | Decision record 0006 |
 | 4 Dec 2026 | Is "every guide names the conventions" enforced | Yes, by the guides check | A rule with no check is forgotten | `scripts/guides/rules.mjs` |
 | 4 Dec 2026 | Requirement IDs | `FR-SCAF-`, `FR-FLOW-`, `FR-CONC-` with three digits; an ID is never reused | So an OpenSpec change can cite one requirement | Spec 6 |
+| 4 Dec 2026 | Which database do previews use, now that there are two | Development. Production is used only by Vercel's production deployment | A preview is unfinished work and must not touch real data | Spec 8.4 |
