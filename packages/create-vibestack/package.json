@@ -1,0 +1,26 @@
+{
+  "name": "create-vibestack",
+  "version": "0.0.0",
+  "description": "Zero-config CLI that scaffolds a production-ready Next.js + Supabase + Vercel app with a built-in agent plugin.",
+  "type": "module",
+  "bin": {
+    "create-vibestack": "./dist/bin.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc -p tsconfig.build.json --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
