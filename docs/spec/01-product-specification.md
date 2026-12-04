@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Version** | 0.6.0 (draft for review) |
+| **Version** | 0.7.0 (draft for review) |
 | **Supersedes** | 0.2.0 and 0.1.0 (see git history) |
 | **Last updated** | 2026-12-04 |
 | **Status** | Decisions marked **PROPOSED** are recommendations awaiting the owner (§13). Nothing is built yet. |
@@ -102,6 +102,18 @@ Owner's decisions of 4 December 2026, after the research in `docs/research/`.
    agent ship by default (§11.2).
 4. **Nothing depends on Docker.** Database commands run against the hosted project (§7.4).
 5. Every primary key is a UUID. A commit message is one plain sentence.
+
+### What changed in 0.7.0
+
+Owner's decisions of 4 December 2026 on the front end, after the research in
+`docs/research/frontend-design-tools.md`.
+
+1. **The skeleton's front end is spelled out**: an app shell, an account page, the two worked
+   patterns every feature copies, dark mode, and a style page (§7.5).
+2. **The app's look lives in `DESIGN.md`**, written at set-up from a few plain questions.
+3. **Design guidance and checks are adopted, not written**: Impeccable ships in the skeleton
+   with its detector as a check; Vercel's `web-design-guidelines` is the review before a
+   deploy; Hallmark is a library entry for the public landing page.
 
 ---
 
@@ -452,7 +464,8 @@ my-app/
 │   ├── vibe-concierge/SKILL.md    # Accounts, secrets, limits, recovery
 │   ├── vibe-status/SKILL.md       # Render `doctor` as a checklist with one next step
 │   ├── vibe-data/SKILL.md         # House rules for migrations, queries, RLS
-│   ├── vibe-ui/SKILL.md           # Design-system rules
+│   ├── impeccable/ …              # Design commands and the detector, pinned in skills-lock.json
+│   ├── vibe-ui/SKILL.md           # Tokens, primitives, where a component goes, which tool when
 │   ├── vibe-ship/SKILL.md         # Deploy, preview, review checklist, debug loop
 │   └── vibe-connect/              # Phase 3: one reference file per service
 ├── .claude/
@@ -462,6 +475,7 @@ my-app/
 ├── .cursor/mcp.json               # Cursor MCP servers
 ├── skills-lock.json               # Commit and hash of every installed outside skill
 ├── .vibestack/project.json        # Non-secret project identity
+├── DESIGN.md                      # The app's look: tokens and the reasons for them
 ├── openspec/
 │   ├── config.yaml                # The stack's rules for every proposal and task list
 │   ├── changes/                   # Planned work, one folder per change
@@ -500,6 +514,19 @@ pinned set of these at scaffold time rather than writing its own Postgres or Rea
 VibeStack's own skills cover only what the vendors cannot: this project's conventions, the
 plan/build loop, and the concierge. `vibe-data` says "migrations only, RLS always, reads in
 `server/queries`"; it defers to the Supabase skill for *how* to write a good policy.
+
+**Design** follows the same rule: adopt, do not write. Three outside pieces, each pinned:
+
+| Piece | What it gives | Where it runs |
+| --- | --- | --- |
+| Impeccable (Apache-2.0) | Design commands for the agent (critique, audit, polish, harden and more) and a detector of fixed rules that needs no model, no key and no account | The skill, in the app. The detector, as a check (§7.5) |
+| Vercel's `web-design-guidelines` | A review of accessibility and behaviour, by file and line | Before a deploy |
+| The DESIGN.md format (Google, Apache-2.0) | One file for the app's look, with a command that lints it | Set-up, and a check |
+
+Impeccable's telemetry is turned off in a generated app. Its detector's engine is a compiled
+program, so its version is pinned exactly and moved only on purpose. `vibe-ui` holds only what
+these cannot know: use the tokens, use the primitives, where a component goes, and which of
+the above to use when.
 
 Both vendors also ship bundled agent plugins (skills + MCP in one install). Whether to use
 those instead of assembling the parts is part of D4.
@@ -562,13 +589,54 @@ an agent to trip over later. It holds no example feature.
 
 | Layer | In the skeleton |
 | --- | --- |
-| App | A landing page, sign-up, sign-in, sign-out, one signed-in page |
-| Design | Tailwind, theme tokens, a small set of shadcn/ui primitives |
+| App | A landing page, sign-up, sign-in, sign-out, a signed-in home and an account page, inside an app shell (below) |
+| Design | `DESIGN.md`, theme tokens generated from it, light and dark, about fifteen shadcn/ui primitives, a style page |
 | Data | A `profiles` table with RLS, one query, one server action, generated types |
 | Agent | `AGENTS.md` with the routing table; OpenSpec; Superpowers' skills; VibeStack's skills |
 | Tooling | The `vibestack` command, lint, type-check, the RLS check, MCP configuration |
 | Method | `docs/conventions.md`, the first decision records, and a guide in each working directory (§7.6) |
 | Record | One open change, `set-up-project`, already written and waiting (below) |
+
+**The front end of the skeleton.** Still no example feature: these are the parts every app
+ends up needing, and the two shapes every feature copies.
+
+| Part | What ships |
+| --- | --- |
+| The look | `DESIGN.md` at the root, in Google's DESIGN.md format: colours, type, radius and spacing as tokens, and a few sentences on why. The stylesheet's theme tokens are generated from it, so there is one source. Light and dark from the first day |
+| Primitives | About fifteen shadcn/ui parts nearly every app needs: button, input, label, form field, card, dialog, dropdown menu, toast, skeleton, avatar, badge, alert, tabs, table, separator. More are added with the shadcn command when a change needs one |
+| Type and icons | One font pair loaded with `next/font`; one icon set |
+| App shell | A signed-out layout (landing, sign-in, sign-up) and a signed-in layout with navigation, a user menu, a light and dark switch, and sign-out |
+| Pages every app needs | Error, not found, loading, and an empty state |
+| Account page | Change name, change password, delete account (asks for a yes). It is the worked example of a form |
+| Two worked patterns | A form: schema validation, the error beside its field, a pending state, a toast on success. A list: its loading, empty and error states |
+| Style page | Every token and primitive on one screen, in development only. The person sees their look; the agent has a reference |
+| A public site's basics | Page titles and descriptions, a favicon, a share image, a layout that works on a phone first |
+
+**The look is chosen at set-up.** The concierge asks three or four plain questions (the app's
+name, who it is for, the tone, a colour) and writes `DESIGN.md` from the answers. A person who
+skips them gets a neutral look and can answer later; nothing else waits on it.
+
+**Design checks.** Three, all `vibestack check` subcommands (FR-METH-008):
+
+| Check | When | Needs |
+| --- | --- | --- |
+| `DESIGN.md` is well formed, its references resolve and its colours meet contrast | Before a commit, when it changes | Nothing |
+| Impeccable's detector on the source files | Before a commit | Nothing; about a second |
+| Impeccable's detector on the rendered pages, which finds about three times as much (contrast, tiny text, nested cards) | Before a push and before a deploy, where a browser exists | A browser and the app running. Skipped, and said so, where there is none |
+
+Tried on 4 December 2026 on a Next.js, shadcn/ui and Tailwind app: no false alarm on a plain
+page, and 12 kinds of fault found on a faulty one. Which rules block and which only advise is
+set rule by rule.
+
+| ID | Requirement | Pri | Phase |
+| --- | --- | --- | --- |
+| FR-UI-001 | A generated app has a signed-out and a signed-in layout, an account page, and error, not-found, loading and empty states | P0 | 1 |
+| FR-UI-002 | A generated app has `DESIGN.md`; its theme tokens are generated from it; light and dark both work | P0 | 1 |
+| FR-UI-003 | Set-up asks for the app's look in plain questions and writes `DESIGN.md`; skipping them gives a neutral look | P1 | 1 |
+| FR-UI-004 | A generated app has one worked form and one worked list that follow the conventions | P0 | 1 |
+| FR-UI-005 | A style page shows every token and primitive, in development only | P1 | 1 |
+| FR-UI-006 | The design checks above run with the other checks and report in the same form | P0 | 1 |
+| FR-UI-007 | Every page has a title and a description; the app has a favicon and a share image | P1 | 1 |
 
 **Set-up is the first change.** A new app arrives with one OpenSpec change already proposed:
 getting the whole system running. Its tasks are the set-up steps, in order:
@@ -594,7 +662,7 @@ point. Their first feature is the second change.
 entry is one practice a growing app eventually needs. The first entries are the ones
 a sound foundation needs: continuous integration (the app's own checks on every push) · a
 secret scan · dependency updates and an audit · database backups and a restore drill · error
-tracking · a staging environment. Later: uptime and cost alerts · a custom domain · rate
+tracking · a staging environment. Later: a designed public landing page (Hallmark) · uptime and cost alerts · a custom domain · rate
 limiting · tests for the parts that matter.
 
 An entry is an Agent Skill, so any agent can use it and it can be installed on its own:
@@ -943,6 +1011,9 @@ running it against real agents and grading the transcript and the resulting repo
    reliably in each agent?
 9. Does `supabase test db --remote` run with no Docker at all?
 10. Do the checks fit the Vercel build without slowing a deploy noticeably?
+11. Which of Impeccable's rules block and which advise, and does the rendered scan work in
+    each agent's cloud environment?
+12. shadcn's own MCP server and skills: what they do, and whether they join the pinned set.
 
 ---
 

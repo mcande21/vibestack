@@ -38,6 +38,9 @@ owner had not ruled; the owner can overturn any of those.
 | 4 Dec 2026 | A commit message is one plain sentence; no typed prefixes | Generated app's conventions |
 | 4 Dec 2026 | The base set keeps its 23 always-read rules | `docs/research/conventions-catalogue.md` |
 | 4 Dec 2026 | Hallmark is a library entry, for the public landing page; it is not part of the base set | Spec 7.5; `docs/research/frontend-design-tools.md` |
+| 4 Dec 2026 | The skeleton's front end: an app shell, an account page, error, not-found, loading and empty states, one worked form and one worked list, dark mode from the first day, and a style page in development | Spec 7.5 |
+| 4 Dec 2026 | The app's look lives in `DESIGN.md` (Google's format), written at set-up from a few plain questions; the theme tokens are generated from it | Spec 7.5 |
+| 4 Dec 2026 | Impeccable ships in the skeleton, pinned, with telemetry off; its detector is one of the checks. Vercel's `web-design-guidelines` is the review before a deploy. VibeStack writes no design guidance of its own beyond the stack's rules | Spec 7.2, 7.5 |
 
 ## Agent's calls
 
