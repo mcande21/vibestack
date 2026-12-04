@@ -26,6 +26,8 @@ importers:
 
   packages/create-plumbwell: {}
 
+  packages/plumbwell: {}
+
 packages:
 
   '@biomejs/biome@2.6.10':

@@ -1,0 +1,21 @@
+{
+  "name": "plumbwell",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The command a Plumbwell app carries. Every Plumbwell skill calls it, and every subcommand keeps one contract.",
+  "type": "module",
+  "bin": {
+    "plumbwell": "./dist/bin.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.20.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc -p tsconfig.build.json --watch",
+    "typecheck": "tsc --noEmit"
+  }
+}

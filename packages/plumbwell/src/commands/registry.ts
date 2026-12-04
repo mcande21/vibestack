@@ -1,0 +1,15 @@
+// The registry of subcommands: one line per command, and nothing else.
+// A change that adds a command adds its file under src/commands and its line here.
+import type { Io } from "../io.js";
+import type { Result } from "../result.js";
+
+export interface Command {
+  /** What a person types after `plumbwell`: "doctor", "secret set". */
+  name: string;
+  /** One line for --help. */
+  summary: string;
+  /** Does the work and returns the result. The frame prints it and picks the exit code. */
+  run(args: string[], io: Io): Promise<Result>;
+}
+
+export const COMMANDS: readonly Command[] = [];

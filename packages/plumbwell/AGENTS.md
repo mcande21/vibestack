@@ -1,0 +1,68 @@
+# Guide for agents: `packages/plumbwell`
+
+## What this directory is for
+
+`plumbwell`: the command a generated app carries as a development dependency. Every Plumbwell skill calls it, so that a procedure runs the same way on every run. This package holds the frame that every subcommand is built on, and the contract the frame keeps for all of them: `--json`, three exit codes, the human-action payload, and no secret in anything printed. Today it answers `--help` and `--version` and has no subcommand; later changes each add one.
+
+## Layout
+
+- `packages/plumbwell/src/bin.ts`: the entry point. The only file that touches `process`; it builds the `Io` and calls `run`.
+- `packages/plumbwell/src/cli.ts`: `run(argv, io)`, the frame. It finds the command, runs it, prints the result and returns the exit code.
+- `packages/plumbwell/src/result.ts`: the three result shapes, the exit constants, and the builders `ok`, `failed` and `humanAction`.
+- `packages/plumbwell/src/io.ts`: the `Io` type, and `hideSecrets` with the wrapper that passes every write through it.
+- `packages/plumbwell/src/commands/registry.ts`: the `Command` type and the list of subcommands, one line each.
+- `packages/plumbwell/src/version.ts`: the version, read from `packages/plumbwell/package.json`.
+- `packages/plumbwell/test/`: unit tests, with `packages/plumbwell/test/helpers.ts` for a capturing `Io` and a stand-in command.
+- `packages/plumbwell/tsconfig.build.json`: what `tsc` emits to `dist`; `packages/plumbwell/tsconfig.json` type-checks the tests too.
+
+## Before you work here
+
+- `docs/conventions.md`: the names, the shape of the code and the habits that apply everywhere. Section 4 is the contract this package keeps.
+- `docs/decisions/README.md`: records 0003 and 0004.
+- `docs/spec/01-product-specification.md`, sections 5.1 and 5.2 (the command and the agent contract).
+- `docs/build/decisions.md`, for anything the specification leaves open.
+
+### Skills
+
+- `context7`: if your session has it, before relying on a flag of the Supabase or Vercel command-line tools, or a Node API you have not used here.
+- `supabase:supabase`: if your session has it, before writing a subcommand that creates, links or queries a Supabase project.
+- `vercel:vercel-cli`: if your session has it, before writing a subcommand that calls the Vercel command-line tool.
+
+## Conventions
+
+- **A subcommand is one file and one line.** Write it under `packages/plumbwell/src/commands/` and add its line to the registry. Touch the frame only when every command needs the change.
+- **A subcommand returns a result; the frame prints it.** `run(args, io)` returns `ok(...)`, `failed(code, say)` or `humanAction(...)`. It never writes its result, never picks an exit code and never calls `process.exit`. Progress for people goes to `io.stderr`.
+- **Exit 0, 1 or 10 and no other**, from `EXIT_OK`, `EXIT_FAILED` and `EXIT_HUMAN_ACTION`.
+- **An expected failure is a `failed` result** with a stable snake_case `code` and one plain sentence. An exception means a bug: the frame turns it into `internal_error`, and shows the detail on standard error only with `--debug`.
+- **Build the exit-10 payload with `humanAction`.** Its input names the next command `thenRun`; the payload's key is `then`. It throws when `step`, `say` or the next command is missing.
+- **Keys in a result are snake_case.**
+- **Never ask without a terminal.** Check `io.isTerminal` first. When it is false, return a result that names what is needed; never wait.
+- **Frame flags:** `--json`, `--help` and `--debug` are taken by the frame wherever they are written, and do not reach the command. Everything after `--` does.
+- **Write only through `io`.** The frame wraps it so that the value of any setting named `*_KEY`, `*_SECRET`, `*_TOKEN` or `*_PASSWORD` is replaced with `[hidden]`. Writing to `console` or `process` goes round that.
+- **Few runtime dependencies** (none today). Node's own modules first; a change that adds a library says why in its design.
+- **Built with `tsc` only.** ESM, Node 22.20 or later, relative imports written with `.js`.
+
+## Testing here
+
+- Unit tests for pure logic: the frame, the results, the hiding of secrets, and each subcommand's decisions. Hand `run` a list of stand-in commands as its third argument. No test spawns a process, reaches the network or needs an account.
+- A test that needs a key-shaped value takes it from `keyShaped()` in the helpers, which builds it at run time.
+
+```sh
+pnpm exec vitest run packages/plumbwell
+pnpm --filter plumbwell typecheck
+pnpm --filter plumbwell build
+pnpm exec biome check packages/plumbwell
+```
+
+- After a build, run the built entry point with `--help` to see the command start.
+
+## How it connects
+
+- **Imports:** nothing from the workspace, and no library.
+- **Imported by:** nothing yet. `packages/create-plumbwell` keeps the same exit codes; the change `add-scaffold-command` decides how the two share them.
+- **Used by:** the skills under `skills` and the generated app's own scripts, which call the command and read its `--json` document. The app's guide for agents describes the contract once.
+- **Published:** to npm as `plumbwell`. Nothing is published, and the package stays private, until the owner chooses a licence.
+
+## When to change this guide
+
+When a file or folder is added or moved here, when the contract changes (a flag of the frame, a result shape, an exit code, the rule for hiding secrets), or when a runtime dependency is added. Adding a subcommand does not change this guide unless it adds a module others must go through, such as the one that runs other programs. The change that does it updates this guide in the same pull request and names it in its proposal.

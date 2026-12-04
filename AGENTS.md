@@ -7,7 +7,7 @@ Plumbwell gives a non-technical builder a production-ready Next.js, Supabase and
 - `docs/spec/01-product-specification.md` is the product specification. It is the source of intent. `docs/build/decisions.md` overrides it where they differ.
 - `docs/conventions.md` is how everything here is named, shaped and built. `docs/decisions/README.md` lists the decision records behind it. Read both before you plan; every directory guide sends you to them.
 - `openspec/` holds planned and completed work. See `openspec/README.md`. The first phase is planned there as changes, none of them started.
-- Nothing in the specification is built yet. `packages/create-plumbwell` answers `--help` and `--version`; `templates/default` is a placeholder. `README.md` lists what is installed.
+- Almost nothing in the specification is built yet. `packages/create-plumbwell` and `packages/plumbwell` answer `--help` and `--version`; `packages/plumbwell` holds the contract every subcommand keeps and has no subcommand yet. `README.md` lists what is installed.
 - The owner's WildSignal repository is the model for how this one is organised. It is a separate product; do not copy product code from it.
 
 ## How work is done here
@@ -30,6 +30,7 @@ One rule lives in one guide; the others refer to it. Rules that apply everywhere
 | Guide | Read it when |
 |---|---|
 | [`packages/create-plumbwell`](packages/create-plumbwell/AGENTS.md) | You touch the command a person runs to get a new app |
+| [`packages/plumbwell`](packages/plumbwell/AGENTS.md) | You touch the command a generated app carries, or the contract its subcommands keep |
 | [`skills`](skills/AGENTS.md) | You write or change one of Plumbwell's own skills |
 | [`library`](library/AGENTS.md) | You write or change a DevOps or best-practice entry |
 | [`plugins`](plugins/AGENTS.md) | You touch a wrapper for one agent's plugin system |
