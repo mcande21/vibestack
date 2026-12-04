@@ -12,7 +12,7 @@ built. Nothing in the specification is built yet.
 | [Decision records](decisions/README.md) | The choices that are costly to reverse, each with its reasons |
 | [Decisions](build/decisions.md) | Every smaller ruling, who made it and why. Overrides the specification where they differ |
 | [Open questions](build/open-questions.md) | What is waiting on the owner, with the default the build uses meanwhile |
-| [Build plan](build/build-plan.md) | A draft of the first phase as a list of changes |
+| [Build plan](build/build-plan.md) | The first phase as waves of changes, with what each needs. Generated from `build/roadmap.json` |
 
 ## How to read it
 

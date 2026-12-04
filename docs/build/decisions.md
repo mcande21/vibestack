@@ -68,6 +68,7 @@ owner had not ruled; the owner can overturn any of those.
 | 4 Dec 2026 | How long an agent keeps trying to pass a check is left to the agent; there is no fixed limit | Spec 4.2 |
 | 4 Dec 2026 | Plumbwell relies on each agent's own environment for what it already manages (secrets above all, also network access, permissions, service sign-ins and session start) and embraces that; it says what is needed and checks it is there | Decision record 0011; spec 3.3, 6.3 |
 | 4 Dec 2026 | A web preview is the agent's own business: each agent shows the running app by its own method. What Plumbwell ships is intentionally vague about how an agent's environment does such things: it names the outcome and tells the agent to use its own way, so native features are encouraged and the text stays agent-neutral | Decision record 0011; `docs/conventions.md` section 7 |
+| 4 Dec 2026 | The first phase is laid out as OpenSpec changes, each linked to an issue on GitHub, ordered so that independent changes can be built at the same time. The plan includes research on testing: how to set up an environment and a method for quick iteration | `docs/build/roadmap.json`, `openspec/changes/` |
 
 ## Agent's calls
 
@@ -90,3 +91,7 @@ owner had not ruled; the owner can overturn any of those.
 | 4 Dec 2026 | Who is an app's first admin | The first person to sign up | Someone must be, and at that moment there is only the owner | Spec 7.5 |
 | 4 Dec 2026 | What the staging address is | The main branch's deployment, on the development database. How it is kept apart from production on Vercel's free plan is a spike | "Merge when green" needs somewhere safe to land | Spec 8.4, 12.4 |
 | 4 Dec 2026 | Exit criteria while testing is light | Walked through by hand; the scheduled provisioning test and the evaluation suite wait for the owner | The specification asked for suites the repository's testing rule defers | Spec 14 |
+| 4 Dec 2026 | Where the roadmap lives | `docs/build/roadmap.json` is the one source; the build plan and the GitHub issues are written from it by `scripts/roadmap/` | Three copies kept by hand drift; a check can hold one | `docs/build/build-plan.md`, `scripts/roadmap` |
+| 4 Dec 2026 | Whether research is an OpenSpec change | Yes, with `skip_specs: true` and no delta specs | One list of work and one way to pick it up; OpenSpec allows a change that alters no behaviour | `openspec/AGENTS.md` |
+| 4 Dec 2026 | How the draft plan's larger lines were cut | Provisioning became five changes (the frame, GitHub, Supabase, Vercel, the agent's connections); hooks became the runners and the agents' hooks; the assessment left the scaffolder; the catalogue left its build command | A change is one session and one pull request, and smaller ones can be built side by side | `docs/build/roadmap.json` |
+| 4 Dec 2026 | What the testing research may add | Documents only. No test tool or suite is added until the owner rules on the decision record that `research-test-architecture` drafts | The root guide keeps testing light until the owner says otherwise | `openspec/changes/research-test-architecture` |

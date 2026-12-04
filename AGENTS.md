@@ -6,17 +6,17 @@ Plumbwell gives a non-technical builder a production-ready Next.js, Supabase and
 
 - `docs/spec/01-product-specification.md` is the product specification. It is the source of intent. `docs/build/decisions.md` overrides it where they differ.
 - `docs/conventions.md` is how everything here is named, shaped and built. `docs/decisions/README.md` lists the decision records behind it. Read both before you plan; every directory guide sends you to them.
-- `openspec/` holds planned and completed work. See `openspec/README.md`.
+- `openspec/` holds planned and completed work. See `openspec/README.md`. The first phase is planned there as changes, none of them started.
 - Nothing in the specification is built yet. `packages/create-plumbwell` answers `--help` and `--version`; `templates/default` is a placeholder. `README.md` lists what is installed.
 - The owner's WildSignal repository is the model for how this one is organised. It is a separate product; do not copy product code from it.
 
 ## How work is done here
 
-1. Work starts from an OpenSpec change in `openspec/changes/`. If none covers the task, propose one first (`/openspec-propose`) and wait for the owner's "go" before writing code. `docs/build/build-plan.md` is the draft list of changes.
+1. Work starts from an OpenSpec change in `openspec/changes/`. `docs/build/build-plan.md` lists every change of the phase in waves, with what each needs; each has an issue on GitHub. Pick up a change whose needs are finished. If none covers the task, propose one first (`/openspec-propose`), add it to `docs/build/roadmap.json`, and wait for the owner's "go" before writing code.
 2. A change follows `docs/conventions.md`. A choice that is costly to reverse gets a decision record in `docs/decisions/` in the same pull request; a smaller ruling gets a row in `docs/build/decisions.md`.
 3. A change cites the requirement IDs or the section of the specification it comes from. If the specification does not support what you are about to build, stop and ask.
 4. Build the tasks in order (`/openspec-apply-change`). Tick each task as soon as it is done.
-5. Before you say work is finished, run `pnpm check` (lint, type-check, unit tests, guides check, OpenSpec validation, build) and report what you ran and what happened.
+5. Before you say work is finished, run `pnpm check` (lint, type-check, unit tests, guides check, roadmap check, OpenSpec validation, build) and report what you ran and what happened.
 6. An open question is not a reason to stop: use the default in `docs/build/open-questions.md`, say that you did, and carry on. Stop only where the answer cannot be undone cheaply.
 
 Editing documents under `docs`, the guides, or repository set-up at the owner's direct request does not need a change.
@@ -53,12 +53,13 @@ Node.js 22.20 or later and pnpm 10.
 | Command | Does |
 |---|---|
 | `pnpm install` | Installs everything, including the pinned OpenSpec |
-| `pnpm check` | Lint, type-check, unit tests, guides check, OpenSpec validation and build. Run before every commit |
+| `pnpm check` | Lint, type-check, unit tests, guides check, roadmap check, OpenSpec validation and build. Run before every commit |
 | `pnpm format` | Applies formatting and safe lint fixes |
 | `pnpm test` | Unit tests (Vitest) |
 | `pnpm spec <args>` | Runs the pinned `openspec` |
 | `pnpm spec:validate` | Checks every change and spec |
 | `pnpm guides:check` | Checks every directory guide against the repository |
+| `pnpm roadmap:build` | Writes `docs/build/build-plan.md` from `docs/build/roadmap.json`. `pnpm roadmap:check` (part of `pnpm check`) fails when it is stale or a change is missing from the roadmap |
 
 Set `OPENSPEC_TELEMETRY=0` when you run these. The OpenSpec skills call `openspec` directly; install the same version globally: `npm install -g @fission-ai/openspec@2.2.0`.
 

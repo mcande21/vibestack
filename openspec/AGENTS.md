@@ -6,7 +6,7 @@ Planned and finished work, in OpenSpec 2.2. A change folder says what to build a
 
 ## Layout
 
-- `openspec/changes/`: one folder per open change, holding `proposal.md`, its delta specs, `design.md` and `tasks.md`. Archived changes move to an `archive` folder inside it.
+- `openspec/changes/`: one folder per open change, holding `.openspec.yaml`, `proposal.md`, its delta specs, `design.md` and `tasks.md`. Archived changes move to an `archive` folder inside it.
 - `openspec/specs/`: behaviour that is built and archived, one folder per capability. Only archiving writes here. It is empty today.
 - `openspec/templates/`: starting points for `proposal.md` and `tasks.md`.
 - `openspec/config.yaml`: the project context and the rules every artifact follows.
@@ -17,7 +17,7 @@ Planned and finished work, in OpenSpec 2.2. A change folder says what to build a
 - `docs/conventions.md`: the names, the shape of the code and the habits that apply everywhere.
 - `docs/decisions/README.md`: record 0002.
 - `openspec/config.yaml`: read its `context` and `rules` before writing any artifact.
-- `docs/build/build-plan.md`: the draft list of changes and what each needs.
+- `docs/build/build-plan.md`: every change in waves, what each needs and what it unblocks. Start nothing whose needs are not finished.
 - `docs/build/decisions.md` and `docs/build/open-questions.md`.
 
 ### Skills
@@ -39,6 +39,9 @@ Planned and finished work, in OpenSpec 2.2. A change folder says what to build a
 - **A design states the contract other changes rely on**: command names, flags, exit codes, JSON shapes, file paths in a generated app.
 - **A proposal names the guides it affects** (root guide, "Keeping the guides current").
 - **Tick each task as soon as it is done**, and correct the design when the code turns out differently.
+- **Every change is in the roadmap.** A new change gets an entry in `docs/build/roadmap.json` with what it needs; `pnpm roadmap:build` rewrites the plan and `pnpm roadmap:issues` makes its issue on GitHub. Its proposal carries a "Tracked in" line with the issue and ends with a "Needs" section. `pnpm roadmap:check` fails on a change the roadmap does not list.
+- **Research is a change too**, named `spike-` or `research-`, with `skip_specs: true` in its `.openspec.yaml` and no delta specs: it ships nothing. Its findings go to `docs/research/`, and it corrects the changes it feeds.
+- **A design that waits on research is not written early.** The proposal says "Design waits on" and the first task reads the findings.
 - **Archived folders are not edited.**
 
 ## Testing here

@@ -6,7 +6,7 @@ This repository is built mainly by AI coding agents, working from a written spec
 
 ## Status
 
-The repository holds the product specification, the OpenSpec set-up, the guides for agents and a skeleton of the command-line tool. No product behaviour is built yet. [`docs/build/build-plan.md`](docs/build/build-plan.md) is a draft of the first phase; [`docs/build/open-questions.md`](docs/build/open-questions.md) lists what is waiting on the owner.
+The repository holds the product specification, the OpenSpec set-up, the guides for agents and a skeleton of the command-line tool. No product behaviour is built yet. [`docs/build/build-plan.md`](docs/build/build-plan.md) lays out the first phase as changes in `openspec/changes/`, each with an issue on GitHub; [`docs/build/open-questions.md`](docs/build/open-questions.md) lists what is waiting on the owner.
 
 ## Where things are
 
