@@ -1,0 +1,47 @@
+schema: spec-driven
+
+# Project context. Every agent reads these lines before it writes an OpenSpec artifact.
+# Keep this to constraints an agent cannot infer from the code. General documentation
+# belongs in AGENTS.md and docs/.
+context: |
+  The product specification in docs/spec/01-product-specification.md is the source of intent. docs/build/decisions.md overrides it where they differ.
+  Every requirement in a spec must come from the product specification. Cite its FR- ID or section number. If the product specification does not support a requirement, do not invent it: ask the owner, and record the question in the change.
+  This repository builds two things: the command-line tools (packages/) and the app a person receives (templates/). A file under templates/default is a product file that ships to users. Its AGENTS.md and skills are written for the user's agent, not for agents working here.
+  Every working directory has an AGENTS.md guide (the root AGENTS.md lists them). A change that alters a convention, a directory's layout, how a directory is tested or what it may import updates that guide in the same pull request. pnpm guides:check fails on a missing section, a dead path or skill, or a guide the root does not list.
+  openspec/specs/ describes only behaviour that has been built and archived, so it starts empty. Planned behaviour lives in openspec/changes/.
+  Testing is deliberately light for now: unit tests for pure logic only. AGENTS.md has the rule.
+  Facts about Supabase, Vercel and agent tools change often. A design that relies on a command-line flag, a setting name or an address says where it was checked and on what date.
+  The people VibeStack is for are not developers. Every message a command or a skill shows them is one plain sentence about what happened and the one thing to do next.
+  Never commit keys, tokens or other secrets, and never print one.
+  Write in plain English.
+
+# Rules for each artifact, on top of the standard OpenSpec instructions.
+rules:
+  proposal:
+    - Start from openspec/templates/proposal.md
+    - Name the roadmap phase the change belongs to (product specification section 14)
+    - List every FR- ID the change builds, and state what is out of scope
+    - Under "Impact", name every directory guide (AGENTS.md) the change affects, or say "None"
+    - Include an "Open questions" section with each row of docs/build/open-questions.md that affects the change, and the default used
+  specs:
+    - End each requirement description with its source in brackets, for example (FR-CONC-002; spec 6.3)
+    - One FR- ID belongs to one requirement in one capability. Do not restate it elsewhere; refer to it
+    - Write at least one scenario for the failure case, and one for a run with no terminal to prompt in where the requirement is a command
+  design:
+    - State the contract other changes rely on (command names, flags, exit codes, JSON shapes, file paths in a generated app)
+    - Say which of macOS, Windows and Linux the work was run on, and what could only be checked with the owner's accounts
+    - List under "Tests deferred" each test the product specification names for this work that is not being written now
+    - Before deciding anything about a directory, read its AGENTS.md. Where the design changes a convention that guide states, say so and record the decision in docs/build/decisions.md
+  tasks:
+    - Size the list for one session and one pull request, about 8 to 20 tasks. If it needs more, say so; the change should be split
+    - Include a task to update each directory guide the proposal names and to run pnpm guides:check
+    - Testing is light for now (AGENTS.md, "Testing, for now"). A task group includes unit tests for pure logic only, and no other test work
+
+# Guidance for apply and archive.
+operations:
+  apply:
+    guidance:
+      - Stop and ask when a task conflicts with the product specification. Do not resolve the conflict by guessing
+  archive:
+    guidance:
+      - Run openspec validate --all --strict before archiving, and report the result

@@ -1,0 +1,48 @@
+# Guide for agents: `scripts`
+
+## What this directory is for
+
+Repository scripts that are not part of any package. Today that is one: the guides check, which runs inside `pnpm check`.
+
+## Layout
+
+- `scripts/guides/rules.mjs`: the rules as pure functions, and the list of working directories.
+- `scripts/guides/check.mjs`: reads the repository and applies the rules (`pnpm guides:check`).
+- `scripts/guides/rules.test.mjs`: tests for the rules.
+
+## Before you work here
+
+- The root guide's "Directory guides", for what the check enforces.
+- The header of `scripts/guides/rules.mjs`.
+
+### Skills
+
+None.
+
+## Conventions
+
+- **Plain JavaScript modules run by Node** (`.mjs`). No build step and no new library.
+- **A check prints one line per problem and exits non-zero.** The line names the file and the problem in plain words, so it alone says what to fix. A check never fixes anything itself.
+- **A check in `pnpm check` must stay cheap**: well under a second each.
+- **Pure logic apart from file access**, so it can be unit-tested: `scripts/guides/rules.mjs` takes text and a listing and returns problems; `scripts/guides/check.mjs` is the only part that reads the disk.
+- **The working directories are listed once**, in `scripts/guides/rules.mjs`: every folder under `packages` with a `package.json`, and a fixed list. A new top-level working directory is added there, with its guide and a row in the root guide's table.
+- **A template's own guide is not a guide to this repository.** The check skips every `AGENTS.md` inside a template folder.
+
+## Testing here
+
+- Unit tests for pure logic only, beside the script as `*.test.mjs`.
+
+```sh
+pnpm exec vitest run scripts/guides
+pnpm guides:check
+```
+
+## How it connects
+
+- **Reads:** every `AGENTS.md` and `CLAUDE.md` outside dot-folders and templates, the `package.json` files (for script names), `.agents/skills` and `openspec/changes`.
+- **Run by:** `pnpm check` and continuous integration.
+- **Came from:** the owner's WildSignal repository, adapted to this one's directories.
+
+## When to change this guide
+
+When a script is added, moved or removed, or when a rule of the guides check changes. The change that does it updates this guide in the same pull request and names it in its proposal.

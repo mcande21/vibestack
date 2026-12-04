@@ -1,25 +1,54 @@
 # VibeStack
 
-A zero-config CLI plus an in-repo agent plugin that gives vibe coders a production-ready
-Next.js + Supabase + Vercel app from their first prompt — with an agent that walks them through
-the few steps only a human can do.
+A command-line tool and a set of in-repo agent files that give a non-technical builder a production-ready Next.js, Supabase and Vercel app from their first prompt, with an agent that walks them through the few steps only a person can do.
 
-**Status:** pre-alpha. The repo is scaffolded; the product is specified but not built.
+This repository is built mainly by AI coding agents, working from a written specification through [OpenSpec](openspec/README.md).
 
-- Product spec: [`docs/product-spec.md`](docs/product-spec.md)
-- Contributor and agent guide: [`AGENTS.md`](AGENTS.md)
+## Status
 
-## Development
+The repository holds the product specification, the OpenSpec set-up, the guides for agents and a skeleton of the command-line tool. No product behaviour is built yet. [`docs/build/build-plan.md`](docs/build/build-plan.md) is a draft of the first phase; [`docs/build/open-questions.md`](docs/build/open-questions.md) lists what is waiting on the owner.
 
-Requires Node >= 22 and pnpm 10.
+## Where things are
 
-```bash
+| Path | Contents |
+|---|---|
+| [`docs/spec/`](docs/README.md) | The product specification: what VibeStack is, for whom, and how it is built |
+| [`docs/build/`](docs/build/decisions.md) | Decisions, open questions and the draft build plan |
+| [`openspec/`](openspec/README.md) | Planned work (`changes/`) and built behaviour (`specs/`) |
+| [`AGENTS.md`](AGENTS.md) | The guide every coding agent reads first |
+| `packages/create-vibestack/` | The command a person runs to get a new app |
+| `templates/default/` | The app a person receives, with its own agent files |
+| `scripts/` | Repository checks |
+
+## Getting started
+
+You need Node.js 22.20 or later and pnpm 10.
+
+```
 pnpm install
-pnpm check
+pnpm check        # lint, type-check, unit tests, guides check, OpenSpec validation, build
 ```
 
-| Path | What |
-| --- | --- |
-| `packages/create-vibestack` | The `npx create-vibestack` CLI |
-| `templates/default` | The scaffolded app and agent plugin |
-| `docs` | Product spec |
+## What is installed
+
+| Layer | Installed |
+|---|---|
+| Language and workspace | TypeScript 7.0, pnpm workspaces |
+| Tests | Vitest 5.1, for fast unit tests of pure logic only |
+| Lint and format | Biome 2.6 |
+| Specification workflow | OpenSpec 2.2, pinned, with its skills in `.agents/skills/` |
+| Continuous integration | GitHub Actions: the checks above, a secret scan and a dependency audit |
+
+Not installed yet, on purpose. Each is added by the OpenSpec change that first needs it:
+
+- Everything inside the template: Next.js, Tailwind CSS, shadcn/ui, the Supabase client.
+- The Supabase and Vercel command-line tools the provisioning steps will call.
+- A prompt library and anything else the command-line tool might want at run time.
+
+## How work is done
+
+1. Every change to a package or a template starts as an OpenSpec change that the owner has read.
+2. An agent builds the tasks in order and runs `pnpm check`.
+3. When the owner accepts the result the change is archived, which moves its requirements into `openspec/specs/`.
+
+[`AGENTS.md`](AGENTS.md) has the rules. [`openspec/README.md`](openspec/README.md) explains OpenSpec and why it is used here.

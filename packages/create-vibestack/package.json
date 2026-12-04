@@ -10,17 +10,11 @@
     "dist"
   ],
   "engines": {
-    "node": ">=22"
+    "node": ">=22.20.0"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "dev": "tsc -p tsconfig.build.json --watch",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run"
-  },
-  "devDependencies": {
-    "@types/node": "^22.20.7",
-    "typescript": "^7.0.2",
-    "vitest": "^5.1.2"
+    "typecheck": "tsc --noEmit"
   }
 }

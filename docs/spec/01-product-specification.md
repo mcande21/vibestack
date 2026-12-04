@@ -2,10 +2,10 @@
 
 | | |
 | --- | --- |
-| **Version** | 0.2.0 (draft for review) |
-| **Supersedes** | 0.1.0 draft (see git history of this file) |
+| **Version** | 0.3.0 (draft for review) |
+| **Supersedes** | 0.2.0 and 0.1.0 (see git history) |
 | **Last updated** | 2026-12-04 |
-| **Status** | Decisions marked **PROPOSED** are recommendations awaiting sign-off (§13). Nothing is built yet. |
+| **Status** | Decisions marked **PROPOSED** are recommendations awaiting the owner (§13). Nothing is built yet. |
 
 **Core stack:** Next.js (App Router) · TypeScript · Tailwind CSS · shadcn/ui · Supabase (Postgres + Auth) · Vercel
 
@@ -44,11 +44,22 @@ These are the substantive changes; each is explained where it appears.
    deployments, which lets the first "it's on the internet" moment come before sign-up (§9.2).
 6. **Official Supabase and Vercel skills are installed, not rewritten.** VibeStack's own skills
    are the thin opinionated layer on top (§7.2).
-7. **Command names are namespaced** (`/vibe-plan`, not `/plan`) to avoid colliding with agents'
-   built-in commands (§6, decision D6).
+7. **VibeStack's own skills are namespaced** (`vibe-status`, not `status`) to avoid colliding
+   with agents' built-in commands (§6, decision D6).
 8. Added: personas beyond the primary, user journeys, agent/OS support matrix, environments
    model, error catalog, security model, success metrics, testing strategy, risks, milestones
    with exit criteria.
+
+### What changed in 0.3.0
+
+1. **OpenSpec and Superpowers ship with every VibeStack app** (owner, 4 December 2026).
+   OpenSpec says what to build and records what was built; Superpowers is how the agent works
+   while building it. This replaces the lightweight plan format 0.2.0 proposed (§6.2, §7.2).
+2. **`AGENTS.md` routes the work, so the human does not invoke commands.** The user says what
+   they want in plain words; the guide tells the agent which skill to load at each step.
+   `/vibe-plan` and `/vibe-build` are gone (§6.2).
+3. Requirements carry stable IDs (`FR-SCAF-001` and so on) that OpenSpec changes cite.
+4. Decisions and open questions moved to `docs/build/` (§13).
 
 ---
 
@@ -83,7 +94,7 @@ one line into an agent and the agent drives the CLI. Every command must work wit
 | --- | --- | --- |
 | Hosted builders (Lovable, Bolt, v0, Replit, Base44) | Zero setup, instant preview | You own the repo and the cloud accounts; no platform lock-in; works in the agent you already use |
 | Agent starter kits (e.g. AI Coding Starter Kit, Vibe Coding Toolkit) | Good rules, skills, and workflows in-repo | Those leave cloud setup manual (clone, copy `.env.local.example`, paste keys). VibeStack automates provisioning and guides the human parts |
-| Spec workflows (OpenSpec) | Rigorous propose → apply → archive loop for any codebase | VibeStack's planning loop is narrower and stack-aware (schema + RLS are mandatory parts of a plan), and written for non-developers |
+| Spec workflows (OpenSpec) and working methods (Superpowers) on their own | A rigorous propose → apply → archive loop; disciplined brainstorming, planning, debugging and verification | VibeStack installs both, wires them together, adds the stack's rules (a plan must state the schema and who can read and write each table), and removes the need to know their commands |
 | Plain `create-next-app` + official skills/MCP | Canonical, maintained by the vendors | VibeStack composes these and adds onboarding, guardrails, and health checks |
 
 ---
@@ -145,12 +156,16 @@ Steps 5–8 are the only ones that need the human, and total about six clicks.
 ### 4.2 Add a feature
 
 1. User: "Let people save recipes and share them with a link."
-2. `/vibe-plan` → agent writes a plan: what the feature does, the tables, **who can read and
-   write each table**, the screens. No code yet.
-3. User approves or edits in plain English.
-4. `/vibe-build` → migration (with RLS), server actions, UI from the design system.
+2. The agent asks the few questions it needs, then writes an OpenSpec change: what the feature
+   does, the tables, **who can read and write each table**, the screens. No code yet. The user
+   typed no command; `AGENTS.md` told the agent this is how a feature starts.
+3. The agent summarises the change in a few plain sentences. The user says yes, or says what to
+   change.
+4. The agent builds the tasks in order: migration (with RLS), server actions, UI from the
+   design system.
 5. Checks run (types, lint, RLS audit, build). Failures feed the debug loop, not the user.
-6. Preview deploy → `/vibe-review` gives a three-step manual test list for the human.
+6. Preview deploy, then a three-step manual test list for the human. When they are happy the
+   change is archived, and its requirements join the record of what the app does.
 
 ### 4.3 Connect a service
 
@@ -264,60 +279,86 @@ Priorities: **P0** = required for the phase listed · **P1** = should have · **
 
 | ID | Requirement | Pri | Phase |
 | --- | --- | --- | --- |
-| F-1 | `npx create-vibestack <name>` produces a running app with one command; interactive for humans, flag-driven for agents | P0 | 1 |
-| F-2 | Prerequisite check with plain-English fixes and install links (Node version, git, git identity) | P0 | 1 |
-| F-3 | Scaffolded app builds, type-checks, and lints clean with zero edits | P0 | 1 |
-| F-4 | `vibestack setup` provisions Supabase and Vercel end-to-end, and resumes after interruption | P0 | 1 |
-| F-5 | Env vars written to `.env.local` and to Vercel (production, preview, development) with no human editing | P0 | 1 |
-| F-6 | Starter schema applied: `profiles` table tied to auth users, RLS on | P0 | 1 |
-| F-7 | Working auth out of the box: sign up, sign in, sign out, protected route | P0 | 1 |
-| F-8 | First production deploy and returned URL | P0 | 1 |
-| F-9 | Optional GitHub repo creation and Vercel Git connection, so pushes create previews | P1 | 1 |
-| F-10 | Account-less temporary deploy before sign-up (D5) | P1 | 1 |
-| F-11 | MCP servers for Supabase and Vercel registered for the detected agent(s), scoped to this project | P0 | 2 |
-| F-12 | `vibestack update` pulls newer plugin files (skills, `AGENTS.md` sections) without touching app code | P1 | 2 |
+| FR-SCAF-001 | `npx create-vibestack <name>` produces a running app with one command; interactive for humans, flag-driven for agents | P0 | 1 |
+| FR-SCAF-002 | Prerequisite check with plain-English fixes and install links (Node version, git, git identity) | P0 | 1 |
+| FR-SCAF-003 | Scaffolded app builds, type-checks, and lints clean with zero edits | P0 | 1 |
+| FR-SCAF-004 | `vibestack setup` provisions Supabase and Vercel end-to-end, and resumes after interruption | P0 | 1 |
+| FR-SCAF-005 | Env vars written to `.env.local` and to Vercel (production, preview, development) with no human editing | P0 | 1 |
+| FR-SCAF-006 | Starter schema applied: `profiles` table tied to auth users, RLS on | P0 | 1 |
+| FR-SCAF-007 | Working auth out of the box: sign up, sign in, sign out, protected route | P0 | 1 |
+| FR-SCAF-008 | First production deploy and returned URL | P0 | 1 |
+| FR-SCAF-009 | Optional GitHub repo creation and Vercel Git connection, so pushes create previews | P1 | 1 |
+| FR-SCAF-010 | Account-less temporary deploy before sign-up (D5) | P1 | 1 |
+| FR-SCAF-011 | MCP servers for Supabase and Vercel registered for the detected agent(s), scoped to this project | P0 | 2 |
+| FR-SCAF-012 | `vibestack update` pulls newer plugin files (skills, `AGENTS.md` sections) without touching app code | P1 | 2 |
 
 ### 6.2 Agent workflow
 
 | ID | Requirement | Pri | Phase |
 | --- | --- | --- | --- |
-| F-20 | `AGENTS.md` constitution: architecture rules, safety rules, where things go, when to stop and ask | P0 | 1 |
-| F-21 | `/vibe-status`: renders `doctor` as a checklist with the single next step | P0 | 1 |
-| F-22 | `/vibe-plan`: turns a request into a written plan — behavior, data model, access rules per table, screens — and stops for approval | P0 | 2 |
-| F-23 | `/vibe-build`: implements an approved plan only; refuses if none exists for the feature | P0 | 2 |
-| F-24 | Plans are saved in the repo (`specs/`) so later sessions and other agents can read them | P0 | 2 |
-| F-25 | Debug loop: on a failed build, deploy, or query, the agent fetches logs itself (CLI or MCP) and proposes a fix; it asks the human only after two failed attempts, with a summary rather than a trace | P0 | 2 |
-| F-26 | RLS audit runs as part of `/vibe-build` and in CI; a table without RLS fails the check | P0 | 2 |
-| F-27 | `/vibe-review`: after a preview deploy, a three-step manual test list specific to the feature, for phone and desktop | P1 | 2 |
-| F-28 | `/vibe-launch`: pre-production checklist (separate production database, auth email settings, custom domain, plan limits) | P1 | 3 |
+| FR-FLOW-001 | `AGENTS.md` constitution: architecture rules, safety rules, where things go, when to stop and ask | P0 | 1 |
+| FR-FLOW-002 | `vibe-status`: renders `doctor` as a checklist with the single next step | P0 | 1 |
+| FR-FLOW-003 | A request for new behaviour becomes an OpenSpec change (behaviour, data model, access rules per table, screens) before any code, and the agent stops for a plain-English yes | P0 | 1 |
+| FR-FLOW-004 | The agent builds only from an approved change, task by task, and archives it when the user accepts the result | P0 | 1 |
+| FR-FLOW-005 | OpenSpec is installed and initialised in the generated app, pinned, with its skills in `.agents/skills/` and a `config.yaml` carrying the stack's rules | P0 | 1 |
+| FR-FLOW-010 | `AGENTS.md` routes every kind of request to the right OpenSpec and Superpowers skills, so the user never needs to type a command to get the right process | P0 | 1 |
+| FR-FLOW-011 | Superpowers is installed for the user's agent during setup (a human step where the agent's plugin system needs one), and the app still works by `AGENTS.md` alone when it is absent | P0 | 1 |
+| FR-FLOW-012 | A small fix takes a short path: no proposal ceremony, but still recorded | P1 | 1 |
+| FR-FLOW-006 | Debug loop: on a failed build, deploy, or query, the agent fetches logs itself (CLI or MCP) and proposes a fix; it asks the human only after two failed attempts, with a summary rather than a trace | P0 | 2 |
+| FR-FLOW-007 | RLS audit runs before a change is called done and in CI; a table without RLS fails the check | P0 | 2 |
+| FR-FLOW-008 | After a preview deploy, a three-step manual test list specific to the change, for phone and desktop | P1 | 2 |
+| FR-FLOW-009 | `vibe-launch`: pre-production checklist (separate production database, auth email settings, custom domain, plan limits) | P1 | 3 |
 
-**Plan format (F-22).** One markdown file per feature: *What it does* (user-visible behavior) ·
-*Data* (tables and columns in plain words, then SQL) · *Who can see and change what* (one
-sentence per table per role, then the policies) · *Screens* · *Out of scope*. The access section
-is mandatory; a plan without it is invalid. We deliberately do not adopt OpenSpec's full
-proposal/design/tasks/archive structure in v1: it is built for developers and adds ceremony the
-primary persona will not read. Compatibility with it stays open (D8).
+**How the two tools fit together.** OpenSpec owns the documents: the proposal, the
+requirements with their scenarios, the design, the task list, and the archive. Superpowers owns
+the conduct: brainstorming before deciding, planning before building, systematic debugging,
+verifying before claiming something is done. Where they overlap, the generated `AGENTS.md`
+settles it: the plan lives in the change folder, not in a separate plans folder, and testing
+follows the app's own testing rule rather than a failing test before every line.
+
+**How the routing works (FR-FLOW-010).** The generated `AGENTS.md` has a short table: for each
+kind of request, the skills to load, in order. Superpowers' `using-superpowers` skill already
+makes an agent check for a relevant skill before it acts; the table tells it which ones apply
+in this project and where OpenSpec comes in.
+
+| The user says something like | The agent does |
+| --- | --- |
+| "I want to add…", "Can it also…" | Brainstorm with the user, then propose an OpenSpec change; wait for yes; build; verify; archive |
+| "It's broken", "I get an error" | Systematic debugging; a fix takes the short path |
+| "Change the colour", "Fix this typo" | The short path |
+| "Is it set up?", "What's next?" | `vibe-status` |
+| "Add payments", "Send emails" | `vibe-connect`, inside an OpenSpec change |
+| Anything that needs an account, a key or a click | `vibe-concierge` |
+
+**What VibeStack adds to OpenSpec.** A `config.yaml` whose rules make every proposal state, in
+plain words first, who can see and change each piece of data, and make every task list end with
+the checks. A proposal without the access section does not validate. Approval is asked for in a
+short plain summary; the user is never required to read the change folder.
+
+**Without Superpowers.** It is a plugin installed per agent and per person, so a teammate or a
+cloud agent may not have it. `AGENTS.md` therefore states each step directly and names the
+Superpowers skill as the better way to do it "if your session has it".
 
 ### 6.3 Concierge
 
 | ID | Requirement | Pri | Phase |
 | --- | --- | --- | --- |
-| F-40 | **Account concierge.** Detects missing Supabase/Vercel auth, gives the sign-up deep link, recommends GitHub sign-in, runs the login flow when the user says ready, verifies with `whoami` | P0 | 1 |
-| F-41 | **Secret capture.** `vibestack secret set <NAME>` prompts with hidden input, validates the format, writes `.env.local`, syncs to Vercel, prints only a masked confirmation | P0 | 1 |
-| F-42 | **Chat-paste fallback.** If the user pastes a key into chat anyway, or cannot use a terminal, the agent stores it via `vibestack secret set <NAME> --stdin`, never repeats it, and tells the user once that the key is now in their chat history and how to rotate it | P0 | 1 |
-| F-43 | **Service connect** (`/vibe-connect <service>`): scaffold integration → deep link to the exact key page → capture → verify with a harmless call | P0 | 3 |
-| F-44 | **Limit guardrails.** Recognize known limit and billing errors and translate them into a link plus steps (catalog in §10) | P0 | 1 |
-| F-45 | **Paused-project recovery.** Detect a paused Supabase project at session start and guide the restore | P0 | 1 |
-| F-46 | Every concierge message follows the voice rules in §6.4 | P0 | 1 |
+| FR-CONC-001 | **Account concierge.** Detects missing Supabase/Vercel auth, gives the sign-up deep link, recommends GitHub sign-in, runs the login flow when the user says ready, verifies with `whoami` | P0 | 1 |
+| FR-CONC-002 | **Secret capture.** `vibestack secret set <NAME>` prompts with hidden input, validates the format, writes `.env.local`, syncs to Vercel, prints only a masked confirmation | P0 | 1 |
+| FR-CONC-003 | **Chat-paste fallback.** If the user pastes a key into chat anyway, or cannot use a terminal, the agent stores it via `vibestack secret set <NAME> --stdin`, never repeats it, and tells the user once that the key is now in their chat history and how to rotate it | P0 | 1 |
+| FR-CONC-004 | **Service connect** (`vibe-connect`): scaffold integration → deep link to the exact key page → capture → verify with a harmless call | P0 | 3 |
+| FR-CONC-005 | **Limit guardrails.** Recognize known limit and billing errors and translate them into a link plus steps (catalog in §10) | P0 | 1 |
+| FR-CONC-006 | **Paused-project recovery.** Detect a paused Supabase project at session start and guide the restore | P0 | 1 |
+| FR-CONC-007 | Every concierge message follows the voice rules in §6.4 | P0 | 1 |
 
-**Why paste-in-chat is not the default (F-41 vs. the 0.1.0 draft).** A key typed into chat is
+**Why paste-in-chat is not the default (FR-CONC-002 vs. the 0.1.0 draft).** A key typed into chat is
 sent to the model provider, stored in the conversation transcript, and may be logged by the
 agent harness. "Don't echo it back" does not undo that. A hidden terminal prompt keeps the
 secret off that path entirely, and costs the user one extra step: the agent says "run this,
 then paste your key where it asks." Chat paste remains because some users will do it regardless
 and some agent surfaces have no terminal the user can type into. This is decision D2.
 
-Key format validation (F-41) catches the commonest mistake cheaply: pasting the wrong key.
+Key format validation (FR-CONC-002) catches the commonest mistake cheaply: pasting the wrong key.
 `sk_live_…` when a test key was asked for, a publishable key where a secret belongs, or a legacy
 `eyJ…` Supabase JWT, each get a specific message.
 
@@ -342,9 +383,9 @@ my-app/
 ├── AGENTS.md                      # Constitution: read by Codex, Cursor, and others
 ├── CLAUDE.md                      # One line: @AGENTS.md
 ├── .agents/skills/                # VibeStack skills (cross-agent location)
+│   ├── openspec*/                 # OpenSpec's skills, written by `openspec init`
 │   ├── vibe-concierge/SKILL.md    # Accounts, secrets, limits, recovery
-│   ├── vibe-plan/SKILL.md         # Plan-first: behavior, schema, access rules
-│   ├── vibe-build/SKILL.md        # Implement an approved plan; run checks
+│   ├── vibe-status/SKILL.md       # Render `doctor` as a checklist with one next step
 │   ├── vibe-data/SKILL.md         # House rules for migrations, queries, RLS
 │   ├── vibe-ui/SKILL.md           # Design-system rules
 │   ├── vibe-ship/SKILL.md         # Deploy, preview, review checklist, debug loop
@@ -355,7 +396,10 @@ my-app/
 ├── .mcp.json                      # Claude Code MCP servers (project scope)
 ├── .cursor/mcp.json               # Cursor MCP servers
 ├── .vibestack/project.json        # Non-secret project identity
-├── specs/                         # Approved feature plans
+├── openspec/
+│   ├── config.yaml                # The stack's rules for every proposal and task list
+│   ├── changes/                   # Planned work, one folder per change
+│   └── specs/                     # What the app does today, updated on archive
 ├── supabase/
 │   ├── config.toml
 │   └── migrations/                # SQL migrations, the only way schema changes
@@ -393,6 +437,16 @@ plan/build loop, and the concierge. `vibe-data` says "migrations only, RLS alway
 
 Both vendors also ship bundled agent plugins (skills + MCP in one install). Whether to use
 those instead of assembling the parts is part of D4.
+
+### 7.2a The workflow layer
+
+| Tool | Where it lives | How it gets there | Pinned |
+| --- | --- | --- | --- |
+| OpenSpec | In the repo: `openspec/`, its skills in `.agents/skills/`, the CLI as a devDependency | Scaffolded | Yes, in `package.json` |
+| Superpowers | In the user's agent, as a plugin | Installed during setup, per agent (each agent has its own plugin command) | By the agent's marketplace |
+
+Because Superpowers lives outside the repo, `doctor` reports whether the current agent has it
+and the concierge offers the install. Nothing in the app fails without it.
 
 ### 7.3 Architecture rules (enforced)
 
@@ -484,7 +538,7 @@ A beginner's instinct is one database. Professional practice is separate develop
 production. Local Supabase needs Docker, which is out of scope.
 
 **PROPOSED for v1:** one cloud Supabase project, used by local dev, previews, and production,
-with the project explicitly labeled "pre-launch" in `doctor`. `/vibe-launch` (Phase 3) creates a
+with the project explicitly labeled "pre-launch" in `doctor`. `vibe-launch` (Phase 3) creates a
 second project for production and repoints Vercel's production env at it. The free plan allows
 two projects, so this fits without paying. Supabase branching is the eventual better answer but
 is a paid feature.
@@ -567,9 +621,9 @@ it can be updated without changing skills.
 | Env var missing on Vercel but present locally (or the reverse) | `doctor` wiring check | Offer one-command sync |
 | Wrong kind of key pasted | Format validation | Say which key was expected and where it sits on the page |
 | Auth redirect goes to `localhost` in production | `doctor` checks Auth URL config | Fix automatically; explain in one sentence |
-| Table without RLS | RLS audit | Block the build step; propose policies via `/vibe-plan` |
+| Table without RLS | RLS audit | Block the build step; propose policies in the change |
 | Port in use, stale `node_modules`, Node too old | Prerequisite and dev-server checks | Specific fix, never a raw trace |
-| Hosting plan limits or terms relevant to launch | `/vibe-launch` | Plain-English summary with links to the current pricing pages |
+| Hosting plan limits or terms relevant to launch | `vibe-launch` | Plain-English summary with links to the current pricing pages |
 
 Limits and prices change. The catalog stores the link and the detection pattern, and quotes
 numbers only where the source page is cited in §15.
@@ -611,7 +665,7 @@ Instructions are advisory; models sometimes ignore them. Defense in depth:
 
 | Threat | Mitigation |
 | --- | --- |
-| Secret leaks into chat transcript | Terminal-first capture (F-41); rotation guidance on fallback (F-42) |
+| Secret leaks into chat transcript | Terminal-first capture (FR-CONC-002); rotation guidance on fallback (FR-CONC-003) |
 | Secret committed to git | Gitignore, pre-commit scan, `doctor` |
 | Prompt injection via database content or web pages read over MCP | Project scoping, per-call approval left on, read-only for production, no account-level tools |
 | Agent "fixes" a permission error by weakening RLS | RLS audit fails the build; `AGENTS.md` rule; plan must state access rules up front |
@@ -674,24 +728,15 @@ running it against real agents and grading the transcript and the resulting repo
 
 ---
 
-## 13. Decisions needed
+## 13. Decisions and open questions
 
-Each has a recommendation; the spec above is written as if it is accepted.
+Decisions are recorded in [`docs/build/decisions.md`](../build/decisions.md), with who made
+each one and why. Questions still waiting on the owner are in
+[`docs/build/open-questions.md`](../build/open-questions.md), each with the default the build
+uses until it is answered. Where either file disagrees with this document, the file wins until
+this document is revised.
 
-| # | Decision | Recommendation | Main alternative |
-| --- | --- | --- | --- |
-| D1 | How to provision Supabase | Direct CLI path for v1; spike the Marketplace path | Marketplace by default (one account, but ties Supabase to Vercel) |
-| D2 | How secrets are captured | Hidden terminal prompt first; chat paste as a disclosed fallback | Chat paste as primary, as in 0.1.0 (smoother, but the key lands in the transcript) |
-| D3 | Data access layer | Server Actions + `supabase-js` + generated types; no ORM, no tRPC | Drizzle or tRPC (more familiar to developers; weakens RLS as the safety net) |
-| D4 | Vendor skills and MCP | Install pinned vendor skills and configure MCP ourselves | Install the vendors' bundled plugins (less control over scoping and versions) |
-| D5 | Account-less first deploy | Include as P1 after the core flow works | Skip; go straight to accounts |
-| D6 | Command naming | `vibe-` prefix on all skills and commands | Bare names like `/plan`, `/status`, `/review` (shorter; collide with built-ins in some agents) |
-| D7 | Environments | One pre-launch project; split at `/vibe-launch` | Two projects from day one (safer; uses both free slots immediately) |
-| D8 | Planning format | Own lightweight plan file | Adopt OpenSpec (rigorous, maintained elsewhere; heavier for non-developers) |
-| D9 | Runtime CLI package name | Scoped package exposing a `vibestack` binary | Fold everything into `create-vibestack` |
-| D10 | Telemetry | Opt-in, anonymous, step-level | None (no completion data) |
-| D11 | License and business model | Not yet discussed | — |
-| D12 | Package manager in generated apps | npm (already present with Node; one less install) | pnpm (faster; one more prerequisite) |
+The codes D1 to D12 used above are the question numbers in those files.
 
 ---
 
@@ -700,7 +745,8 @@ Each has a recommendation; the spec above is written as if it is accepted.
 ### Phase 1 — MVP: zero to deployed
 
 **Scope:** `create-vibestack` · template with auth and starter schema · `vibestack setup`,
-`doctor`, `secret set`, `env sync` · `AGENTS.md` · `vibe-concierge` skill and `/vibe-status` ·
+`doctor`, `secret set`, `env sync` · `AGENTS.md` with the routing table · OpenSpec initialised
+and Superpowers installed · `vibe-concierge` and `vibe-status` skills ·
 error catalog v1 · Claude Code as the reference agent, Codex and Cursor working via `AGENTS.md`.
 
 **Exit criteria:**
@@ -712,24 +758,25 @@ error catalog v1 · Claude Code as the reference agent, Codex and Cursor working
 
 ### Phase 2 — Plan, build, and self-heal
 
-**Scope:** MCP auto-wiring · `/vibe-plan` and `/vibe-build` · RLS audit · debug loop ·
-`/vibe-review` · `vibestack update` · full skill support in Codex and Cursor.
+**Scope:** MCP auto-wiring · RLS audit · debug loop · the review checklist ·
+`vibestack update` · full skill support in Codex and Cursor.
 
 **Exit criteria:**
 
-- Ten reference feature prompts each produce: an approved plan, a migration with RLS, passing
-  checks, and a preview URL, on all three agents.
+- Ten reference feature prompts each produce: an approved OpenSpec change, a migration with
+  RLS, passing checks, a preview URL and an archived change, on all three agents, with no
+  command typed by the user.
 - Injected build and database faults are resolved without human help in over 80% of runs.
 
 ### Phase 3 — Connect and launch
 
-**Scope:** `/vibe-connect` for Stripe, Resend, an upload provider, and an AI provider, including
-webhook setup · `/vibe-launch` with the production split and custom domain.
+**Scope:** `vibe-connect` for Stripe, Resend, an upload provider, and an AI provider, including
+webhook setup · `vibe-launch` with the production split and custom domain.
 
 **Exit criteria:**
 
 - Each service goes from request to a verified working call with at most three human actions.
-- `/vibe-launch` produces a separate production database with data-safe migration steps.
+- `vibe-launch` produces a separate production database with data-safe migration steps.
 
 ### Later
 
@@ -757,6 +804,8 @@ Facts about vendor behavior were checked against these pages on 2026-12-04. Anyt
 | Account-less deploys | <https://vercel.com/docs/deployments/deploy-without-logging-in> |
 | Vercel MCP | <https://vercel.com/docs/agent-resources/vercel-mcp> |
 | Vercel skills | <https://vercel.com/docs/agent-resources/skills> |
+| OpenSpec layout, workflow and skills | <https://github.com/Fission-AI/OpenSpec> · `openspec init` 2.2.0, run in this repository |
+| Superpowers install per agent; what `using-superpowers` does | <https://github.com/obra/superpowers> |
 | Comparable projects | <https://github.com/alexpeclub/ai-coding-starter-kit> · <https://github.com/soumatheusgomes/vibe-coding-toolkit> · <https://github.com/Fission-AI/OpenSpec> |
 
 Referenced but not reviewed for this version: Makerkit's agent docs, and the hosted builders

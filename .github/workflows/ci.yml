@@ -1,19 +1,106 @@
 name: CI
 
 on:
+  pull_request:
   push:
     branches: [main]
-  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  OPENSPEC_TELEMETRY: "0"
+
+# Every action is pinned to a full commit, so a moved tag cannot change what runs.
+# The tag each commit belongs to is in the comment beside it.
 
 jobs:
   check:
+    name: Lint, types, unit tests, guides, specs, build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
+      # Fails when pnpm-lock.yaml does not match the package.json files.
       - run: pnpm install --frozen-lockfile
-      - run: pnpm check
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm guides:check
+      - run: pnpm spec:validate
+      - run: pnpm build
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      # gitleaks (MIT licence), pinned by version and by the SHA-256 of the release archive.
+      # To update: take both values from the release's gitleaks_<version>_checksums.txt.
+      GITLEAKS_VERSION: "8.30.1"
+      GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+      - name: Install gitleaks
+        run: |
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfL -o "$RUNNER_TEMP/$archive" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${archive}"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/$archive" | sha256sum --check --strict
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP" gitleaks
+      # A run answers for its own event. On a pull request: the commits it adds, from its base to
+      # its head. On a push to main: main's own history. Other branches are never scanned.
+      # The scan's configuration (.gitleaks.toml, .gitleaksignore) is read from the base commit on a
+      # pull request, never from the pull request itself. gitleaks also reads ./.gitleaksignore
+      # from the checked-out tree whatever --gitleaks-ignore-path says, so that copy is deleted
+      # first; a history scan does not need the working tree. With no .gitleaks.toml at the base,
+      # gitleaks' default rules apply. Inline `gitleaks:allow` comments are ignored. Together these
+      # mean a pull request cannot switch its own scan off short of editing this file, which
+      # review and the required checks on main guard.
+      # --redact keeps matched values out of the output: a finding shows its file, line and rule.
+      - name: Scan for secrets
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            range="${BASE_SHA}..${HEAD_SHA}"
+            config_ref="$BASE_SHA"
+          else
+            range="HEAD"
+            config_ref="HEAD"
+          fi
+          config="$RUNNER_TEMP/gitleaks.toml"
+          ignore="$RUNNER_TEMP/gitleaksignore"
+          if ! git show "${config_ref}:.gitleaks.toml" > "$config" 2>/dev/null; then
+            printf '[extend]\nuseDefault = true\n' > "$config"
+          fi
+          git show "${config_ref}:.gitleaksignore" > "$ignore" 2>/dev/null || : > "$ignore"
+          rm -f .gitleaksignore
+          "$RUNNER_TEMP/gitleaks" git --redact --no-banner --exit-code 1 --verbose \
+            --config "$config" --gitleaks-ignore-path "$ignore" --ignore-gitleaks-allow \
+            --log-opts="$range" .
+
+  dependencies:
+    name: Dependency scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version-file: .nvmrc
+      # Lists every advisory with its package, version and link; fails on high and critical.
+      - run: pnpm audit --prod --audit-level=high
