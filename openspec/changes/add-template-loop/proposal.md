@@ -1,6 +1,6 @@
 # Proposal: A fast loop for the template, in place
 
-Tracked in: issue to be created
+Tracked in: [mcande21/vibestack#43](https://github.com/mcande21/vibestack/issues/43)
 
 ## Why
 
@@ -51,6 +51,6 @@ Requirements covered: none; this builds the product specification's section 12.2
 ## Needs
 
 - Needs: `add-test-harness`, `add-auth-and-starter-schema`.
-- Unblocks: nothing.
+- Unblocks: Nothing.
 
 `docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

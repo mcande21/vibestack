@@ -63,6 +63,6 @@ Findings of 4 December 2026 to design to. `docs/research/wave-0-findings.md` has
 ## Needs
 
 - Needs: `add-template-app`, `spike-supabase-automation`.
-- Unblocks: `add-app-shell`, `add-setup-supabase`.
+- Unblocks: `add-template-loop`, `add-app-shell`, `add-setup-supabase`.
 
 `docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

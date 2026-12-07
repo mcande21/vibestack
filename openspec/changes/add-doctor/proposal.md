@@ -60,6 +60,6 @@ Findings of 4 December 2026 to design to. `docs/research/wave-0-findings.md` has
 ## Needs
 
 - Needs: `add-runtime-cli`.
-- Unblocks: `add-secret-capture`, `add-agent-hooks`, `add-setup-flow`, `add-concierge`.
+- Unblocks: `add-skill-checks`, `add-secret-capture`, `add-agent-hooks`, `add-setup-flow`, `add-concierge`.
 
 `docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

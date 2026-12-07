@@ -1,6 +1,6 @@
 # Proposal: The command loop on Windows and macOS, and a check against the real tools
 
-Tracked in: issue to be created
+Tracked in: [mcande21/vibestack#45](https://github.com/mcande21/vibestack/issues/45)
 
 ## Why
 
@@ -50,6 +50,6 @@ Requirements covered: none; this builds the product specification's section 12.2
 ## Needs
 
 - Needs: `add-test-harness`.
-- Unblocks: nothing.
+- Unblocks: Nothing.
 
 `docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

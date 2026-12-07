@@ -31,4 +31,4 @@ The owner ruled on the first wave of research (`docs/build/decisions.md`). Build
 ## 4. Finish
 
 - [x] 4.1 Update `templates/AGENTS.md` (layout), and run `pnpm guides:check`.
-- [ ] 4.2 Run `OPENSPEC_TELEMETRY=0 pnpm check` and report what ran and what happened.
+- [x] 4.2 Run `OPENSPEC_TELEMETRY=0 pnpm check` and report what ran and what happened.

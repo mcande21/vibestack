@@ -64,6 +64,6 @@ Findings of 4 December 2026 to design to. `docs/research/wave-0-findings.md` has
 ## Needs
 
 - Needs: `add-doctor`, `spike-cloud-agents`.
-- Unblocks: `add-setup-github`, `add-setup-supabase`, `add-service-connections`, `add-error-catalogue`.
+- Unblocks: `add-test-sandbox`, `add-setup-github`, `add-setup-supabase`, `add-service-connections`, `add-error-catalogue`.
 
 `docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

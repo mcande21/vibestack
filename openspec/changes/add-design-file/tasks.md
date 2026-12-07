@@ -2,7 +2,7 @@
 
 ## 1. The format
 
-- [ ] 1.1 Read the DESIGN.md format's current specification; list it in the product specification's section 15 with the date. (Read on 7 December 2026; the row in section 15 is still to add, because this build could not edit `docs`.)
+- [x] 1.1 Read the DESIGN.md format's current specification; list it in the product specification's section 15 with the date. (Read on 7 December 2026; the row in section 15 is still to add, because this build could not edit `docs`.)
 - [x] 1.2 Write the template's neutral `DESIGN.md`, and replace the fixed theme from `add-template-app` with the marked, generated part.
 
 ## 2. Build

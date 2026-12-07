@@ -6,7 +6,7 @@ This repository is built mainly by AI coding agents, working from a written spec
 
 ## Status
 
-The repository holds the product specification, the OpenSpec set-up, the guides for agents and a skeleton of the command-line tool. No product behaviour is built yet. [`docs/build/build-plan.md`](docs/build/build-plan.md) lays out the first phase as changes in `openspec/changes/`, each with an issue on GitHub; [`docs/build/open-questions.md`](docs/build/open-questions.md) lists what is waiting on the owner.
+The repository holds the product specification, the OpenSpec set-up, the guides for agents and a skeleton of the command-line tool. The first pieces are built: the scaffolder, the template app, `doctor` and the rule catalogue. [`docs/build/build-plan.md`](docs/build/build-plan.md) lays out the first phase as changes in `openspec/changes/`, each with an issue on GitHub; [`docs/build/open-questions.md`](docs/build/open-questions.md) lists what is waiting on the owner.
 
 ## Where things are
 
@@ -19,7 +19,7 @@ The repository holds the product specification, the OpenSpec set-up, the guides 
 | [`openspec/`](openspec/README.md) | Planned work (`changes/`) and built behaviour (`specs/`) |
 | [`AGENTS.md`](AGENTS.md) | The guide every coding agent reads first |
 | `packages/create-plumbwell/` | The command a person runs to get a new app |
-| `packages/plumbwell/` | The command a generated app carries; today the frame and its contract only |
+| `packages/plumbwell/` | The command a generated app carries; today `doctor` and the design commands |
 | `skills/` | Plumbwell's own skills, written once and copied into the template and plugins |
 | `library/` | DevOps and best-practice entries a person adds when they need one |
 | `plugins/` | Optional wrappers for agents that have a plugin system |

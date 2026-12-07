@@ -62,6 +62,6 @@ Requirements covered: none. Source: Spec 12.1, 12.2; owner's request, 4 December
 ## Needs
 
 - Needs: Nothing.
-- Unblocks: `research-test-architecture`.
+- Unblocks: `research-test-architecture`, `add-agent-runs`.
 
 `docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

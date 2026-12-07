@@ -54,6 +54,6 @@ Requirements covered: FR-CONC-001, FR-CONC-007. Phase: 1.
 ## Needs
 
 - Needs: `add-doctor`.
-- Unblocks: `add-error-catalogue`, `add-library-foundation`.
+- Unblocks: `add-agent-runs`, `add-error-catalogue`, `add-library-foundation`.
 
 `docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

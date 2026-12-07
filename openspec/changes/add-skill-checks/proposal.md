@@ -1,6 +1,6 @@
 # Proposal: Check every skill's file before every commit
 
-Tracked in: issue to be created
+Tracked in: [mcande21/vibestack#44](https://github.com/mcande21/vibestack/issues/44)
 
 ## Why
 
@@ -48,6 +48,6 @@ Requirements covered: none; this builds the product specification's section 12.2
 ## Needs
 
 - Needs: `add-test-harness`, `add-doctor`, `add-agent-guides-to-template`.
-- Unblocks: nothing.
+- Unblocks: Nothing.
 
 `docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

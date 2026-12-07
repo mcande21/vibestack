@@ -61,6 +61,6 @@ Findings of 4 December 2026 to design to. `docs/research/wave-0-findings.md` has
 ## Needs
 
 - Needs: `add-template-app`.
-- Unblocks: `add-workflow-layer`, `add-conventions-build`, `add-ship-and-undo`.
+- Unblocks: `add-skill-checks`, `add-agent-runs`, `add-workflow-layer`, `add-conventions-build`, `add-ship-and-undo`.
 
 `docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

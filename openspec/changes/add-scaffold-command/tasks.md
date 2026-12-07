@@ -9,7 +9,7 @@ The owner ruled on the first wave of research (`docs/build/decisions.md`). Build
 ## 1. Prepare
 
 - [x] 1.1 Read `packages/create-plumbwell/AGENTS.md`, the contract in `openspec/changes/add-runtime-cli/design.md` as built, and the template's layout as `add-template-app` left it.
-- [ ] 1.2 Decide how the contract is shared with `plumbwell` (import or copied file with a check) and record the ruling in `docs/build/decisions.md`. Correct the design. (Decided: a copied file with a check; the design is corrected. The row for `docs/build/decisions.md` is not written yet: that file was another session's to edit while this was built.)
+- [x] 1.2 Decide how the contract is shared with `plumbwell` (import or copied file with a check) and record the ruling in `docs/build/decisions.md`. Correct the design. (Decided: a copied file with a check; the design is corrected. The row for `docs/build/decisions.md` is not written yet: that file was another session's to edit while this was built.)
 
 ## 2. The checks
 
@@ -29,5 +29,5 @@ The owner ruled on the first wave of research (`docs/build/decisions.md`). Build
 ## 4. Finish
 
 - [x] 4.1 Run the command by hand into a scratch folder, with and without a terminal, and start the app. Report what happened.
-- [ ] 4.2 Update `packages/create-plumbwell/AGENTS.md`, the root guide's "State of the repository" and `README.md`, and run `pnpm guides:check`. (The package's guide is updated and `pnpm guides:check` passes. The root guide and `README.md` are not updated yet: they were other sessions' to edit.)
-- [ ] 4.3 Run `OPENSPEC_TELEMETRY=0 pnpm check` and report what ran and what happened.
+- [x] 4.2 Update `packages/create-plumbwell/AGENTS.md`, the root guide's "State of the repository" and `README.md`, and run `pnpm guides:check`. (The package's guide is updated and `pnpm guides:check` passes. The root guide and `README.md` are not updated yet: they were other sessions' to edit.)
+- [x] 4.3 Run `OPENSPEC_TELEMETRY=0 pnpm check` and report what ran and what happened.

@@ -1,6 +1,6 @@
 # Proposal: A sandbox of real accounts for trying set-up
 
-Tracked in: issue to be created
+Tracked in: [mcande21/vibestack#46](https://github.com/mcande21/vibestack/issues/46)
 
 ## Why
 
@@ -55,6 +55,6 @@ Design waits on: the owner's sandbox accounts and the trials in `docs/research/t
 ## Needs
 
 - Needs: `add-test-harness`, `add-setup-flow`.
-- Unblocks: nothing.
+- Unblocks: Nothing.
 
 `docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

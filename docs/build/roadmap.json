@@ -208,7 +208,8 @@
       "requirements": [],
       "capabilities": ["template-loop"],
       "needs": ["add-test-harness", "add-auth-and-starter-schema"],
-      "touches": ["scripts", "templates"]
+      "touches": ["scripts", "templates"],
+      "issue": 43
     },
     {
       "name": "add-skill-checks",
@@ -220,7 +221,8 @@
       "requirements": [],
       "capabilities": ["skill-checks"],
       "needs": ["add-test-harness", "add-doctor", "add-agent-guides-to-template"],
-      "touches": ["scripts", "skills"]
+      "touches": ["scripts", "skills"],
+      "issue": 44
     },
     {
       "name": "add-test-systems",
@@ -232,7 +234,8 @@
       "requirements": [],
       "capabilities": ["test-systems"],
       "needs": ["add-test-harness"],
-      "touches": ["scripts"]
+      "touches": ["scripts"],
+      "issue": 45
     },
     {
       "name": "add-test-sandbox",
@@ -244,7 +247,8 @@
       "requirements": [],
       "capabilities": ["test-sandbox"],
       "needs": ["add-test-harness", "add-setup-flow"],
-      "touches": ["scripts"]
+      "touches": ["scripts"],
+      "issue": 46
     },
     {
       "name": "add-agent-runs",
@@ -261,7 +265,8 @@
         "add-agent-guides-to-template",
         "add-concierge"
       ],
-      "touches": ["scripts", "skills"]
+      "touches": ["scripts", "skills"],
+      "issue": 47
     },
     {
       "name": "add-scaffold-command",

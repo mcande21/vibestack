@@ -1,6 +1,6 @@
 # Proposal: Run an agent on what we ship, and score what it did
 
-Tracked in: issue to be created
+Tracked in: [mcande21/vibestack#47](https://github.com/mcande21/vibestack/issues/47)
 
 ## Why
 
@@ -57,6 +57,6 @@ Design waits on: the first trial in `docs/research/testing-agent-runs.md`, secti
 ## Needs
 
 - Needs: `add-test-harness`, `research-test-agent-runs`, `add-agent-guides-to-template`, `add-concierge`.
-- Unblocks: nothing.
+- Unblocks: Nothing.
 
 `docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.

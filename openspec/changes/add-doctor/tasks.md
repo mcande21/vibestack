@@ -34,4 +34,4 @@ The owner ruled on the first wave of research (`docs/build/decisions.md`). Build
 ## 5. Finish
 
 - [x] 5.1 Update `packages/plumbwell/AGENTS.md` and `skills/AGENTS.md`, and run `pnpm guides:check`.
-- [ ] 5.2 Run `OPENSPEC_TELEMETRY=0 pnpm check` and report what ran and what happened.
+- [x] 5.2 Run `OPENSPEC_TELEMETRY=0 pnpm check` and report what ran and what happened.
