@@ -67,8 +67,7 @@ components:
 
 ## Overview
 
-This file is the one place that says how My App looks. Nobody has yet said who the app is for; when that is known, say it here.
-Plain and quiet, so that the content is what a person notices.
+This file is the one place that says how My App looks. Nobody has yet said who the app is for; when that is known, say it here. Plain and quiet, so that the content is what a person notices.
 
 The tokens at the top of this file are the source of the app's theme. After changing one, run `npx plumbwell design build`: it writes the theme into the marked part of `src/app/globals.css`, for light and for dark. That part is never edited by hand. To choose the look again from a few plain answers, run `npx plumbwell design init --help`.
 

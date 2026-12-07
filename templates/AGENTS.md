@@ -2,7 +2,7 @@
 
 ## What this directory is for
 
-The app a person receives. `create-plumbwell` copies `templates/default` into a new folder, so every file under it is a product file: it is read by the person's agent and run on the person's machine, not here. Today it holds the bare app: a landing page, the primitives, a neutral theme and the checked settings. It also holds the guide the person's agent reads. Sign-in, the database code, `DESIGN.md` and the app shell come with later changes.
+The app a person receives. `create-plumbwell` copies `templates/default` into a new folder, so every file under it is a product file: it is read by the person's agent and run on the person's machine, not here. Today it holds the bare app: a landing page, the primitives, `DESIGN.md` with a neutral look, the theme generated from it and the checked settings. It also holds the guide the person's agent reads. Sign-in, the database code and the app shell come with later changes.
 
 ## Layout
 
@@ -10,7 +10,9 @@ The app a person receives. `create-plumbwell` copies `templates/default` into a 
 - `templates/default/AGENTS.md`: the guide the person's agent reads first, under 200 lines, with `templates/default/CLAUDE.md` beside it, one line that imports it. Its six sections and the comment marks around each (`<!-- plumbwell:<name>:start -->`, `<!-- plumbwell:<name>:end -->`) are a contract other changes rely on: a later change adds lines inside a section, not a new section. The last heading and what follows it belong to the person. It names skills, commands and paths that later changes add.
 - `templates/default/next.config.ts`: sets `agentRules: false` and `experimental.agentUpgrade: false`, so that `next dev` writes nothing into that guide. Keep both.
 - `templates/default/package.json`: exact versions, and the scripts `dev`, `build`, `start`, `typecheck`, `lint` and `test`. Later changes add scripts; none renames these.
-- `templates/default/src/app/`: routes and layouts. `templates/default/src/app/globals.css` holds the theme tokens, light and dark.
+- `templates/default/src/app/`: routes and layouts. `templates/default/src/app/layout.tsx` loads the fonts, each under the variable `--font-` and its name in lower case with hyphens.
+- `templates/default/DESIGN.md`: the app's look, in Google's DESIGN.md format. It is what `plumbwell design init` writes with no answers.
+- `templates/default/src/app/globals.css`: the stylesheet. The part between the two `plumbwell:theme` comments is the theme, light and dark, generated from `DESIGN.md`; the rest maps it to Tailwind's names.
 - `templates/default/src/components/ui/`: the fifteen shadcn/ui primitives. `templates/default/components.json` is the shadcn command's settings.
 - `templates/default/src/components/`: shared parts built from the primitives.
 - `templates/default/src/lib/env.ts`: the settings, checked; the only module that reads them. `templates/default/.env.example` lists their names.
@@ -38,6 +40,7 @@ The app a person receives. `create-plumbwell` copies `templates/default` into a 
 - **The guides check skips a template's contents.** `pnpm guides:check` does not treat an `AGENTS.md` inside a template as a guide to this repository.
 - **The template is checked by its own tools, not this repository's.** Biome and `pnpm check` skip `templates/default`; its own ESLint, TypeScript and Vitest check it, on a copy (see "Testing here").
 - **Never leave build output in the template.** Install and run in a copy outside the repository. If you run it in place, delete `node_modules`, `.next` and `next-env.d.ts` before you finish, and check with `git diff` that `templates/default/AGENTS.md` is as you left it. `templates/default/.gitignore` ships with the app and hides most of these from Git, but they would still be copied into a person's folder.
+- **The theme is generated, never edited.** Change `templates/default/DESIGN.md` and run `plumbwell design build` in `templates/default` (with the built entry point of `packages/plumbwell`); never edit between the markers. Change the neutral look itself in `packages/plumbwell/src/design/look.ts`, then write both files again with `design init`. A unit test in `packages/plumbwell` fails when either file is out of step. A font a tone names must be loaded in the layout.
 - **A primitive is added with the shadcn command**, pinned to the version in `templates/default/package.json`, and is not edited by hand afterwards. Run it in a copy and bring the new file back.
 - **Versions are exact.** After the shadcn command or `npm install <name>`, check that `templates/default/package.json` holds no range, and commit `templates/default/package-lock.json`.
 - **A fresh copy needs no settings.** Every setting is optional until the change that needs it; a missing one is "not configured", in one plain sentence, and never stops a page.

@@ -2,7 +2,7 @@
 
 ## What this directory is for
 
-`plumbwell`: the command a generated app carries as a development dependency. Every Plumbwell skill calls it, so that a procedure runs the same way on every run. This package holds the frame that every subcommand is built on, and the contract the frame keeps for all of them: `--json`, three exit codes, the human-action payload, and no secret in anything printed. Today it answers `--help` and `--version` and has `doctor`; later changes each add a subcommand.
+`plumbwell`: the command a generated app carries as a development dependency. Every Plumbwell skill calls it, so that a procedure runs the same way on every run. This package holds the frame that every subcommand is built on, and the contract the frame keeps for all of them: `--json`, three exit codes, the human-action payload, and no secret in anything printed. Today it answers `--help` and `--version` and has `doctor`, `design build` and `design init`; later changes each add a subcommand.
 
 ## Layout
 
@@ -17,6 +17,8 @@
 - `packages/plumbwell/src/doctor/order.ts` and `packages/plumbwell/src/doctor/document.ts`: the order checks run in, `waiting` and `skipped`, the one next step, and the result.
 - `packages/plumbwell/src/doctor/state.ts`: the only reader and writer of `.plumbwell/project.json` and `.plumbwell/local.json`.
 - `packages/plumbwell/src/doctor/edge.ts`: the only module of doctor that reads files, runs programs or reads the clock.
+- `packages/plumbwell/src/design/commands.ts`: `plumbwell design build` and `plumbwell design init`, and the only module of the design code that reads and writes files. `packages/plumbwell/src/design/run.ts` holds what each does, given the app's files.
+- `packages/plumbwell/src/design/design-file.ts`, `packages/plumbwell/src/design/theme.ts`, `packages/plumbwell/src/design/look.ts`, `packages/plumbwell/src/design/colour.ts` and `packages/plumbwell/src/design/questions.ts`: the pure parts. Reading `DESIGN.md`; the theme block and the dark colours; answers to a look and the text of `DESIGN.md`; contrast and lightness; the wording of the set-up questions.
 - `packages/plumbwell/src/version.ts`: the version, read from `packages/plumbwell/package.json`.
 - `packages/plumbwell/test/`: unit tests, with `packages/plumbwell/test/helpers.ts` for a capturing `Io` and a stand-in command.
 - `packages/plumbwell/tsconfig.build.json`: what `tsc` emits to `dist`; `packages/plumbwell/tsconfig.json` type-checks the tests too.
@@ -45,7 +47,7 @@
 - **A doctor check is one object and one line.** Write it in the file of its group under `packages/plumbwell/src/doctor/checks/` and add its line to the registry of checks; touch nothing else. Its id is snake_case and never changes. `needs` names the checks that must be `ok` first, and `network: true` is what makes `--quick` skip it.
 - **A check decides from plain values.** It asks the machine only through its `Context`, and returns `okCheck`, `todoAuto`, `todoHuman` or `warn` with one plain sentence. When it cannot find out, it returns `warn` saying "not known", never `ok`.
 - **No status comes from a state file.** A check cannot read the cache in `.plumbwell/local.json`; state files are read and written through the state module only.
-- **Never ask without a terminal.** Check `io.isTerminal` first. When it is false, return a result that names what is needed; never wait.
+- **Never ask without a terminal.** Check `io.isTerminal` first, and ask through `io.ask`, which is there only when a person can answer. When it is false, return a result that names what is needed; never wait.
 - **Frame flags:** `--json`, `--help` and `--debug` are taken by the frame wherever they are written, and do not reach the command. Everything after `--` does.
 - **Write only through `io`.** The frame wraps it so that the value of any setting named `*_KEY`, `*_SECRET`, `*_TOKEN` or `*_PASSWORD` is replaced with `[hidden]`. Writing to `console` or `process` goes round that.
 - **Few runtime dependencies** (none today). Node's own modules first; a change that adds a library says why in its design.
@@ -55,6 +57,7 @@
 
 - Unit tests for pure logic: the frame, the results, the hiding of secrets, and each subcommand's decisions. Hand `run` a list of stand-in commands as its third argument. No test spawns a process, reaches the network or needs an account.
 - A doctor check is tested through its `decide...` function, and the command through `runDoctor` with the stand-in machine and checks in `packages/plumbwell/test/doctor/stand-in.ts`.
+- The design tests are under `packages/plumbwell/test/design/`, with the app's files held in memory by `packages/plumbwell/test/design/fixtures.ts`. One of them reads `templates/default/DESIGN.md` and `templates/default/src/app/globals.css` and fails when either is not what the commands write.
 - A test that needs a key-shaped value takes it from `keyShaped()` in the helpers, which builds it at run time.
 
 ```sh
