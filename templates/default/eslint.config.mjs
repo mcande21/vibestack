@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Pinned skills from outside: checked against skills-lock.json, never edited here.
+    ".agents/**",
+    ".claude/**",
   ]),
 ]);
 

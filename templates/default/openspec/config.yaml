@@ -1,0 +1,51 @@
+schema: spec-driven
+
+# The project context. Every agent reads these lines before it writes a proposal, a spec, a
+# design or a task list. They hold only what an agent cannot tell from the code; the rest is
+# in AGENTS.md and docs/.
+context: |
+  This app is for a person who is not a developer. They agree to a change from a short plain summary; they are never required to read the files in this folder. Write every artifact in plain English, and explain a technical word in a few words the first time it is used.
+  The stack is Next.js (App Router, TypeScript) with Tailwind and shadcn/ui, a Supabase database and sign-in, deployed on Vercel. AGENTS.md has the rules that apply everywhere and docs/conventions.md has how things are named, shaped and changed. A design follows them, and a choice that is costly to reverse adds a record in docs/decisions/.
+  Every piece of data has an owner. A proposal says in plain words who can see and who can change each piece of data, before any table or policy is named.
+  The browser never reaches the database. Reads go through src/server/queries/ and writes through src/server/actions/; every read and every write checks who is asking.
+  The database changes only through files in supabase/migrations/. A new table arrives with Row Level Security switched on and at least one policy, in the migration that creates it. Add first, remove later.
+  A secret is never written into a proposal, a spec, a design, a task, a commit or a message.
+  One change does one thing, on its own branch and in one pull request. The plan for a change lives in its folder here, in tasks.md, and nowhere else.
+  openspec/specs/ describes only what has been built and archived. Planned behaviour lives in openspec/changes/.
+
+# Rules for each artifact, on top of the standard OpenSpec instructions.
+rules:
+  proposal:
+    - Start from openspec/templates/proposal.md and keep every one of its headings
+    - Under "Who can see and change the data", name each piece of data the change stores, shows or changes, and say in plain words who can see it and who can add to it, change it and delete it. Plain words come first; the name of a table or a policy may follow in brackets
+    - Never leave that section out or empty. A change that stores, shows and changes no data says exactly that in one sentence there
+    - Under "What Changes", say what the person will be able to do, and name each screen that is added or changed
+    - Under "The data", list each table and column the change adds or alters, or say "None"
+    - End with "In short", three to five plain sentences the person can answer with a yes. It says what they will get, who can see and change the data, and anything that cannot be undone
+  specs:
+    - Write each scenario with GIVEN, WHEN and THEN, from the point of view of the person using the app
+    - For every piece of data, write at least one scenario for someone who must not see or change it, and what they get instead
+    - Write at least one scenario for a failure, such as input that is refused or a setting that is not configured
+  design:
+    - Name the rules of AGENTS.md and docs/conventions.md the design relies on, and say so plainly if it needs an exception
+    - For each table, give its Row Level Security policies beside the plain sentence of the proposal that each one carries out
+    - Say which server query or action each screen calls. No screen reaches the database
+    - Add a record to docs/decisions/ for a choice that is costly to reverse, such as a new outside service or a change to how data is stored
+  tasks:
+    - Start from openspec/templates/tasks.md
+    - Order the tasks so the app works after each group. The migration and its access rules come before the code that uses them
+    - Keep each task small enough to finish and check on its own, and keep the list to one pull request. If it needs more, split the change
+    - End the list with a group headed "Checks". Its tasks run the app's checks, look at the result in the running app at a phone's width and a desktop's, and tell the person what ran and what happened
+    - No task skips a check. If one must be skipped, the task says which and why, and waits for the person's yes
+
+# Guidance for building and for archiving.
+operations:
+  apply:
+    guidance:
+      - Build only a change the person has said yes to. Do the tasks in order, one at a time, and tick each as soon as it is done
+      - Stop and ask when a task cannot be done as the change says, or has grown past what the person agreed to. Do not build something else
+      - Do not tick a task in the "Checks" group until its check has run and passed in this session
+  archive:
+    guidance:
+      - Archive only after the person has seen the result and accepted it
+      - Run openspec validate --all --strict before archiving, and say plainly what it found
