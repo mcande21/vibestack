@@ -1,5 +1,6 @@
 // The registry of subcommands: one line per command, and nothing else.
 // A change that adds a command adds its file under src/commands and its line here.
+import { conventionsBuild } from "../conventions/commands.js";
 import { designBuild, designInit } from "../design/commands.js";
 import type { Io } from "../io.js";
 import type { Result } from "../result.js";
@@ -14,4 +15,4 @@ export interface Command {
   run(args: string[], io: Io): Promise<Result>;
 }
 
-export const COMMANDS: readonly Command[] = [doctor, designBuild, designInit];
+export const COMMANDS: readonly Command[] = [doctor, designBuild, designInit, conventionsBuild];

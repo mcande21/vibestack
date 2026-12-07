@@ -67,7 +67,8 @@ pnpm exec vitest run scripts/conventions
 ## How it connects
 
 - **Checked by:** `scripts/conventions/check.mjs`, which reads `conventions/base` and nothing else.
-- **Read by:** the command that builds an app's rule set (planned in `openspec/changes/add-conventions-build`), and the checks a rule names (planned in `openspec/changes/add-checks`).
+- **Copied into:** `templates/default/.agents/skills/plumb-conventions/rules/`, by `pnpm --filter plumbwell conventions:copy`. After a rule is added, changed or removed, run it, build `packages/plumbwell`, and run the built `plumbwell conventions build` in `templates/default`; a unit test in `packages/plumbwell` fails until both are done. The copies are never edited.
+- **Read by:** `plumbwell conventions build` (`packages/plumbwell/src/conventions/`), which reads the copies in an app and never this folder. It holds its own copy of the areas, the tiers and the part of the format it relies on, in `packages/plumbwell/src/conventions/rule.ts`: a change to those changes both. The checks a rule names are planned in `openspec/changes/add-checks`.
 - **Beside:** `templates` (the app that receives the rules), `skills` (the skill that finds a rule's body) and `library` (entries that bring rules of their own).
 - **Never imported:** nothing under `packages` imports from here; these files are data it copies.
 

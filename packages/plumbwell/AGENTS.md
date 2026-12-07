@@ -2,7 +2,7 @@
 
 ## What this directory is for
 
-`plumbwell`: the command a generated app carries as a development dependency. Every Plumbwell skill calls it, so that a procedure runs the same way on every run. This package holds the frame that every subcommand is built on, and the contract the frame keeps for all of them: `--json`, three exit codes, the human-action payload, and no secret in anything printed. Today it answers `--help` and `--version` and has `doctor`, `design build` and `design init`; later changes each add a subcommand.
+`plumbwell`: the command a generated app carries as a development dependency. Every Plumbwell skill calls it, so that a procedure runs the same way on every run. This package holds the frame that every subcommand is built on, and the contract the frame keeps for all of them: `--json`, three exit codes, the human-action payload, and no secret in anything printed. Today it answers `--help` and `--version` and has `doctor`, `design build`, `design init` and `conventions build`; later changes each add a subcommand.
 
 ## Layout
 
@@ -19,6 +19,9 @@
 - `packages/plumbwell/src/doctor/edge.ts`: the only module of doctor that reads files, runs programs or reads the clock.
 - `packages/plumbwell/src/design/commands.ts`: `plumbwell design build` and `plumbwell design init`, and the only module of the design code that reads and writes files. `packages/plumbwell/src/design/run.ts` holds what each does, given the app's files.
 - `packages/plumbwell/src/design/design-file.ts`, `packages/plumbwell/src/design/theme.ts`, `packages/plumbwell/src/design/look.ts`, `packages/plumbwell/src/design/colour.ts` and `packages/plumbwell/src/design/questions.ts`: the pure parts. Reading `DESIGN.md`; the theme block and the dark colours; answers to a look and the text of `DESIGN.md`; contrast and lightness; the wording of the set-up questions.
+- `packages/plumbwell/src/conventions/commands.ts`: `plumbwell conventions build`, and the only module of the conventions code that reads, writes and removes files. `packages/plumbwell/src/conventions/run.ts` holds what the command does, given the app's files.
+- `packages/plumbwell/src/conventions/rule.ts` and `packages/plumbwell/src/conventions/plan.ts`: the pure parts. Reading one rule file; and the planner, which turns the rules and the files as they are into the text of every built file, the marks, the budgets and the paths in an app.
+- `packages/plumbwell/scripts/copy-conventions.mjs`: copies `conventions/base` into the template's rule files. Not part of the built package.
 - `packages/plumbwell/src/version.ts`: the version, read from `packages/plumbwell/package.json`.
 - `packages/plumbwell/test/`: unit tests, with `packages/plumbwell/test/helpers.ts` for a capturing `Io` and a stand-in command.
 - `packages/plumbwell/tsconfig.build.json`: what `tsc` emits to `dist`; `packages/plumbwell/tsconfig.json` type-checks the tests too.
@@ -58,6 +61,7 @@
 - Unit tests for pure logic: the frame, the results, the hiding of secrets, and each subcommand's decisions. Hand `run` a list of stand-in commands as its third argument. No test spawns a process, reaches the network or needs an account.
 - A doctor check is tested through its `decide...` function, and the command through `runDoctor` with the stand-in machine and checks in `packages/plumbwell/test/doctor/stand-in.ts`.
 - The design tests are under `packages/plumbwell/test/design/`, with the app's files held in memory by `packages/plumbwell/test/design/fixtures.ts`. One of them reads `templates/default/DESIGN.md` and `templates/default/src/app/globals.css` and fails when either is not what the commands write.
+- The conventions tests are under `packages/plumbwell/test/conventions/`, with the app's files held in memory by `packages/plumbwell/test/conventions/fixtures.ts`. `packages/plumbwell/test/conventions/template.test.ts` reads `conventions/base` and `templates/default` and fails when the template's rule files are not exact copies, or its built files are not what the command writes. When it fails, run `pnpm --filter plumbwell conventions:copy`, build the package, and run the built `conventions build` in `templates/default`.
 - A test that needs a key-shaped value takes it from `keyShaped()` in the helpers, which builds it at run time.
 
 ```sh
@@ -72,6 +76,7 @@ pnpm exec biome check packages/plumbwell
 ## How it connects
 
 - **Imports:** nothing from the workspace, and no library.
+- **Copies:** `conventions/base` into `templates/default/.agents/skills/plumb-conventions/rules/`, with `pnpm --filter plumbwell conventions:copy`. In an app the command reads those copies and the app's own `conventions` folder; it never reads this repository's catalogue.
 - **Imported by:** nothing yet. `packages/create-plumbwell` keeps the same exit codes; the change `add-scaffold-command` decides how the two share them.
 - **Used by:** the skills under `skills` and the generated app's own scripts, which call the command and read its `--json` document. The app's guide for agents describes the contract once.
 - **Published:** to npm as `plumbwell`. Nothing is published, and the package stays private, until the owner chooses a licence.

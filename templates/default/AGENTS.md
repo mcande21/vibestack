@@ -3,10 +3,11 @@
 <!-- plumbwell:start-here:start -->
 ## Start here
 
-1. Before your first action in a session, run `plumbwell doctor --json --quick` (as `npx plumbwell doctor --json --quick`) and begin from the one next step it reports. It makes no network call and takes under a second.
-2. If the command cannot be run, install the app's packages with `npm install` and run it again. Do not guess the app's state from the files.
-3. The person you work for is not a developer. They say what they want in their own words; this guide tells you which process that calls for. Never ask them to type a command, read a file or choose a process.
-4. Sections of this file between `plumbwell` comment marks are kept up to date by Plumbwell. Do not edit them. This app's own notes go under the last heading.
+1. Load the skill `using-superpowers` first in every session, before anything else, even a question to the person. It makes you look for the skill that fits before you act; this guide says which ones fit here, and wins where the two differ. A skill it names with a prefix (`superpowers:brainstorming`) is the one of the same name in `.agents/skills/`.
+2. Then, before any other action, run `plumbwell doctor --json --quick` (as `npx plumbwell doctor --json --quick`) and begin from the one next step it reports. It makes no network call and takes under a second.
+3. If the command cannot be run, install the app's packages with `npm install` and run it again. Do not guess the app's state from the files.
+4. The person you work for is not a developer. They say what they want in their own words; this guide tells you which process that calls for. Never ask them to type a command, read a file or choose a process.
+5. Sections of this file between `plumbwell` comment marks are kept up to date by Plumbwell. Do not edit them. This app's own notes go under the last heading.
 <!-- plumbwell:start-here:end -->
 
 <!-- plumbwell:requests:start -->
@@ -24,7 +25,12 @@ Find the row that fits what the person said and do what it says, in order. A nam
 | "Ship it", "Undo that" | `plumb-ship` |
 | Anything that needs an account, a key or a click | `plumb-concierge` |
 
-- **The short path** is for a typo, a colour or a clear bug: no proposal and no stop for approval, but the fix is still recorded and the checks still run. When a fix turns out to change behaviour, data or who can see what, leave the short path and take the first row.
+- **Asking for the yes:** give three to five plain sentences: what the person will get, who can see and change each piece of data, and anything that cannot be undone. Never ask them to read the change folder. If they answer with a change and not a yes, revise the change and ask again, still with no code.
+- **Building:** build only a change the person has said yes to. Do its tasks in order, one at a time, and tick each in its `tasks.md` as soon as it is done; the checks are its last tasks. If a task cannot be done as the change says, stop, say why in plain words and ask. Do not build something else.
+- **The short path** is for a typo, a colour or a clear bug: no proposal and no stop for approval, but the fix is still recorded and the checks still run. Small means it puts right what was already agreed, in a few files, with no new screen, setting, library, table or column. The record is a commit of its own whose message is one plain sentence: what was fixed and why. When a fix turns out to change behaviour, data or who can see what, leave the short path and take the first row.
+- **Where two skills overlap:** OpenSpec holds the documents, and the other skills are how you work. A skill that would write a plan or a design into a folder of its own writes it in the change folder instead: the plan is the change's `tasks.md`. Testing follows this app's own rule in `docs/conventions.md`, not a failing test before every line.
+- **Teach once.** The first time you write a proposal, a task list or an archive for this person, say in one or two sentences what it is, why it exists and where the file is. Never ask them to read it, and never give a lesson twice: note each one given under `lessons_given` in `.plumbwell/local.json` (`proposal`, `tasks`, `archive`), and treat a finished change in `openspec/changes/archive/` as all three given. If you cannot tell, give it once in a single sentence and carry on.
+- **The `openspec` command** is run as `npx openspec`, with the setting `OPENSPEC_TELEMETRY=0`. It needs no account.
 - **No row fits, or two could:** ask the person one plain question about what they want. Do not pick a process by guessing.
 - **A skill named here is not installed:** run `plumbwell doctor --json` and follow its next step. Do not make up the skill's process.
 - **Something to see:** start the app and show it to the person the way your environment shows a web preview. Where it has none, give the address of the deployed preview or of staging.
@@ -96,6 +102,26 @@ A Next.js app (App Router, TypeScript) with Tailwind and shadcn/ui, a Supabase d
 
 A folder in this table that is not there yet is made by the first change that needs it. A new kind of thing with no row here is a question for the person's plan, not a new top-level folder.
 <!-- plumbwell:architecture:end -->
+
+<!-- plumbwell:conventions:start -->
+<!-- Generated by `plumbwell conventions build` from the rule files in `.agents/skills/plumb-conventions/rules/` and `conventions/`. Do not edit between these marks: change a rule file and run `plumbwell conventions build`. -->
+## Conventions
+
+`docs/conventions.md` lists the 23 rules that hold in every session, one line each. Read it before you plan.
+
+These directories have rules of their own, in the "Conventions" section of their guide. Read that guide before you edit there.
+
+- `docs/AGENTS.md`: 2 rules
+- `src/AGENTS.md`: 1 rule
+- `src/app/AGENTS.md`: 3 rules
+- `src/components/AGENTS.md`: 2 rules
+- `src/lib/AGENTS.md`: 1 rule
+- `src/lib/supabase/AGENTS.md`: 3 rules
+- `src/server/AGENTS.md`: 1 rule
+- `supabase/AGENTS.md`: 11 rules
+
+A rule's full text is found by its id through the skill `plumb-conventions`. A rule of this app's own is a file in `conventions/`; that skill says how to add one.
+<!-- plumbwell:conventions:end -->
 
 <!-- plumbwell:stop-and-ask:start -->
 ## When to stop and ask
