@@ -10,6 +10,12 @@ if (secretInPublic !== null) {
 }
 
 const nextConfig: NextConfig = {
+  // AGENTS.md is this app's own guide. These two settings stop `next dev` from writing its own
+  // blocks into it. The second also turns off Next.js's upgrade reminders.
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

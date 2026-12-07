@@ -2,11 +2,13 @@
 
 ## What this directory is for
 
-The app a person receives. `create-plumbwell` copies `templates/default` into a new folder, so every file under it is a product file: it is read by the person's agent and run on the person's machine, not here. Today it holds the bare app: a landing page, the primitives, a neutral theme and the checked settings. Sign-in, the database code, `DESIGN.md`, the app shell and the person's agent guide come with later changes.
+The app a person receives. `create-plumbwell` copies `templates/default` into a new folder, so every file under it is a product file: it is read by the person's agent and run on the person's machine, not here. Today it holds the bare app: a landing page, the primitives, a neutral theme and the checked settings. It also holds the guide the person's agent reads. Sign-in, the database code, `DESIGN.md` and the app shell come with later changes.
 
 ## Layout
 
 - `templates/default/`: the one template, a Next.js app (App Router, TypeScript, Tailwind, shadcn/ui on Base UI). Its package manager is npm; it is not a member of this repository's pnpm workspace.
+- `templates/default/AGENTS.md`: the guide the person's agent reads first, under 200 lines, with `templates/default/CLAUDE.md` beside it, one line that imports it. Its six sections and the comment marks around each (`<!-- plumbwell:<name>:start -->`, `<!-- plumbwell:<name>:end -->`) are a contract other changes rely on: a later change adds lines inside a section, not a new section. The last heading and what follows it belong to the person. It names skills, commands and paths that later changes add.
+- `templates/default/next.config.ts`: sets `agentRules: false` and `experimental.agentUpgrade: false`, so that `next dev` writes nothing into that guide. Keep both.
 - `templates/default/package.json`: exact versions, and the scripts `dev`, `build`, `start`, `typecheck`, `lint` and `test`. Later changes add scripts; none renames these.
 - `templates/default/src/app/`: routes and layouts. `templates/default/src/app/globals.css` holds the theme tokens, light and dark.
 - `templates/default/src/components/ui/`: the fifteen shadcn/ui primitives. `templates/default/components.json` is the shadcn command's settings.
@@ -35,7 +37,7 @@ The app a person receives. `create-plumbwell` copies `templates/default` into a 
 - **Two audiences, kept apart.** This guide is for agents working on Plumbwell. The `AGENTS.md`, `CLAUDE.md` and skills inside a template are written for the person's agent. When you edit files inside a template your session may load the template's own guide as if it were instructions for you: it is not. This guide and the root guide are.
 - **The guides check skips a template's contents.** `pnpm guides:check` does not treat an `AGENTS.md` inside a template as a guide to this repository.
 - **The template is checked by its own tools, not this repository's.** Biome and `pnpm check` skip `templates/default`; its own ESLint, TypeScript and Vitest check it, on a copy (see "Testing here").
-- **Never leave build output in the template.** Install and run in a copy outside the repository. If you run it in place, delete `node_modules`, `.next`, `next-env.d.ts` and any `AGENTS.md` that `next dev` wrote before you finish. `templates/default/.gitignore` ships with the app and hides most of these from Git, but they would still be copied into a person's folder.
+- **Never leave build output in the template.** Install and run in a copy outside the repository. If you run it in place, delete `node_modules`, `.next` and `next-env.d.ts` before you finish, and check with `git diff` that `templates/default/AGENTS.md` is as you left it. `templates/default/.gitignore` ships with the app and hides most of these from Git, but they would still be copied into a person's folder.
 - **A primitive is added with the shadcn command**, pinned to the version in `templates/default/package.json`, and is not edited by hand afterwards. Run it in a copy and bring the new file back.
 - **Versions are exact.** After the shadcn command or `npm install <name>`, check that `templates/default/package.json` holds no range, and commit `templates/default/package-lock.json`.
 - **A fresh copy needs no settings.** Every setting is optional until the change that needs it; a missing one is "not configured", in one plain sentence, and never stops a page.
