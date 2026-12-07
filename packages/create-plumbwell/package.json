@@ -1,20 +1,23 @@
 {
   "name": "create-plumbwell",
   "version": "0.0.0",
-  "description": "Zero-config CLI that scaffolds a production-ready Next.js + Supabase + Vercel app with a built-in agent plugin.",
+  "description": "The command that makes a new Plumbwell app: it checks the machine, copies the template, installs it and saves the first commit.",
   "type": "module",
   "bin": {
     "create-plumbwell": "./dist/bin.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "template"
   ],
   "engines": {
     "node": ">=22.20.0"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json && node dist/build/pack-template.js",
     "dev": "tsc -p tsconfig.build.json --watch",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "template:check": "node dist/build/pack-template.js --check",
+    "contract:copy": "node scripts/copy-contract.mjs"
   }
 }

@@ -2,7 +2,7 @@
 
 ## What this directory is for
 
-`plumbwell`: the command a generated app carries as a development dependency. Every Plumbwell skill calls it, so that a procedure runs the same way on every run. This package holds the frame that every subcommand is built on, and the contract the frame keeps for all of them: `--json`, three exit codes, the human-action payload, and no secret in anything printed. Today it answers `--help` and `--version` and has no subcommand; later changes each add one.
+`plumbwell`: the command a generated app carries as a development dependency. Every Plumbwell skill calls it, so that a procedure runs the same way on every run. This package holds the frame that every subcommand is built on, and the contract the frame keeps for all of them: `--json`, three exit codes, the human-action payload, and no secret in anything printed. Today it answers `--help` and `--version` and has `doctor`; later changes each add a subcommand.
 
 ## Layout
 
@@ -11,6 +11,12 @@
 - `packages/plumbwell/src/result.ts`: the three result shapes, the exit constants, and the builders `ok`, `failed` and `humanAction`.
 - `packages/plumbwell/src/io.ts`: the `Io` type, and `hideSecrets` with the wrapper that passes every write through it.
 - `packages/plumbwell/src/commands/registry.ts`: the `Command` type and the list of subcommands, one line each.
+- `packages/plumbwell/src/commands/doctor.ts`: `plumbwell doctor`. It reads `--quick` and `--only` and joins the parts under `packages/plumbwell/src/doctor/`.
+- `packages/plumbwell/src/doctor/registry.ts`: the `Check` type and the list of doctor's checks, one line each. `packages/plumbwell/src/doctor/check.ts` holds what a check is handed (`Context`) and what it returns.
+- `packages/plumbwell/src/doctor/checks/`: the checks, one file per group. Each is a pure `decide...` function and a `Check` whose `run` reads the values for it.
+- `packages/plumbwell/src/doctor/order.ts` and `packages/plumbwell/src/doctor/document.ts`: the order checks run in, `waiting` and `skipped`, the one next step, and the result.
+- `packages/plumbwell/src/doctor/state.ts`: the only reader and writer of `.plumbwell/project.json` and `.plumbwell/local.json`.
+- `packages/plumbwell/src/doctor/edge.ts`: the only module of doctor that reads files, runs programs or reads the clock.
 - `packages/plumbwell/src/version.ts`: the version, read from `packages/plumbwell/package.json`.
 - `packages/plumbwell/test/`: unit tests, with `packages/plumbwell/test/helpers.ts` for a capturing `Io` and a stand-in command.
 - `packages/plumbwell/tsconfig.build.json`: what `tsc` emits to `dist`; `packages/plumbwell/tsconfig.json` type-checks the tests too.
@@ -36,6 +42,9 @@
 - **An expected failure is a `failed` result** with a stable snake_case `code` and one plain sentence. An exception means a bug: the frame turns it into `internal_error`, and shows the detail on standard error only with `--debug`.
 - **Build the exit-10 payload with `humanAction`.** Its input names the next command `thenRun`; the payload's key is `then`. It throws when `step`, `say` or the next command is missing.
 - **Keys in a result are snake_case.**
+- **A doctor check is one object and one line.** Write it in the file of its group under `packages/plumbwell/src/doctor/checks/` and add its line to the registry of checks; touch nothing else. Its id is snake_case and never changes. `needs` names the checks that must be `ok` first, and `network: true` is what makes `--quick` skip it.
+- **A check decides from plain values.** It asks the machine only through its `Context`, and returns `okCheck`, `todoAuto`, `todoHuman` or `warn` with one plain sentence. When it cannot find out, it returns `warn` saying "not known", never `ok`.
+- **No status comes from a state file.** A check cannot read the cache in `.plumbwell/local.json`; state files are read and written through the state module only.
 - **Never ask without a terminal.** Check `io.isTerminal` first. When it is false, return a result that names what is needed; never wait.
 - **Frame flags:** `--json`, `--help` and `--debug` are taken by the frame wherever they are written, and do not reach the command. Everything after `--` does.
 - **Write only through `io`.** The frame wraps it so that the value of any setting named `*_KEY`, `*_SECRET`, `*_TOKEN` or `*_PASSWORD` is replaced with `[hidden]`. Writing to `console` or `process` goes round that.
@@ -45,6 +54,7 @@
 ## Testing here
 
 - Unit tests for pure logic: the frame, the results, the hiding of secrets, and each subcommand's decisions. Hand `run` a list of stand-in commands as its third argument. No test spawns a process, reaches the network or needs an account.
+- A doctor check is tested through its `decide...` function, and the command through `runDoctor` with the stand-in machine and checks in `packages/plumbwell/test/doctor/stand-in.ts`.
 - A test that needs a key-shaped value takes it from `keyShaped()` in the helpers, which builds it at run time.
 
 ```sh

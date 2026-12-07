@@ -12,6 +12,8 @@ export interface Io {
   isTerminal: boolean;
   /** The settings (environment variables) the command was started with. */
   env: Readonly<Record<string, string | undefined>>;
+  /** The folder the command was started in. A stand-in may leave it out; it then means "here". */
+  cwd?: string;
 }
 
 export const SECRET_NAME_ENDINGS = ["_KEY", "_SECRET", "_TOKEN", "_PASSWORD"];

@@ -2,6 +2,7 @@
 // A change that adds a command adds its file under src/commands and its line here.
 import type { Io } from "../io.js";
 import type { Result } from "../result.js";
+import { doctor } from "./doctor.js";
 
 export interface Command {
   /** What a person types after `plumbwell`: "doctor", "secret set". */
@@ -12,4 +13,4 @@ export interface Command {
   run(args: string[], io: Io): Promise<Result>;
 }
 
-export const COMMANDS: readonly Command[] = [];
+export const COMMANDS: readonly Command[] = [doctor];

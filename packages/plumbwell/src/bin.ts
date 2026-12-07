@@ -11,4 +11,5 @@ process.exitCode = await run(process.argv.slice(2), {
   },
   isTerminal: process.stdin.isTTY === true && process.stdout.isTTY === true,
   env: process.env,
+  cwd: process.cwd(),
 });

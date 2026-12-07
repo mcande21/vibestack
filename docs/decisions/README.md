@@ -19,6 +19,7 @@ Smaller rulings go in [`docs/build/decisions.md`](../build/decisions.md). The co
 | [0009](0009-two-databases-from-the-first-day.md) | Two databases from the first day: development and production | Accepted |
 | [0010](0010-secrets-are-typed-into-a-terminal-prompt.md) | A secret is typed into a hidden terminal prompt, not pasted into chat | Accepted; narrowed by 0011 |
 | [0011](0011-lean-on-the-agents-own-environment.md) | What an agent's environment already manages, Plumbwell does not rebuild | Accepted |
+| [0012](0012-how-plumbwell-is-tested.md) | Plumbwell is tested in layers, cheapest first, and only the first two run before every commit | Proposed; waits on the owner (D49) |
 
 ## Format
 

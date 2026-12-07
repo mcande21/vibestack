@@ -2,7 +2,7 @@
 
 ## What this directory is for
 
-Plumbwell's own skills, written once. Each is an Agent Skill that ships to a person's agent: copied into the template, and into each agent plugin. Nothing is here yet; the first arrive with the changes that build the concierge and the status check.
+Plumbwell's own skills, written once. Each is an Agent Skill that ships to a person's agent: copied into the template, and into each agent plugin. The first is here: `skills/plumb-status/SKILL.md`, which shows what `plumbwell doctor` finds. The others arrive with the changes that build what they speak for.
 
 ## Layout
 
@@ -27,6 +27,7 @@ Plumbwell's own skills, written once. Each is an Agent Skill that ships to a per
 - **A skill holds judgment and wording; a command holds procedure.** Where a step can be a `plumbwell` command with an exit code, the skill runs the command and reads its result. It does not spell out shell steps for the agent to improvise.
 - **The description says when to use it, in the person's words.** That line is all an agent sees until it loads the skill.
 - **Vague about the how, on purpose.** For anything the agent's own environment manages (secrets, a web preview, service sign-ins, permissions), a skill names the outcome and says "use your environment's own way". It does not name an agent or its features (`docs/conventions.md`, section 7).
+- **No list a command already holds.** A skill that shows a command's result shows what the result lists, as `plumb-status` does with doctor's checks. It keeps no copy to fall out of date.
 - **Short.** Under 500 lines; detail goes in a reference file the agent loads when needed.
 - **Do not restate another skill.** Name Superpowers', OpenSpec's, Supabase's or Vercel's skill and say what Plumbwell adds.
 - **One source.** The copies in the template and in plugins are made from here, never edited there.
@@ -42,9 +43,9 @@ pnpm guides:check
 ## How it connects
 
 - **Copied into:** `templates/default` and each wrapper under `plugins`.
-- **Calls:** the `plumbwell` command that lives in a generated app (not built yet).
+- **Calls:** the `plumbwell` command that lives in a generated app (`packages/plumbwell`), and reads its `--json` document and exit code.
 - **Beside:** `library`, which holds practices a person adds later; a skill here is part of every app from the first day.
 
 ## When to change this guide
 
-When the first skill is added, when the way skills are copied to the template and plugins is built, or when the naming rule changes. The change that does it updates this guide in the same pull request and names it in its proposal.
+When the way skills are copied to the template and plugins is built, or when the naming rule changes. The change that does it updates this guide in the same pull request and names it in its proposal.

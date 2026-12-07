@@ -1,29 +1,31 @@
-# Proposal: The test harness for building Plumbwell
+# Proposal: The test harness: shared pieces and the command loop
 
 Tracked in: [mcande21/vibestack#14](https://github.com/mcande21/vibestack/issues/14)
 
 ## Why
 
-An agent building Plumbwell can today test only pure logic (root guide, "Testing, for now"). The commands' real work, the template app, set-up against real services and what an agent does with the shipped words cannot be tried quickly, so faults reach the owner. The owner asked on 4 December 2026 for research into a testing environment and a method for quick iteration; five research items answer that, and `research-test-architecture` ends in a decision record for the owner. This change builds what that record says.
+An agent building Plumbwell can today test only pure logic (root guide, "Testing, for now"). A command that hangs with no terminal, a package that packs without its files, or a tool's answer the code misreads reaches the owner untried. The owner asked on 4 December 2026 for a testing environment and a method for quick iteration (spec 12.2). `docs/research/testing-architecture.md` is the design, and decision record 0012 puts it to the owner.
 
-**This proposal is a placeholder until then.** Its requirements are only what is already ruled; its tasks are rewritten by `research-test-architecture` (its task 3.4), which may also split it.
+That design is eight layers and more than one session's work, so it is built as six changes. This is the first: the pieces every later layer shares, what joins `pnpm check`, and the command loop. In the research the command loop found five packaging faults out of five that the unit tests all passed.
+
+**This change does not start until the owner accepts decision record 0012 (D49).**
 
 ## What Changes
 
-- The layers of test the accepted decision record names, each with one command, built in the order it gives (spec 12.2; owner's request, 4 December 2026).
-- `pnpm check` stays fast, well under a minute, and holds no test that needs the network, an account, a child process or a browser (root guide, "Testing, for now").
-- Whatever the harness needs to make, empty or delete in a sandbox lives where no shipped package can reach it (root guide, "Rules that do not bend").
-- Every directory guide's "Testing here" names the layer and the command for that directory.
+- Shared pieces in `scripts/harness/`: the recordings and their loader, the scrub and the leak gate, the fake at the boundary, the stand-in programs, the scratch-app maker (spec 12.2; decision record 0012).
+- Inside `pnpm check`: the leak gate over every recording, and the contract of `--json` output held twice, by a published shape and by stored output (spec 5.2, 12.2; D44, D45).
+- The shape of `--json` output published as one versioned JSON Schema file inside the `plumbwell` package (spec 5.2; D45).
+- A new command, `pnpm test:commands`: the built commands run with no terminal and a time limit, against stand-in programs, and the packed package installed in a scratch app and run by its installed name. Outside `pnpm check` (spec 12.2; D42).
+- Continuous integration runs `pnpm test:commands` on Linux on every pull request (spec 12.2; D43).
+- The root guide's "Testing, for now" is replaced by the accepted wording, and the guides of the directories touched name their layers and commands (decision record 0012).
 
-Requirements covered: none; this builds the product specification's section 12.2 as the owner rules on it. Phase: 1.
-
-Design waits on: `research-test-architecture` and the owner's ruling on the record it drafts. No `design.md` is written until then, and this change does not start without that ruling.
+Requirements covered: none; this builds the product specification's section 12.2 as decision record 0012 rules on it. Phase: 1.
 
 ## Capabilities
 
 ### New Capabilities
 
-- `test-harness`: how an agent working in this repository tries its work quickly, layer by layer.
+- `test-harness`: the layers an agent working in this repository uses to try its work, what the check before every commit may hold, the shared fixtures, and the command loop.
 
 ### Modified Capabilities
 
@@ -31,35 +33,34 @@ Design waits on: `research-test-architecture` and the owner's ruling on the reco
 
 ## Impact
 
-- `scripts` and `packages`, as the research decides; possibly continuous-integration files.
-- Guides affected: the root guide ("Testing, for now" and the commands table) and the "Testing here" section of every directory guide, once the owner accepts the record; `scripts/AGENTS.md` for any new script.
+- `scripts/harness/` (new), the root Vitest setting, the root `package.json` (one script; one development-only library, the JSON Schema checker), `packages/plumbwell` (the schema file, loop tests), `packages/create-plumbwell` (loop tests), `.github/workflows/ci.yml`, `openspec/config.yaml` (its lines on testing).
+- Guides affected: the root guide ("Testing, for now" and the commands table), `scripts/AGENTS.md` (layout and testing), `packages/plumbwell/AGENTS.md` and `packages/create-plumbwell/AGENTS.md` ("Testing here", and that a test file may import `scripts/harness`).
 
 ## Out of scope
 
-- The research itself (the five `research-test-` items).
+- The template in place: `add-template-loop`.
+- The check of skill files: `add-skill-checks`.
+- Windows and macOS, the `.cmd` twins of the stand-in programs, and the check of our flags against the real tools: `add-test-systems`.
+- Anything that signs in to a real service: `add-test-sandbox`.
+- Running an agent: `add-agent-runs`.
+- Recordings made from a real tool. The ones here are written by hand and say so; `add-test-systems` records the signed-out answers for real.
 - Tests inside a generated app for the person's own features: a convention of the template (spec 7.6).
-- The walk through the exit criteria (`verify-phase-1`).
-- The usability sessions with people (spec 12.2), which are the owner's.
 
 ## Needs from the owner
 
-- The ruling on the decision record "How Plumbwell is tested".
-- Whatever sandbox accounts and spending limits that record calls for.
+- Acceptance of decision record 0012 (D49). Nothing else: this change needs no account and no key.
 
 ## Open questions
 
-- The question `research-test-architecture` adds to `docs/build/open-questions.md`: how Plumbwell is tested. Default until answered: as the root guide says today, and this change waits.
-- D42 to D46: answered 7 Dec 2026 (from wave 0 research). D42: tests that start a process and the template's own checks stay out of `pnpm check`, each behind its own command. D43: Windows on pull requests that touch `packages` or `templates`; all three systems weekly and before a release. D44: a JSON Schema checker may be added for the harness; a package linter may not. D45: the `--json` shape is published as one versioned JSON Schema file in the `plumbwell` package. D46: the owner makes the sandbox accounts when ready; free plans; no shared project and no scheduled run yet.
-
-## From wave 0 research
-
-Findings of 4 December 2026 to design to. `docs/research/wave-0-findings.md` has the whole list; nothing here changes a requirement.
-
-- When its tasks are rewritten: the two no-terminal cases (input closed, input open and silent) asserting the exit code is 0, 1 or 10; the packed package run by its installed name; a gate over recordings for anything key-shaped; the Windows twins of the stand-in programs (`docs/research/testing-command-loop.md`). Sandbox code can live in `scripts/sandbox/`, held by an import check (`docs/research/testing-cloud-sandbox.md`).
+- D49: does the owner accept decision record 0012? Default: no; today's rule stands and this change does not start.
+- D42, answered 7 Dec 2026: tests that start a process stay out of `pnpm check`, behind their own command.
+- D43, answered 7 Dec 2026: Windows on pull requests that touch `packages` or `templates`; all three systems weekly and before a release. This change does Linux; `add-test-systems` does the rest.
+- D44, answered 7 Dec 2026: a JSON Schema checker may be added as a development-only library; a package linter may not.
+- D45, answered 7 Dec 2026: the `--json` shape is published as one versioned JSON Schema file in the `plumbwell` package.
 
 ## Needs
 
 - Needs: `research-test-architecture`, `add-template-app`, `add-runtime-cli`.
-- Unblocks: `verify-phase-1`.
+- Unblocks: `add-template-loop`, `add-skill-checks`, `add-test-systems`, `add-test-sandbox`, `add-agent-runs`, `verify-phase-1`.
 
 `docs/build/roadmap.json` is the source for both; `docs/build/build-plan.md` shows them as waves.
