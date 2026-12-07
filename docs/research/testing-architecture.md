@@ -2,12 +2,12 @@
 
 Date: 7 December 2026. Status: a design for the owner. Nothing here is built, and nothing here is in force until the owner accepts decision record 0012 (question D49). Change: `openspec/changes/research-test-architecture`.
 
-This document draws one design from four studies: `testing-command-loop.md`, `testing-app-loop.md`, `testing-cloud-sandbox.md` and `testing-agent-runs.md`, all in this folder. It adds no measurement of its own except the time of `pnpm check` today. Every other time is quoted from the study named beside it, and says whether that study tried it or estimated it. It keeps to the owner's rulings of 7 December 2026 (D25, D42 to D48 in `docs/build/decisions.md`) and reopens none of them.
+This document draws one design from four studies: `testing-command-loop.md`, `testing-app-loop.md`, `testing-cloud-sandbox.md` and `testing-agent-runs.md`, all in this folder. It adds no measurement of its own except the time of the steps of `pnpm check` today. Every other time is quoted from the study named beside it, and says whether that study tried it or estimated it. It keeps to the owner's rulings of 7 December 2026 (D25, D42 to D48 in `docs/build/decisions.md`) and reopens none of them.
 
 ## Conclusion
 
 1. **Eight layers, cheapest first.** Checks of the files, unit tests of pure logic, the command loop, the template loop, the tool check, the sandbox of real services, agent runs, and a person walking a journey. Each proves something the one before cannot.
-2. **`pnpm check` holds the first two layers and nothing else.** It takes about 7 seconds today. Everything this design adds to it is reading text or calling pure functions, about half a second in all. It stays under a limit of 20 seconds.
+2. **`pnpm check` holds the first two layers and nothing else.** It takes about 6 seconds today. Everything this design adds to it is reading text or calling pure functions, about a second in all. It stays under a limit of 20 seconds.
 3. **Every other layer has one command of its own**, outside `pnpm check`: `pnpm test:commands` (about 3.5 seconds), `pnpm test:template` (about 13 seconds), `pnpm test:tools`, `pnpm test:sandbox` and `pnpm test:agents`. A directory's guide names the one or two an agent should run there.
 4. **Three things are built once and shared by every layer**: one folder of recorded answers, one maker of scratch apps, and one way to build a key-shaped value at run time. They live in `scripts/harness/`. Code that can delete anything on a real service lives apart, in `scripts/sandbox/`.
 5. **It costs six sessions to build and nothing each month to run** under today's rulings. Continuous integration is estimated at 3 to 4 US dollars a month, inside the 12 dollars GitHub includes. The only money is the one agent trial the owner has already approved, capped at five dollars (D47).
@@ -65,7 +65,7 @@ Two rules cross every layer:
 
 | When | What runs | Time |
 |---|---|---|
-| **Before every commit**: `pnpm check` | Layers 1 and 2 | About 7 seconds; limit 20 |
+| **Before every commit**: `pnpm check` | Layers 1 and 2 | About 6 seconds; limit 20 |
 | **On demand, while building** | The one command for the layer being worked on: `pnpm test:commands`, `pnpm test:template`, `pnpm test:tools`, one sandbox step, a routing run | Seconds for the first three; minutes for the last two |
 | **Before a merge**, in continuous integration on the pull request | `pnpm check` and `pnpm test:commands` on Linux, always. The same loop on Windows when the pull request touches `packages` or `templates` (D43). `pnpm template:check` when it touches `templates` or `packages/create-plumbwell`. Step-size agent runs for a changed skill, only once the owner allows runs beyond the first trial | About 2 billed minutes a job, nearly all of it set-up (estimate) |
 | **Weekly, on a schedule** | The command loop on Linux, Windows and macOS (D43), and `pnpm test:tools` | About 2 billed minutes a job (estimate) |
@@ -77,15 +77,15 @@ Two rules cross every layer:
 | | Seconds | Source |
 |---|---|---|
 | `pnpm check` on 4 December 2026 | 4.0, and 5.6 to 6.0 | Tried, in two studies. Lint 0.6, type-check 1.0, tests 1.1, guides 0.4, roadmap 0.4, OpenSpec 0.8, build 0.8 |
-| `pnpm check` on 7 December 2026, with the rule-file check added since | About 7 | Tried once for this document, on a machine where four other sessions were building; see the note below |
+| `pnpm check` on 7 December 2026, with the rule-file check added since | 5.6 | Tried once for this document, its eight steps run one after another. Lint 0.3, type-check 0.8, tests 2.2, guides 0.4, rule files 0.3, roadmap 0.3, OpenSpec 0.6, build 0.7. All passed |
 | Added: unit tests with fakes fed by recordings | 0.006 for three tests | Tried |
 | Added: the shape of `--json` output and stored output | 0.2, nearly all of it loading the schema checker once | Tried |
 | Added: the leak gate over recordings | Milliseconds | Tried |
 | Added: the check of skill files, and the rule that nothing shipped names a delete call | About 0.4 each | Estimate: each reads text as the guides check does, which takes 0.4 |
-| **After everything in this design** | **About 8** | |
+| **After everything in this design** | **About 6.5 to 7** | |
 | Kept out by D42 | The command loop (3.5), the template's checks (13), the fresh copy (40 to 60), the tool check (2.3 after an install) | Tried |
 
-Note on today's figure: the one run for this document is reported in section 9, with what else was running at the time.
+Today's figure was taken while four other sessions were building in the same folder, so the tests step (2.2 seconds, against 1.1 on 4 December) includes their new tests.
 
 The limit this design proposes is 20 seconds. A change that would take `pnpm check` past it says so and asks the owner first. That leaves room for the build to grow as subcommands are added, and is still "well under a minute".
 
@@ -220,11 +220,9 @@ This is the text `add-test-harness` would put in place of "Testing, for now" in 
 
 The commands table of the root guide gains one row for each new command as it is built.
 
-**`pnpm check` on 7 December 2026.** Run once for this document, at the end of the work, while four other sessions were building in the same folder. The result is reported with this change's tasks; the figure of about 7 seconds in section 3 is that run's time for the steps that passed.
-
 ## 10. What this research did not do
 
-- It ran nothing but `pnpm check`. Every time quoted is from one of the four studies, on one Linux machine each.
+- It ran nothing but the steps of `pnpm check`, once. Every time quoted is from one of the four studies, on one Linux machine each.
 - It did not look further at the tools the agent study found by search only. The owner has since ruled for a small runner of our own (D48), so the question is closed.
 - Nothing on Windows or macOS has been run by any study. `add-test-systems` is where that first happens.
 - No time or price in the sandbox study or the agent study is measured. Both wait on the owner's accounts and key.

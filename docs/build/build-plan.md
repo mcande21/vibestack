@@ -15,7 +15,7 @@ The product specification's section 14 says what the phase must reach; this file
 
 ## Status
 
-42 items: 10 research, 31 changes, 1 closing walk-through. 0 finished.
+47 items: 10 research, 36 changes, 1 closing walk-through. 0 finished.
 
 The longest chain, which sets how long the phase takes: `add-runtime-cli` → `add-doctor` → `add-setup-flow` → `add-setup-github` → `add-setup-vercel` → `add-ship-and-undo` → `verify-phase-1`.
 
@@ -31,7 +31,7 @@ The longest chain, which sets how long the phase takes: `add-runtime-cli` → `a
 | `research-test-command-loop` | [#6](https://github.com/mcande21/vibestack/issues/6) | research | Testing research: a fast loop for the commands | Spec 12.2; owner's request, 4 December 2026 |  | `research-test-architecture` | `docs/research` |
 | `research-test-app-loop` | [#7](https://github.com/mcande21/vibestack/issues/7) | research | Testing research: a fast loop for the template app | Spec 12.2; owner's request, 4 December 2026 |  | `research-test-architecture` | `docs/research` |
 | `research-test-cloud-sandbox` | [#8](https://github.com/mcande21/vibestack/issues/8) | research | Testing research: a standing sandbox of real accounts | Spec 12.2; owner's request, 4 December 2026 |  | `research-test-architecture` | `docs/research` |
-| `research-test-agent-runs` | [#9](https://github.com/mcande21/vibestack/issues/9) | research | Testing research: checking what an agent does with what we ship | Spec 12.1, 12.2; owner's request, 4 December 2026 |  | `research-test-architecture` | `docs/research` |
+| `research-test-agent-runs` | [#9](https://github.com/mcande21/vibestack/issues/9) | research | Testing research: checking what an agent does with what we ship | Spec 12.1, 12.2; owner's request, 4 December 2026 |  | `research-test-architecture`, `add-agent-runs` | `docs/research` |
 | `add-template-app` | [#11](https://github.com/mcande21/vibestack/issues/11) | template | The template app | FR-SCAF-003 |  | `add-test-harness`, `add-scaffold-command`, `add-design-file`, `add-auth-and-starter-schema`, `add-agent-guides-to-template` | `templates/default` |
 | `add-runtime-cli` | [#12](https://github.com/mcande21/vibestack/issues/12) | commands | The plumbwell command and the agent contract | Spec 5.1, 5.2 |  | `add-test-harness`, `add-scaffold-command`, `add-doctor`, `add-secret-capture`, `add-design-file`, `add-conventions-build` | `packages/plumbwell` |
 | `add-conventions-catalogue` | [#13](https://github.com/mcande21/vibestack/issues/13) | method | The catalogue of rules | FR-METH-001 |  | `add-conventions-build` | `conventions`, `scripts` |
@@ -42,29 +42,34 @@ The longest chain, which sets how long the phase takes: `add-runtime-cli` → `a
 |---|---|---|---|---|---|---|---|
 | `research-test-architecture` | [#10](https://github.com/mcande21/vibestack/issues/10) | research | Testing research: the layers, and what runs when | Spec 12.2; owner's request, 4 December 2026 | `research-test-command-loop`, `research-test-app-loop`, `research-test-cloud-sandbox`, `research-test-agent-runs` | `add-test-harness` | `docs/research`, `docs/decisions` |
 | `add-scaffold-command` | [#15](https://github.com/mcande21/vibestack/issues/15) | commands | create-plumbwell makes a running app | FR-SCAF-001, FR-SCAF-002 | `add-template-app`, `add-runtime-cli` | `add-assessment`, `add-temporary-deploy`, `add-owned-files` | `packages/create-plumbwell` |
-| `add-doctor` | [#18](https://github.com/mcande21/vibestack/issues/18) | commands | plumbwell doctor and the status skill | FR-FLOW-002 | `add-runtime-cli` | `add-secret-capture`, `add-agent-hooks`, `add-setup-flow`, `add-concierge` | `packages/plumbwell`, `skills` |
+| `add-doctor` | [#18](https://github.com/mcande21/vibestack/issues/18) | commands | plumbwell doctor and the status skill | FR-FLOW-002 | `add-runtime-cli` | `add-skill-checks`, `add-secret-capture`, `add-agent-hooks`, `add-setup-flow`, `add-concierge` | `packages/plumbwell`, `skills` |
 | `add-design-file` | [#20](https://github.com/mcande21/vibestack/issues/20) | template | DESIGN.md and the theme made from it | FR-UI-002, FR-UI-003 | `add-template-app`, `add-runtime-cli` | `add-app-shell`, `add-design-checks` | `templates/default`, `packages/plumbwell` |
-| `add-auth-and-starter-schema` | [#21](https://github.com/mcande21/vibestack/issues/21) | template | Sign-in and the first table | FR-SCAF-006, FR-SCAF-007 | `add-template-app`, `spike-supabase-automation` | `add-app-shell`, `add-setup-supabase` | `templates/default` |
-| `add-agent-guides-to-template` | [#23](https://github.com/mcande21/vibestack/issues/23) | agent | The guide a person's agent reads | FR-FLOW-001, FR-FLOW-010 | `add-template-app` | `add-workflow-layer`, `add-conventions-build`, `add-ship-and-undo` | `templates/default` |
+| `add-auth-and-starter-schema` | [#21](https://github.com/mcande21/vibestack/issues/21) | template | Sign-in and the first table | FR-SCAF-006, FR-SCAF-007 | `add-template-app`, `spike-supabase-automation` | `add-template-loop`, `add-app-shell`, `add-setup-supabase` | `templates/default` |
+| `add-agent-guides-to-template` | [#23](https://github.com/mcande21/vibestack/issues/23) | agent | The guide a person's agent reads | FR-FLOW-001, FR-FLOW-010 | `add-template-app` | `add-skill-checks`, `add-agent-runs`, `add-workflow-layer`, `add-conventions-build`, `add-ship-and-undo` | `templates/default` |
 
 ## Wave 2
 
 | Item | Issue | Track | What it does | Requirements | Needs | Unblocks | Touches |
 |---|---|---|---|---|---|---|---|
-| `add-test-harness` | [#14](https://github.com/mcande21/vibestack/issues/14) | commands | The test harness for building Plumbwell | Spec 12.2; the decision record that research-test-architecture proposes | `research-test-architecture`, `add-template-app`, `add-runtime-cli` | `verify-phase-1` | `scripts`, `packages` |
+| `add-test-harness` | [#14](https://github.com/mcande21/vibestack/issues/14) | commands | The test harness: shared pieces and the command loop | Spec 12.2; decision record 0012 (proposed) | `research-test-architecture`, `add-template-app`, `add-runtime-cli` | `add-template-loop`, `add-skill-checks`, `add-test-systems`, `add-test-sandbox`, `add-agent-runs`, `verify-phase-1` | `scripts`, `packages` |
 | `add-assessment` | [#16](https://github.com/mcande21/vibestack/issues/16) | commands | The assessment of where the agent is | FR-SCAF-013 | `add-scaffold-command`, `spike-cloud-agents` | `verify-phase-1` | `packages/create-plumbwell` |
 | `add-temporary-deploy` | [#17](https://github.com/mcande21/vibestack/issues/17) | commands | A live address before any sign-up | FR-SCAF-010 | `add-scaffold-command`, `spike-cloud-agents` | `verify-phase-1` | `packages/create-plumbwell` |
 | `add-secret-capture` | [#19](https://github.com/mcande21/vibestack/issues/19) | commands | Secrets: named, checked, never read out | FR-CONC-002, FR-CONC-003 | `add-runtime-cli`, `spike-cloud-agents`, `add-doctor` | `add-library-foundation` | `packages/plumbwell`, `skills` |
 | `add-app-shell` | [#22](https://github.com/mcande21/vibestack/issues/22) | template | The app shell | FR-UI-001, FR-UI-004, FR-UI-005, FR-UI-007 | `add-auth-and-starter-schema`, `add-design-file` | `verify-phase-1` | `templates/default` |
 | `add-workflow-layer` | [#24](https://github.com/mcande21/vibestack/issues/24) | agent | OpenSpec and Superpowers in a generated app | FR-FLOW-003, FR-FLOW-004, FR-FLOW-005, FR-FLOW-011, FR-FLOW-012, FR-FLOW-013 | `add-agent-guides-to-template`, `spike-agent-surfaces` | `add-design-checks`, `add-set-up-change`, `add-library-foundation` | `templates/default` |
 | `add-conventions-build` | [#25](https://github.com/mcande21/vibestack/issues/25) | method | plumbwell conventions build | FR-METH-007 | `add-conventions-catalogue`, `add-runtime-cli`, `add-agent-guides-to-template` | `add-method-to-template`, `add-checks` | `packages/plumbwell`, `templates/default` |
-| `add-setup-flow` | [#32](https://github.com/mcande21/vibestack/issues/32) | setup | plumbwell setup: the frame | FR-SCAF-004, FR-SCAF-014 | `add-doctor`, `spike-cloud-agents` | `add-setup-github`, `add-setup-supabase`, `add-service-connections`, `add-error-catalogue` | `packages/plumbwell` |
-| `add-concierge` | [#38](https://github.com/mcande21/vibestack/issues/38) | agent | The concierge | FR-CONC-001, FR-CONC-007 | `add-doctor` | `add-error-catalogue`, `add-library-foundation` | `skills` |
+| `add-setup-flow` | [#32](https://github.com/mcande21/vibestack/issues/32) | setup | plumbwell setup: the frame | FR-SCAF-004, FR-SCAF-014 | `add-doctor`, `spike-cloud-agents` | `add-test-sandbox`, `add-setup-github`, `add-setup-supabase`, `add-service-connections`, `add-error-catalogue` | `packages/plumbwell` |
+| `add-concierge` | [#38](https://github.com/mcande21/vibestack/issues/38) | agent | The concierge | FR-CONC-001, FR-CONC-007 | `add-doctor` | `add-agent-runs`, `add-error-catalogue`, `add-library-foundation` | `skills` |
 
 ## Wave 3
 
 | Item | Issue | Track | What it does | Requirements | Needs | Unblocks | Touches |
 |---|---|---|---|---|---|---|---|
+| `add-template-loop` |  | template | A fast loop for the template, in place | Spec 12.2; decision record 0012 (proposed); D25, D42 | `add-test-harness`, `add-auth-and-starter-schema` |  | `scripts`, `templates` |
+| `add-skill-checks` |  | agent | Check every skill's file before every commit | Spec 12.2; decision record 0012 (proposed); spec 6.2, 9.1 | `add-test-harness`, `add-doctor`, `add-agent-guides-to-template` |  | `scripts`, `skills` |
+| `add-test-systems` |  | commands | The command loop on Windows and macOS, and a check against the real tools | Spec 12.2; decision record 0012 (proposed); spec 9.3; D43 | `add-test-harness` |  | `scripts` |
+| `add-test-sandbox` |  | setup | A sandbox of real accounts for trying set-up | Spec 12.2; decision record 0012 (proposed); spec 11.2; D46 | `add-test-harness`, `add-setup-flow` |  | `scripts` |
+| `add-agent-runs` |  | agent | Run an agent on what we ship, and score what it did | Spec 12.2; decision record 0012 (proposed); spec 12.1; D47, D48 | `add-test-harness`, `research-test-agent-runs`, `add-agent-guides-to-template`, `add-concierge` |  | `scripts`, `skills` |
 | `add-method-to-template` | [#26](https://github.com/mcande21/vibestack/issues/26) | method | Decision records and directory guides in a generated app | FR-METH-002, FR-METH-003 | `add-conventions-build` | `verify-phase-1` | `packages/plumbwell`, `templates/default` |
 | `add-checks` | [#27](https://github.com/mcande21/vibestack/issues/27) | method | plumbwell check and its fix messages | FR-METH-004, FR-METH-008, FR-FLOW-007 | `add-conventions-build`, `spike-supabase-automation` | `add-design-checks`, `add-check-runners`, `add-agent-hooks`, `add-owned-files` | `packages/plumbwell` |
 | `add-setup-github` | [#33](https://github.com/mcande21/vibestack/issues/33) | setup | Set-up: GitHub | FR-SCAF-009 | `add-setup-flow` | `add-setup-vercel` | `packages/plumbwell` |
@@ -114,6 +119,7 @@ flowchart LR
   end
   subgraph template["The app a person receives"]
     add-template-app
+    add-template-loop
     add-design-file
     add-auth-and-starter-schema
     add-app-shell
@@ -121,6 +127,7 @@ flowchart LR
   subgraph commands["The two commands"]
     add-runtime-cli
     add-test-harness
+    add-test-systems
     add-scaffold-command
     add-assessment
     add-temporary-deploy
@@ -138,6 +145,7 @@ flowchart LR
     add-owned-files
   end
   subgraph setup["Set-up and release"]
+    add-test-sandbox
     add-setup-flow
     add-setup-github
     add-setup-supabase
@@ -146,6 +154,8 @@ flowchart LR
     add-ship-and-undo
   end
   subgraph agent["What the person's agent reads"]
+    add-skill-checks
+    add-agent-runs
     add-agent-guides-to-template
     add-workflow-layer
     add-concierge
@@ -163,6 +173,18 @@ flowchart LR
   research-test-architecture --> add-test-harness
   add-template-app --> add-test-harness
   add-runtime-cli --> add-test-harness
+  add-test-harness --> add-template-loop
+  add-auth-and-starter-schema --> add-template-loop
+  add-test-harness --> add-skill-checks
+  add-doctor --> add-skill-checks
+  add-agent-guides-to-template --> add-skill-checks
+  add-test-harness --> add-test-systems
+  add-test-harness --> add-test-sandbox
+  add-setup-flow --> add-test-sandbox
+  add-test-harness --> add-agent-runs
+  research-test-agent-runs --> add-agent-runs
+  add-agent-guides-to-template --> add-agent-runs
+  add-concierge --> add-agent-runs
   add-template-app --> add-scaffold-command
   add-runtime-cli --> add-scaffold-command
   add-scaffold-command --> add-assessment

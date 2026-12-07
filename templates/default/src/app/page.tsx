@@ -22,7 +22,7 @@ export default function LandingPage() {
           <CircleCheckIcon aria-hidden="true" />
           Your app is running
         </Badge>
-        <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+        <h1 className="text-3xl text-balance sm:text-4xl">
           {APP_NAME}
         </h1>
         <p className="text-base text-pretty text-muted-foreground">

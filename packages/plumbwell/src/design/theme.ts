@@ -78,7 +78,10 @@ export function deriveDark(light: Colours, stated: Partial<Colours> = {}): Colou
     (isTint(light.primary)
       ? withLightness(light.primary, 0.922)
       : readableOn(
-          withLightness(light.primary, Math.max(toOklch(mustParse(light.primary)).l, DARK_LIGHTNESS.colour)),
+          withLightness(
+            light.primary,
+            Math.max(toOklch(mustParse(light.primary)).l, DARK_LIGHTNESS.colour),
+          ),
           () => mustParse(dark.background),
         ));
 
@@ -222,9 +225,13 @@ export function renderThemeBlock(tokens: DesignTokens): string {
     ...variables.map(([name, value]) => `  --${name}: ${value};`),
     "}",
   ];
-  return [START_LINE, ...rule(":root", theme.light), "", ...rule(".dark", theme.dark), END_LINE].join(
-    "\n",
-  );
+  return [
+    START_LINE,
+    ...rule(":root", theme.light),
+    "",
+    ...rule(".dark", theme.dark),
+    END_LINE,
+  ].join("\n");
 }
 
 interface Marked {

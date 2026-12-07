@@ -114,12 +114,14 @@ export function parseDesignFile(text: string): Parsed {
       heading: {
         family: read.family("typography.heading.fontFamily") ?? "",
         weight: read.weight("typography.heading.fontWeight") ?? TYPE_DEFAULTS.headingWeight,
-        tracking: read.length("typography.heading.letterSpacing", false) ?? TYPE_DEFAULTS.headingTracking,
+        tracking:
+          read.length("typography.heading.letterSpacing", false) ?? TYPE_DEFAULTS.headingTracking,
       },
       body: {
         family: read.family("typography.body.fontFamily") ?? "",
         size: read.length("typography.body.fontSize", false) ?? rem(TYPE_DEFAULTS.bodySize),
-        leading: read.length("typography.body.lineHeight", false, true) ?? TYPE_DEFAULTS.bodyLeading,
+        leading:
+          read.length("typography.body.lineHeight", false, true) ?? TYPE_DEFAULTS.bodyLeading,
       },
       mono: { family: read.family("typography.mono.fontFamily") ?? "" },
     },
@@ -196,10 +198,10 @@ function readBlock(block: Block, problems: Problem[]): Map<string, Node> {
       return;
     }
     if (value !== "") node.value = value;
-    const siblings = parent === undefined ? root : (parent.node.children ??= new Map());
-    if (parent?.node.value !== undefined) {
-      problems.push({ line, token: path, say: `"${parent.path}" has a value and tokens under it; keep one` });
-      return;
+    let siblings = root;
+    if (parent !== undefined) {
+      parent.node.children ??= new Map();
+      siblings = parent.node.children;
     }
     if (siblings.has(key)) {
       problems.push({ line, token: path, say: `"${path}" is written twice; keep one` });
@@ -385,7 +387,12 @@ class Reader {
   }
 
   /** A length as CSS. `plainNumber` allows a number with no unit; `numberIsPixels` reads it as pixels. */
-  length(path: string, required: boolean, plainNumber = false, numberIsPixels = false): string | undefined {
+  length(
+    path: string,
+    required: boolean,
+    plainNumber = false,
+    numberIsPixels = false,
+  ): string | undefined {
     const found = this.value(path, required);
     if (found === undefined) return undefined;
     if (LENGTH.test(found.text)) return rem(found.text);

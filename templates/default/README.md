@@ -34,4 +34,6 @@ Then open <http://localhost:3000>.
 | `src/server/queries/` | Everything that reads data |
 | `src/types/` | Types generated from the database |
 
-Colours, type and corner radius are tokens in `src/app/globals.css`, for light and dark.
+## The look
+
+`DESIGN.md` says how the app looks: its colours, fonts, corners and spacing, and why. The theme in `src/app/globals.css`, light and dark, is written from it, between two comments that mark the generated part. Change `DESIGN.md`, never that part, and then run `npx plumbwell design build`. To choose the look again from a few plain answers, run `npx plumbwell design init`.

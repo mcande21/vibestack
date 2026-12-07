@@ -1,19 +1,29 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Nunito, Source_Serif_4 } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { APP_DESCRIPTION, APP_NAME } from "@/lib/app-config";
 import "./globals.css";
 
-const fontSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const fontMono = Geist_Mono({
+// DESIGN.md names the fonts and the theme finds each one by its variable: "--font-" and
+// the font's name in lower case with hyphens. A font the look does not use costs nothing:
+// a browser fetches a font only when a page shows text in it.
+const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
+const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
+const nunito = Nunito({
+  variable: "--font-nunito",
+  subsets: ["latin"],
+  preload: false,
+});
+const sourceSerif = Source_Serif_4({
+  variable: "--font-source-serif-4",
+  subsets: ["latin"],
+  preload: false,
+});
+const fonts = [geist, geistMono, nunito, sourceSerif];
 
 export const metadata: Metadata = {
   title: {
@@ -34,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // markup and the browser's differ on this one element by design.
     <html
       lang="en"
-      className={`${fontSans.variable} ${fontMono.variable} h-full antialiased`}
+      className={`${fonts.map((font) => font.variable).join(" ")} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col">

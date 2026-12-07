@@ -76,7 +76,7 @@ It changes one thing a guide states: a test file under `packages` may import fro
 
 | | Seconds | From |
 |---|---|---|
-| `pnpm check` before this change | About 7 | `docs/research/testing-architecture.md`, section 3 |
+| `pnpm check` before this change | About 6 | `docs/research/testing-architecture.md`, section 3 |
 | Added to `pnpm check` | About 0.25 | Tried in the study: 0.006 for boundary tests, 0.2 to load the schema checker, milliseconds for the gate |
 | `pnpm test:commands` | About 3.5 | Tried in the study: 20 tests in 2.2 to 2.5, with a build and a pack |
 
