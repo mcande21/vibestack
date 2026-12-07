@@ -101,6 +101,7 @@ export function machine(setup: Machine = {}) {
       files.add(`${target}/package.json`);
       files.add(`${target}/.plumbwell/project.json`);
     },
+    close: () => {},
   };
   return { system, ran, copied, questions, files };
 }

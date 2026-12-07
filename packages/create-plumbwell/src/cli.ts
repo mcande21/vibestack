@@ -15,7 +15,7 @@ import { VERSION } from "./version.js";
 export async function run(argv: string[], io: Io, system: System): Promise<number> {
   const safe = hideSecretsIn(io);
   const args = parseArguments(argv);
-  const result = await resultOf(args, safe, system);
+  const result = await resultOf(args, safe, system).finally(() => system.close());
   print(result, args.json, safe);
   return exitCodeOf(result);
 }

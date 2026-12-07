@@ -16,6 +16,8 @@ export interface Io {
   env: Readonly<Record<string, string | undefined>>;
   /** The folder the command was started in. A stand-in may leave it out; it then means "here". */
   cwd?: string;
+  /** Asks a person one question and gives their answer. Only there when there is a terminal to ask in. */
+  ask?: (question: string) => Promise<string>;
 }
 
 export const SECRET_NAME_ENDINGS = ["_KEY", "_SECRET", "_TOKEN", "_PASSWORD"];
