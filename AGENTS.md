@@ -7,7 +7,7 @@ Plumbwell gives a non-technical builder a production-ready Next.js, Supabase and
 - `docs/spec/01-product-specification.md` is the product specification. It is the source of intent. `docs/build/decisions.md` overrides it where they differ.
 - `docs/conventions.md` is how everything here is named, shaped and built. `docs/decisions/README.md` lists the decision records behind it. Read both before you plan; every directory guide sends you to them.
 - `openspec/` holds planned and completed work. See `openspec/README.md`. The first phase is planned there as changes; `docs/build/build-plan.md` shows which are under way.
-- The first pieces are built; most of the specification is not. `packages/create-plumbwell` checks the machine, copies the template, installs and makes the first commit. `packages/plumbwell` holds the contract every subcommand keeps and has `doctor` (machine and safety checks), `design build` and `design init`. `templates/default` is a Next.js app with its primitives, first page, `DESIGN.md` with the theme generated from it, and the guide a person's agent reads; no sign-in or database yet. `conventions` holds the 47 rules a generated app starts with; nothing assembles them yet. `skills` holds `plumb-status`. `README.md` lists what is installed.
+- The first pieces are built; most of the specification is not. `packages/create-plumbwell` checks the machine, copies the template, installs and makes the first commit. `packages/plumbwell` holds the contract every subcommand keeps and has `doctor` (machine and safety checks), `design build`, `design init` and `conventions build`. `templates/default` is a Next.js app with its primitives, first page, `DESIGN.md` with the theme generated from it, the guide a person's agent reads with its directory guides and conventions built from the catalogue, and OpenSpec and Superpowers' skills pinned; no sign-in or database yet. `conventions` holds the 47 rules a generated app starts with. `skills` holds `plumb-status` and `plumb-concierge`; nothing copies them into the template yet. `README.md` lists what is installed.
 - The owner's WildSignal repository is the model for how this one is organised. It is a separate product; do not copy product code from it.
 
 ## How work is done here
@@ -64,6 +64,7 @@ Node.js 22.20 or later and pnpm 10.
 | `pnpm conventions:check` | Checks every rule file in `conventions` against the format (part of `pnpm check`) |
 | `pnpm template:check` | Proves a fresh copy of the template installs, type-checks, lints, tests and builds with no edits. About a minute; not part of `pnpm check` |
 | `pnpm --filter create-plumbwell contract:copy` | Copies the contract files from `packages/plumbwell` into `create-plumbwell`. Run it after editing either; a unit test fails when they differ |
+| `pnpm --filter plumbwell conventions:copy` | Copies `conventions/base` into the template's `plumb-conventions` skill. Run it after editing a rule; a unit test fails when they differ |
 | `pnpm roadmap:build` | Writes `docs/build/build-plan.md` from `docs/build/roadmap.json`. `pnpm roadmap:check` (part of `pnpm check`) fails when it is stale or a change is missing from the roadmap |
 
 Set `OPENSPEC_TELEMETRY=0` when you run these. The OpenSpec skills call `openspec` directly; install the same version globally: `npm install -g @fission-ai/openspec@2.2.0`.

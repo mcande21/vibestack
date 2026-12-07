@@ -29,13 +29,13 @@ Requirements covered: FR-METH-007. Phase: 1.
 
 - `packages/plumbwell`: a `conventions build` subcommand, one line in the registry.
 - `templates/default`: the copied base rules, `docs/conventions.md`, the conventions skill with its `references`, and the marked section of the root guide and of each directory guide that exists by then.
-- A command or script here that copies `conventions/base` into the template, and a check that the copies match (conventions, section 3).
+- A script of the `plumbwell` package that copies `conventions/base` into the template, and a unit test there that fails when the copies or the built files are out of step (conventions, section 3).
 - Guides affected: `packages/plumbwell/AGENTS.md` (a new command and what it may read), `templates/AGENTS.md` (generated files in the template and how they are refreshed), `conventions/AGENTS.md` (how a rule reaches an app).
 
 ## Out of scope
 
 - The rule files and their format: `add-conventions-catalogue`.
-- Creating a guide in every working directory, and `plumbwell guides check`: `add-method-to-template`. This change writes the "Conventions" section into guides that exist and reports a scope with no guide.
+- Creating a guide in every working directory, and `plumbwell guides check`: `add-method-to-template`. This change writes the "Conventions" section into guides that exist and reports a scope with no guide. So that the base set can be built at all, it adds a short guide (a heading, a sentence and the marked section) in the eight directories the base rules are scoped to; the rest of each guide is that change's.
 - Running the stale check from hooks: `add-check-runners`. Listing it among the `plumbwell check` subcommands: `add-checks`.
 - Rebuilding when a library entry is added or removed (FR-METH-006, phase 2). The build already reads rule files by `added_by`, so that change adds no new format.
 

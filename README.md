@@ -19,7 +19,7 @@ The repository holds the product specification, the OpenSpec set-up, the guides 
 | [`openspec/`](openspec/README.md) | Planned work (`changes/`) and built behaviour (`specs/`) |
 | [`AGENTS.md`](AGENTS.md) | The guide every coding agent reads first |
 | `packages/create-plumbwell/` | The command a person runs to get a new app |
-| `packages/plumbwell/` | The command a generated app carries; today `doctor` and the design commands |
+| `packages/plumbwell/` | The command a generated app carries; today `doctor`, the design commands and `conventions build` |
 | `skills/` | Plumbwell's own skills, written once and copied into the template and plugins |
 | `library/` | DevOps and best-practice entries a person adds when they need one |
 | `plugins/` | Optional wrappers for agents that have a plugin system |

@@ -33,6 +33,11 @@ The owner ruled on the first wave of research (`docs/build/decisions.md`). Build
 - [ ] 4.2 `access-rules`, the hosted part: run the advisors with the remote flag, turn each finding into a failure with its rule id and fix.
 - [ ] 4.3 Add the command and flag relied on to the product specification's section 15, with the date checked.
 
+## 4b. From `add-workflow-layer` (7 December 2026)
+
+- [ ] 4b.1 A `changes` check rule: a proposal in an open change with no access section fails, with the fix message. OpenSpec does not enforce it (`openspec/changes/add-workflow-layer/design.md`).
+- [ ] 4b.2 Unit tests for that rule.
+
 ## 5. Finish
 
 - [ ] 5.1 A check in this repository that every `check` field in `conventions` names a registered check.

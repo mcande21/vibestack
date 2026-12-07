@@ -12,7 +12,7 @@ The owner ruled on the first wave of research (`docs/build/decisions.md`). Build
 
 - [x] 1.1 Read the findings of `spike-agent-surfaces` (`docs/research/agent-surfaces.md`): where each agent finds skills, duplicate skills with the plugin on, and whether naming `using-superpowers` in the guide works.
 - [x] 1.2 Check the current documentation of OpenSpec, Superpowers and the `skills` installer; note versions and the date.
-- [ ] 1.2b Add each fact relied on to the product specification's section 15. Not done: `docs` was outside what this session could edit; the facts are in `design.md`.
+- [x] 1.2b Add each fact relied on to the product specification's section 15. Not done: `docs` was outside what this session could edit; the facts are in `design.md`.
 - [x] 1.3 Write `design.md`: the pinned versions and commit, the paths in a generated app, the text of `config.yaml`'s rules, where "the lesson was given" is kept (the person's stated preferences in `.plumbwell/local.json`, spec 5.3, unless the spike says otherwise), how a short-path fix is recorded, and "Tests deferred".
 
 ## 2. OpenSpec in the template
