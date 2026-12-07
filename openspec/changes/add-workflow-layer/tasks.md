@@ -1,5 +1,12 @@
 # Tasks
 
+## 0. Rulings of 7 December 2026
+
+The owner ruled on the first wave of research (`docs/build/decisions.md`). Build each of these with the group it belongs to.
+
+- [ ] 0.1 Have the `skills` installer also write the pinned skills where the one agent that does not read `.agents/skills/` looks; try it on Windows (D34).
+- [ ] 0.2 Say nothing against the Superpowers plugin beside the pinned copies: it is allowed (D35).
+
 ## 1. Read, then design
 
 - [ ] 1.1 Read the findings of `spike-agent-surfaces` (`docs/research/agent-surfaces.md`): where each agent finds skills, duplicate skills with the plugin on, and whether naming `using-superpowers` in the guide works.

@@ -37,6 +37,13 @@ A generated app SHALL carry a hook file for each supported agent by default. Eac
 - **THEN** the agent's work is not blocked by the missing command
 - **AND** the output says in one sentence to install the app's packages
 
+#### Scenario: Two agents' hook files fire for one edit
+
+- **GIVEN** an agent that loads its own hook file and another agent's
+- **WHEN** one edit sets both off
+- **THEN** the check's result is the same as if it had run once
+- **AND** a fault blocks with the exit code every supported agent treats as a block
+
 ### Requirement: The session starts from what is true
 
 Where an agent can run a command by itself when a session starts, the shipped hook SHALL run `plumbwell doctor --json --quick` and give the result to the agent. (spec 5.5)

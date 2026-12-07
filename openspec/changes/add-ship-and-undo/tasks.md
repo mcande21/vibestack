@@ -1,5 +1,15 @@
 # Tasks
 
+## 0. Rulings of 7 December 2026
+
+The owner ruled on the first wave of research (`docs/build/decisions.md`). Build each of these with the group it belongs to.
+
+- [ ] 0.1 "Ship it" moves the `release` branch to the staged commit; nothing else writes to `release` (D28).
+- [ ] 0.2 Undo reaches one step; a second undo in a row changes nothing and offers to release an older version again (D29).
+- [ ] 0.3 After an undo, the next "ship it" must make the new version live: check the promotion step the research describes (D29).
+- [ ] 0.4 The first-release checklist tells the person to read Vercel's terms for what the free plan may be used for (D31).
+- [ ] 0.5 Apply production migrations by the web-only road where the database's port is refused (D24).
+
 ## 1. Design
 
 - [ ] 1.1 Read the findings of `spike-vercel-release`: how the staged version is put live, what undo can reach back to, how the staged version is tied to green checks.

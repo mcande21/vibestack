@@ -1,5 +1,14 @@
 # Tasks
 
+## 0. Rulings of 7 December 2026
+
+The owner ruled on the first wave of research (`docs/build/decisions.md`). Build each of these with the group it belongs to.
+
+- [ ] 0.1 Make a branch named `release` Vercel's production branch and the main branch staging on the development keys; try it on a free account and record the result (D28).
+- [ ] 0.2 Leave staging behind Vercel's sign-in and give a shareable link when asked (D30).
+- [ ] 0.3 Stop before creating anything on Vercel when the repository belongs to an organisation (D31).
+- [ ] 0.4 Try first, with a real account, whether a commit an agent authored deploys on the free plan, and report to the owner before building on it (D31).
+
 ## 1. Design
 
 - [ ] 1.1 Read the findings of `spike-vercel-release`: staging and production on the free plan, connecting the repository, adding a sensitive setting with no prompt on each shell.

@@ -46,8 +46,8 @@ Design waits on: `spike-cloud-agents`, which says what the command can read to t
 
 - D13 (how a person starts): answered, a line pasted into any agent. This change makes that line safe wherever it is pasted.
 - D18 (which agent gets a plugin first): answered, none. The assessment names no agent in its output.
-- From wave 0 research. D22: in a cloud agent the repository comes before the scaffold. Default: yes.
-- From wave 0 research. D33: how `--assess` learns that a machine will not last. Default: a small table of variable names, plus `--cloud` and `--local`.
+- D22: answered 7 Dec 2026 (from wave 0 research). In a cloud agent the repository comes before the scaffold and the temporary deploy; the local order is unchanged.
+- D33: answered 7 Dec 2026 (from wave 0 research). A small table of variable names, plus `--cloud` and `--local`.
 
 ## From wave 0 research
 

@@ -55,8 +55,8 @@ Requirements covered: FR-FLOW-003, FR-FLOW-004, FR-FLOW-005, FR-FLOW-011, FR-FLO
 - D17 (which Superpowers skills): answered, all of them.
 - D15 (how a library entry is fetched): answered, the `skills` installer; this change uses the same installer and lock file.
 - D12 (package manager of a generated app): answered, npm.
-- From wave 0 research. D34: links or copies in `.claude/skills/`.
-- From wave 0 research. D35: the plugin turned on beside the pinned copies.
+- D34: answered 7 Dec 2026 (from wave 0 research). What the `skills` installer writes, compared with the lock file by `doctor`.
+- D35: answered 7 Dec 2026 (from wave 0 research). Allowed; `doctor` mentions it once.
 
 ## From wave 0 research
 

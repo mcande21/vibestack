@@ -48,7 +48,7 @@ Design waits on: `spike-agent-surfaces` (where each agent reads a project's MCP 
 
 - D4 (pieces or vendors' bundles): answered, both: pinned pieces always, bundles offered as well. This change builds the pinned pieces.
 - D18 (which agent gets a plugin first): answered, none. Nothing here depends on one agent.
-- From wave 0 research. D21: which third agent.
+- D21: answered 7 Dec 2026 (from wave 0 research). The specification's list of agents stands; the third is checked by hand before anything is built for it.
 
 ## From wave 0 research
 

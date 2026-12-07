@@ -1,5 +1,12 @@
 # Tasks
 
+## 0. Rulings of 7 December 2026
+
+The owner ruled on the first wave of research (`docs/build/decisions.md`). Build each of these with the group it belongs to.
+
+- [ ] 0.1 Compare the second skills folder with the lock file as well (D34).
+- [ ] 0.2 Mention once, as a note and not a fault, when the Superpowers plugin is on beside the pinned copies (D35).
+
 ## 1. The frame
 
 - [ ] 1.1 Read `packages/plumbwell/AGENTS.md` and `skills/AGENTS.md`.

@@ -1,5 +1,12 @@
 # Tasks
 
+## 0. Rulings of 7 December 2026
+
+The owner ruled on the first wave of research (`docs/build/decisions.md`). Build each of these with the group it belongs to.
+
+- [ ] 0.1 In a cloud agent, deploy from inside the repository the session was opened on (D22).
+- [ ] 0.2 Where the host is blocked, say so in one sentence, give the one step that allows it, and go on: the deploy is never a gate (D32).
+
 ## 1. Prepare
 
 - [ ] 1.1 Read the findings of `spike-cloud-agents` (`docs/research/cloud-agents.md`) on the temporary deploy and correct this proposal and its spec where they differ. If it works in no supported cloud agent, stop and ask the owner.

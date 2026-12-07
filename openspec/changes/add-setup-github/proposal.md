@@ -48,8 +48,8 @@ Design waits on: `spike-cloud-agents` (how the agent gets access to a repository
 ## Open questions
 
 - None of the rows in `docs/build/open-questions.md` is open for this change. The owner's ruling of 4 December 2026 that GitHub is required stands.
-- From wave 0 research. D22: the repository before the scaffold in a cloud agent.
-- From wave 0 research. D31: the organisation-owned repository wall.
+- D22: answered 7 Dec 2026 (from wave 0 research). In a cloud agent the repository comes before the scaffold and the temporary deploy; the local order is unchanged.
+- D31: answered 7 Dec 2026 (from wave 0 research). Set-up finds an organisation-owned repository before creating anything on Vercel; whether an agent-authored commit deploys is the first thing tried with a real account; the first-release checklist points to Vercel's terms.
 
 ## From wave 0 research
 

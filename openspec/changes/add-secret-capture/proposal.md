@@ -48,7 +48,7 @@ Design waits on: `spike-cloud-agents`, which finds how each environment places a
 ## Open questions
 
 - D2 (how secrets are captured): answered, terminal prompt first and chat paste as a disclosed fallback; narrowed by decision record 0011 so that the agent's own environment comes before both.
-- From wave 0 research. D23: where a Supabase token sits in a cloud agent. Default: the agent's secret settings; a plain variable only where there is nothing better, said plainly.
+- D23: answered 7 Dec 2026 (from wave 0 research). A token kept where the agent's environment keeps secrets; a plain variable only where there is nothing better, said plainly, narrowest token, with a reminder to remove it.
 
 ## From wave 0 research
 

@@ -47,7 +47,7 @@ Requirements covered: FR-SCAF-001, FR-SCAF-002. Phase: 1.
 - D11 (licence): deferred. Default: nothing is published; the walk-throughs run the command from this repository.
 - D12 (package manager of a generated app): answered, npm.
 - D13 (how a person starts): answered, a line pasted into any agent runs `npx create-plumbwell`.
-- From wave 0 research. D22: in a cloud agent the repository comes before the scaffold.
+- D22: answered 7 Dec 2026 (from wave 0 research). In a cloud agent the repository comes before the scaffold and the temporary deploy; the local order is unchanged.
 
 ## From wave 0 research
 

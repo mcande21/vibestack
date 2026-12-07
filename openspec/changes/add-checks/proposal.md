@@ -54,8 +54,8 @@ Design waits on: `spike-supabase-automation`, for how the database advisors run 
 
 - D3 and D20 (data access): answered. The boundary check allows the sign-in client and the two accepted exceptions (decision record 0007).
 - D2 (how secrets are captured): answered. The `secrets` fix message says to keep the key where the agent's environment keeps secrets, and names no one agent's feature (decision record 0011).
-- From wave 0 research. D27: which command is the advisors check. Default: `db advisors` for now.
-- From wave 0 research. D25: what runs the access-rule tests.
+- D27: answered 7 Dec 2026 (from wave 0 research). `supabase db advisors` for now.
+- D25: answered 7 Dec 2026 (from wave 0 research). Two tiers: an in-process Postgres before every commit, the app's own client against the development project before a merge; never `supabase test db`.
 
 ## From wave 0 research
 

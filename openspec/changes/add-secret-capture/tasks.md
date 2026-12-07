@@ -1,5 +1,11 @@
 # Tasks
 
+## 0. Rulings of 7 December 2026
+
+The owner ruled on the first wave of research (`docs/build/decisions.md`). Build each of these with the group it belongs to.
+
+- [ ] 0.1 Name the Supabase token as a secret the agent's environment keeps; where only a plain variable exists, say so plainly and remind the person to remove it after set-up (D23).
+
 ## 1. Prepare
 
 - [ ] 1.1 Read the findings of `spike-cloud-agents` (`docs/research/cloud-agents.md`) on how a secret is placed and read, and correct this proposal and its spec where they differ.

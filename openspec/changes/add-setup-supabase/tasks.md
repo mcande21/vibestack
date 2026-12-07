@@ -1,5 +1,12 @@
 # Tasks
 
+## 0. Rulings of 7 December 2026
+
+The owner ruled on the first wave of research (`docs/build/decisions.md`). Build each of these with the group it belongs to.
+
+- [ ] 0.1 In a cloud agent, sign-in is a token kept where the agent's environment keeps secrets; a plain variable only where there is nothing better, said plainly, with the narrowest token and a reminder to remove it (D23).
+- [ ] 0.2 Where the database's own port is refused, apply migrations by a road that needs only web traffic; try it against a hosted project and record what worked in `design.md` (D24).
+
 ## 1. Design
 
 - [ ] 1.1 Read the findings of `spike-supabase-automation`: the exact commands that run with no Docker, creating a project with no prompt, the password, the sign-in addresses.

@@ -50,8 +50,8 @@ Design waits on: `spike-cloud-agents` for how a cloud agent is recognised and wh
 - D1 (Supabase directly or through the Marketplace): answered, directly. The frame does not care.
 - D2 (how secrets are captured): answered, then narrowed by decision record 0011: the agent's own environment first, the hidden prompt as the local fallback.
 - D13 (how a person starts): answered, a line pasted into any agent. Set-up must therefore run with no terminal to prompt in.
-- From wave 0 research. D22: in a cloud agent the repository comes before the scaffold, so the GitHub step may already be done when set-up starts.
-- From wave 0 research. D23 and D24: the Supabase token, and migrations where the database's port is refused.
+- D22: answered 7 Dec 2026 (from wave 0 research). In a cloud agent the repository comes before the scaffold and the temporary deploy; the local order is unchanged.
+- D23 and D24: answered 7 Dec 2026 (from wave 0 research). D23: a token kept where the agent's environment keeps secrets; a plain variable only where there is nothing better, said plainly, narrowest token, with a reminder to remove it. D24: a road that needs only web traffic (the agent's own connection to Supabase, or continuous integration); to be confirmed by a trial against a hosted project.
 
 ## From wave 0 research
 

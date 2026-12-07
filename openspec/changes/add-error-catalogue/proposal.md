@@ -48,7 +48,7 @@ Requirements covered: FR-CONC-005, FR-CONC-006. Phase: 1.
 
 - D7 (two databases): answered; two free projects means the free-project limit is the first limit most people meet, and the development database is the one that pauses.
 - D10 (telemetry): none; an unrecognised failure is not reported anywhere.
-- From wave 0 research. D31: the free plan's walls.
+- D31: answered 7 Dec 2026 (from wave 0 research). Set-up finds an organisation-owned repository before creating anything on Vercel; whether an agent-authored commit deploys is the first thing tried with a real account; the first-release checklist points to Vercel's terms.
 
 ## From wave 0 research
 

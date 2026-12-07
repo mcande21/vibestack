@@ -118,6 +118,13 @@ After a merge the agent SHALL give the person the staging address and a list of 
 - **WHEN** `plumbwell undo` is run
 - **THEN** it exits 1 saying there is no earlier version to put back, and changes nothing
 
+#### Scenario: A second undo in a row
+
+- **GIVEN** an undo has just been done and no release has followed it
+- **WHEN** the person asks to undo again
+- **THEN** nothing is changed
+- **AND** the result says only one step can be undone at once and offers to release an older version again, saying it takes a few minutes
+
 ### Requirement: The first release runs a checklist
 
 The first time the person says "ship it", the agent SHALL run a release checklist before releasing: the email service, the sign-in settings for real users, and the limits of the plans the app is on, in plain words with links to the current pricing pages. It SHALL offer a custom domain. Nothing on the checklist SHALL be bought, upgraded or changed without the person's yes. (FR-FLOW-009; spec 4.3, 10, 11.1)

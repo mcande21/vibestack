@@ -51,8 +51,8 @@ Design waits on: `spike-agent-surfaces`, for each agent's hook file, events and 
 
 - D18 (which agent gets a plugin first): answered, none. These are files in the app, not a plugin.
 - D4 (vendors' pieces or bundles): answered, both. The hook files do not rely on a vendor's bundle being present.
-- From wave 0 research. D21: which third agent, and which of its programs.
-- From wave 0 research. D36: an adapter for each agent when two can fire in one.
+- D21: answered 7 Dec 2026 (from wave 0 research). The specification's list of agents stands; the third is checked by hand before anything is built for it.
+- D36: answered 7 Dec 2026 (from wave 0 research). An adapter ships for each agent; `plumbwell hook` is safe to run twice and exits 2 to block.
 
 ## From wave 0 research
 

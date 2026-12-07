@@ -51,8 +51,8 @@ Design waits on: `spike-vercel-release` (a release branch or a promoted deployme
 
 - None of the rows in `docs/build/open-questions.md` is open for this change. The owner's rulings of 4 December 2026 on merging, "ship it", undo and test email are the source.
 - How staging is kept apart from production on the free plan is the spike's question. Default until it reports: the main branch's deployment is staging.
-- From wave 0 research. D28 and D29: the release branch, and what a second undo does. FR-SHIP-003's "the previous version" is one step on the free plan.
-- From wave 0 research. D31: a commit an agent authored may not deploy on the free plan; to try first, since FR-SHIP-001 rests on it.
+- D28 and D29: answered 7 Dec 2026 (from wave 0 research). D28: a branch named `release` is production and main is staging; to be confirmed on a free account. D29: undo reaches one step; a second undo in a row offers to release an older version again.
+- D31: answered 7 Dec 2026 (from wave 0 research). Set-up finds an organisation-owned repository before creating anything on Vercel; whether an agent-authored commit deploys is the first thing tried with a real account; the first-release checklist points to Vercel's terms.
 
 ## From wave 0 research
 

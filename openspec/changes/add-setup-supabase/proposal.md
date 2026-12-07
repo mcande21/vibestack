@@ -54,8 +54,8 @@ Design waits on: `spike-supabase-automation` (which commands run with no Docker,
 - D1: answered, directly with the Supabase tools.
 - D7: answered, two projects from the first day.
 - Where the generated database password lives is not a row yet; the spike answers it. Default until then: it is not kept by Plumbwell at all if no command needs it.
-- From wave 0 research. D24: how migrations are applied where the port is refused. Default: the agent's own connection to Supabase or continuous integration.
-- From wave 0 research. D23: sign-in by token in a cloud agent.
+- D24: answered 7 Dec 2026 (from wave 0 research). A road that needs only web traffic (the agent's own connection to Supabase, or continuous integration); to be confirmed by a trial against a hosted project.
+- D23: answered 7 Dec 2026 (from wave 0 research). A token kept where the agent's environment keeps secrets; a plain variable only where there is nothing better, said plainly, narrowest token, with a reminder to remove it.
 
 ## From wave 0 research
 

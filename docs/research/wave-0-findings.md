@@ -2,6 +2,8 @@
 
 Date: 4 December 2026. Status: a summary for the owner of nine research documents. Nothing in the product specification outside its section 15 has been changed.
 
+**The owner ruled on every question here on 7 December 2026.** The rulings are in `docs/build/decisions.md` and against D21 to D48 in `docs/build/open-questions.md`; the product specification (0.12.0) and the changes carry them. What follows is the record of what was found.
+
 ## Conclusion
 
 The design holds, with five places where it does not match what was found. Each needs the owner's ruling before the changes that depend on it are designed.

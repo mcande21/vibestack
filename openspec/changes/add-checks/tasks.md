@@ -1,5 +1,12 @@
 # Tasks
 
+## 0. Rulings of 7 December 2026
+
+The owner ruled on the first wave of research (`docs/build/decisions.md`). Build each of these with the group it belongs to.
+
+- [ ] 0.1 The advisors check uses `supabase db advisors` with the remote flag for now; keep the command in one place, since the tool plans to replace it (D27).
+- [ ] 0.2 Access-rule tests never call `supabase test db`: they run in an in-process Postgres, with a stand-in for the signed-in person (D25).
+
 ## 1. Read
 
 - [ ] 1.1 Read the findings of `spike-supabase-automation` in `docs/research/supabase-automation.md`. Write the advisors' part of `design.md` (the command, its flag, what it needs to sign in) and correct the rest where the findings differ.

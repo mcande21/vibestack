@@ -1,5 +1,11 @@
 # Tasks
 
+## 0. Rulings of 7 December 2026
+
+The owner ruled on the first wave of research (`docs/build/decisions.md`). Build each of these with the group it belongs to.
+
+- [ ] 0.1 Where the assessment says cloud, scaffold only inside the repository the session was opened on (D22).
+
 ## 1. Prepare
 
 - [ ] 1.1 Read `packages/create-plumbwell/AGENTS.md`, the contract in `openspec/changes/add-runtime-cli/design.md` as built, and the template's layout as `add-template-app` left it.

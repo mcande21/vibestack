@@ -53,9 +53,9 @@ Requirements covered: FR-UI-006. Phase: 1.
 
 - D4 (vendors' skills piece by piece or as bundles): answered, both; the pinned pieces are always installed.
 - D10 (telemetry): answered, none for now. The detector's own telemetry is turned off.
-- From wave 0 research. D38: the stock destructive colours fail contrast. Default: change them in the template.
-- From wave 0 research. D39: shadcn's skill joins the pinned set, its MCP server does not. Default: yes.
-- From wave 0 research. D40: text under 11 pixels on a control. Default: it advises.
+- D38: answered 7 Dec 2026 (from wave 0 research). The template changes the colour pair; the rule stays strict.
+- D39: answered 7 Dec 2026 (from wave 0 research). Shadcn's skill is pinned by commit; its MCP server is not.
+- D40: answered 7 Dec 2026 (from wave 0 research). It advises and never blocks.
 
 ## From wave 0 research
 

@@ -49,7 +49,7 @@ Design waits on: `research-test-architecture` and the owner's ruling on the reco
 ## Open questions
 
 - The question `research-test-architecture` adds to `docs/build/open-questions.md`: how Plumbwell is tested. Default until answered: as the root guide says today, and this change waits.
-- From wave 0 research. D42 to D46: what joins `pnpm check`, the other operating systems, the two libraries, the published shape, the sandbox.
+- D42 to D46: answered 7 Dec 2026 (from wave 0 research). D42: tests that start a process and the template's own checks stay out of `pnpm check`, each behind its own command. D43: Windows on pull requests that touch `packages` or `templates`; all three systems weekly and before a release. D44: a JSON Schema checker may be added for the harness; a package linter may not. D45: the `--json` shape is published as one versioned JSON Schema file in the `plumbwell` package. D46: the owner makes the sandbox accounts when ready; free plans; no shared project and no scheduled run yet.
 
 ## From wave 0 research
 

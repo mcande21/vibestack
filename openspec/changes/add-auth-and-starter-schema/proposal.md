@@ -50,8 +50,8 @@ Requirements covered: FR-SCAF-006, FR-SCAF-007. Phase: 1.
 - D3 (the data access layer): answered. Server Actions, `supabase-js` with the signed-in person's session, generated types; no ORM, no tRPC, no `DATABASE_URL`.
 - D7 (one database or two): answered, two from the first day.
 - D20 (is "the browser never talks to the database" absolute): answered. It is a rule of the app's code; Row Level Security is the lock.
-- From wave 0 research. D25: what runs the access-rule tests, since `supabase test db` needs Docker.
-- From wave 0 research. D24: applying the migration where the database's port is refused.
+- D25: answered 7 Dec 2026 (from wave 0 research). Two tiers: an in-process Postgres before every commit, the app's own client against the development project before a merge; never `supabase test db`.
+- D24: answered 7 Dec 2026 (from wave 0 research). A road that needs only web traffic (the agent's own connection to Supabase, or continuous integration); to be confirmed by a trial against a hosted project.
 
 ## From wave 0 research
 

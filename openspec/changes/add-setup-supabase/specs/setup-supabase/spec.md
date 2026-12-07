@@ -57,6 +57,13 @@ Set-up SHALL check for a sign-in to Supabase and, where there is none, stop with
 - **WHEN** set-up checks it
 - **THEN** the step is not satisfied and the person is asked to sign in again
 
+#### Scenario: The agent has nowhere better than a plain variable
+
+- **GIVEN** a cloud agent whose environment has no place for secrets but a plain variable
+- **WHEN** set-up asks for the Supabase token
+- **THEN** it says plainly that the token will sit in a plain variable and who can read it
+- **AND** it asks for the narrowest token the service offers, and reminds the person to remove it when set-up is done
+
 ### Requirement: The right keys go to the right place
 
 Set-up SHALL fetch each project's address, publishable key and secret key and write the development project's settings where the agent runs, in a file Git ignores or in the agent's own settings. It SHALL NOT use the legacy keys, SHALL NOT print a key, and SHALL NOT write the production project's secret key where development code runs. (spec 8.3, 8.4, 11)
@@ -88,6 +95,13 @@ Set-up SHALL apply the starter migration to the development project and to the p
 - **GIVEN** development is migrated and production cannot be reached
 - **WHEN** the migrate step runs
 - **THEN** set-up stops with a plain failure, and resuming applies the migration to production only
+
+#### Scenario: The database's own port cannot be reached
+
+- **GIVEN** an agent whose network refuses the database's own port
+- **WHEN** set-up reaches the migration
+- **THEN** it applies the migration by a road that needs only web traffic, or stops with the one step that does
+- **AND** it does not report the schema as applied until it has checked that it is
 
 ### Requirement: Sign-in addresses can be set to match where the app runs
 

@@ -50,7 +50,7 @@ Requirements covered: FR-FLOW-001, FR-FLOW-010. Phase: 1.
 - D6 (skill prefix): answered, `plumb-`.
 - D13 (how a person starts): answered, any agent; the guide may rely on nothing only one agent has.
 - D18 (which agent gets a plugin first): answered, none.
-- From wave 0 research. D37: Next.js's blocks in the shipped guide. Default: turned off, so the file is only ours.
+- D37: answered 7 Dec 2026 (from wave 0 research). Turned off in the template, so the file is only ours.
 
 ## From wave 0 research
 

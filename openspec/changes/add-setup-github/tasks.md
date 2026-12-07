@@ -1,5 +1,12 @@
 # Tasks
 
+## 0. Rulings of 7 December 2026
+
+The owner ruled on the first wave of research (`docs/build/decisions.md`). Build each of these with the group it belongs to.
+
+- [ ] 0.1 In a cloud agent the repository exists before the scaffold, so this step checks it and the agent's access and does not create one (D22).
+- [ ] 0.2 Find a repository owned by a GitHub organisation here, before anything is created on Vercel, and say the one thing to do (D31).
+
 ## 1. Design
 
 - [ ] 1.1 Read the findings of `spike-cloud-agents` on GitHub: sign-in by link, how a cloud agent is given a repository, what it may push and merge.

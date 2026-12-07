@@ -67,3 +67,10 @@ Every hook file and the continuous-integration file SHALL call `plumbwell hook <
 - **GIVEN** a hook file that calls `plumbwell hook` with an event that does not exist
 - **WHEN** it runs
 - **THEN** it exits 1 and says the event is not known, so that a mistyped hook never passes silently
+
+#### Scenario: Access-rule tests at a commit and before a merge
+
+- **GIVEN** an app with access-rule tests
+- **WHEN** a commit is made
+- **THEN** the tests run in an in-process Postgres, needing no account, no network and no Docker
+- **AND** before a merge they also run through the app's own client against the development project

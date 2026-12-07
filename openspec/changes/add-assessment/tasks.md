@@ -1,5 +1,12 @@
 # Tasks
 
+## 0. Rulings of 7 December 2026
+
+The owner ruled on the first wave of research (`docs/build/decisions.md`). Build each of these with the group it belongs to.
+
+- [ ] 0.1 In a cloud agent with no repository, the report recommends getting a repository first and never a scaffold (D22).
+- [ ] 0.2 Cloud or local is read from a small table of variable names, one line per agent's environment, and `--cloud` and `--local` override it (D33).
+
 ## 1. Prepare
 
 - [ ] 1.1 Read the findings of `spike-cloud-agents` (`docs/research/cloud-agents.md`) and correct this proposal and its spec where they differ.

@@ -2,9 +2,9 @@
 
 | | |
 | --- | --- |
-| **Version** | 0.11.0 (draft for review) |
-| **Last updated** | 4 December 2026 |
-| **Status** | Every open question is answered except the licence (§13). Nothing is built yet. |
+| **Version** | 0.12.0 (draft for review) |
+| **Last updated** | 7 December 2026 |
+| **Status** | Every open question is answered except the licence (§13). The first wave of the build is in: the command's contract, the template app and the catalogue of rules. |
 
 **Core stack:** Next.js (App Router) · TypeScript · Tailwind CSS · shadcn/ui · Supabase (Postgres and Auth) · Vercel · GitHub
 
@@ -163,6 +163,14 @@ in some repository or none, without having thought about it.
 | 9 | The first real deploy; sign-in pointed at the right addresses; the agent connected to both services (MCP) | CLI |
 | 10 | `plumbwell doctor` is all green. The person signs up in their own app as its first user and admin. The set-up change is archived, and the agent asks what to build | Human + Agent |
 
+**In a cloud agent the repository comes first.** A cloud agent cannot create a GitHub
+repository, and work outside one is lost with the machine. So where the assessment finds a
+cloud agent with no repository, step 6's repository is made first: the person makes or picks
+an empty repository and opens the agent on it, and steps 3 to 5 then happen inside it. On a
+local machine the order is as numbered. The temporary deployment is a reward and never a
+gate: where the agent's network rules block it, the agent says so in one sentence, gives the
+one step that allows it, and goes on.
+
 Steps 1 to 5 take under 5 minutes and ask the person only for the look. Steps 6 to 10 are the
 chores, one at a time, each with its reason. Any step can be stopped and resumed in a new
 session, on another machine or in another agent.
@@ -204,6 +212,11 @@ Going live is the person's word, never the agent's.
 **Undo.** "Undo that" puts the previous version of the app back live within about a minute.
 The database is not reversed: because every change adds first and removes later, the previous
 version still works with the newer database. A data problem is fixed by a new change.
+
+Undo reaches one step back. Asked to undo twice in a row, the agent says that only one step
+can be undone at once and offers to release an older version again, which takes a few minutes.
+After an undo, the next "ship it" makes the new version live as usual. (How far undo reaches
+on Vercel's free plan is from its documentation; to be confirmed by trying.)
 
 ### 4.4 Connect a service
 
@@ -321,12 +334,15 @@ never "create": it is `create-plumbwell --assess` (before an app exists) or `plu
 | --- | --- |
 | A Plumbwell app | Runs `doctor` and continues from its one next step |
 | An empty repository, or an empty folder | Scaffolds here |
-| No repository (a local folder that is not one, or a cloud agent with none) | Scaffolds in a new folder where it can; otherwise gives the one step that gets the person a repository to open |
+| No repository, on a local machine | Scaffolds in a new folder |
+| No repository, in a cloud agent | Does not scaffold. Gives the one step that gets the person an empty repository to open the agent on, because work outside a repository is lost with the machine |
 | Someone else's project, or a repository with unrelated work | Does not scaffold over it. Says so, and offers a new folder or a new repository |
 | A cloud agent | Uses sign-in links and the agent's own secret settings; never asks the person to type into a terminal |
 | A local machine | Uses the browser and a hidden terminal prompt |
 
-The assessment is a command with `--json`, so the same answer drives every agent.
+The assessment is a command with `--json`, so the same answer drives every agent. It tells a
+cloud agent from a local machine by a small table of the variable names each agent's
+environment sets, and the agent can say which it is with `--cloud` or `--local`.
 
 ---
 
@@ -428,7 +444,10 @@ environment manages the secrets it works with, and Plumbwell embraces that: it n
 secret, says what it is for, and `doctor` checks it is present and has the right shape without
 reading it out. A secret the running app needs is written to the app's settings on Vercel.
 The hidden terminal prompt (`plumbwell secret set`) is the fallback on a local machine whose
-agent has no better place. Pasting into chat is the disclosed last resort.
+agent has no better place. In a cloud agent, Supabase signs in with a token and not a link: the
+token goes where the agent's environment keeps secrets. A plain environment variable is allowed
+only where the agent has nothing better, said plainly, with the narrowest token the service
+offers and a reminder to remove it after set-up. Pasting into chat is the disclosed last resort.
 
 **Why a key does not go in chat.** A key typed into chat is sent to the model provider, kept
 in the transcript, and may be logged. "Don't repeat it" does not undo that. Chat paste remains
@@ -534,7 +553,9 @@ the release steps, and the concierge. `plumb-data` says "migrations only, RLS al
 Impeccable's telemetry is turned off in a generated app. Its detector's engine is a compiled
 program, so its version is pinned exactly and moved only on purpose. `plumb-ui` holds only what
 these cannot know: use the tokens, use the primitives, where a component goes, and which of
-the above to use when.
+the above to use when. shadcn's own skill joins the pinned set, pinned by commit, with
+`plumb-ui` overriding its commands that ask for the latest version; shadcn's MCP server does
+not.
 
 Both vendors also ship bundled agent plugins (skills + MCP in one install). The pinned pieces
 are always installed in the app, so every agent works. Where a person's agent supports a
@@ -547,6 +568,10 @@ vendor's bundle, the concierge offers to install it as well.
 | OpenSpec | `openspec/`, its skills in `.agents/skills/`, the CLI as a devDependency | `openspec init` during scaffolding | `package.json` |
 | Superpowers | Its skills in `.agents/skills/` | The `skills` installer during scaffolding | `skills-lock.json` |
 | Supabase and Vercel skills | `.agents/skills/` | The same installer | `skills-lock.json` |
+
+The pinned skills also reach the one other project folder an agent documents for skills,
+as the `skills` installer writes them. A person may turn on the Superpowers plugin beside the
+pinned copies; `doctor` mentions it once.
 
 `doctor` compares the installed skills with the lock file and reports any that were edited or
 are missing. `plumbwell update` moves the pins forward on purpose.
@@ -586,9 +611,14 @@ functions, `supabase-js` with generated types, no ORM, no tRPC.
   never carries a person's cookies, for tables no person reads directly.
 - **Every primary key is a UUID.** Ids appear in addresses, and a number invites guessing the
   next one.
-- **No `DATABASE_URL` and no Docker.** Migrations, the database advisors, generated types and
-  policy tests run through the Supabase command against the hosted project (its `--remote`
-  flag). An ORM connecting with the database password would bypass Row Level Security.
+- **No `DATABASE_URL` and no Docker.** Migrations, the database advisors and generated types
+  run through the Supabase command against the hosted project (its `--remote` flag). An ORM
+  connecting with the database password would bypass Row Level Security.
+- **Access-rule tests run in two tiers**, because the Supabase command's own test runner needs
+  Docker. Before every commit they run in an in-process Postgres, with a stand-in for the
+  signed-in person: seconds, no account, no network. Before a merge they run through the app's
+  own client against the development project, which is the real service. The second tier is to
+  be confirmed by a trial against a hosted project.
 
 ### 7.5 The skeleton and the library
 
@@ -624,6 +654,11 @@ ends up needing, and the two shapes every feature copies.
 **The look is chosen at set-up.** The concierge asks three or four plain questions (the app's
 name, who it is for, the tone, a colour) and writes `DESIGN.md` from the answers. A person who
 skips them gets a neutral look and can answer later; nothing else waits on it.
+
+**Two fixes the template carries.** shadcn's stock destructive colour pair fails the contrast
+rule, so the template changes the pair and the rule stays strict; text under 11 pixels on a
+control advises and never blocks. Next.js's development server is stopped from writing its own
+blocks into `AGENTS.md`, so that file is only Plumbwell's.
 
 **Design checks.** Three, all `plumbwell check` subcommands (FR-METH-008):
 
@@ -790,20 +825,26 @@ agent's machine).
 1. **GitHub.** An account if the person has none, a repository, the agent's access to it, and
    the first push. Required: it is the off-machine copy of the code, where the checks run, and
    what Vercel builds from.
-2. **Supabase sign-in.** `supabase login` (`--no-browser` prints a link; a token from the
-   agent's secret settings where there is no other way).
+2. **Supabase sign-in.** On a local machine, `supabase login`. In a cloud agent, a token the
+   person places where the agent's environment keeps secrets: the link sign-in needs a
+   terminal (§6.3). GitHub and Vercel sign in with a code the person enters at a link.
 3. **Choose organisation.** Use the only one; ask if several.
 4. **Create two projects**, development and production, after saying this uses both free
    projects. Generated passwords; where they are kept is a spike (§12.4). Region defaults to
    the nearest.
 5. **Wait for readiness** with a progress message.
 6. **Fetch keys** and write the settings for this machine or cloud agent.
-7. **Migrate.** Apply the starter migration to both; generate types from development.
+7. **Migrate.** Apply the starter migration to both; generate types from development. Where
+   the agent cannot reach the database's own port, as in some cloud agents, migrations go by a
+   road that needs only web traffic: the agent's own connection to Supabase, or continuous
+   integration. To be confirmed by a trial against a hosted project.
 8. **Vercel sign-in**, then **create the project and connect it to the GitHub repository**.
+   Vercel's free plan refuses a repository owned by a GitHub organisation, so set-up looks for
+   that before creating anything on Vercel and says the one thing to do.
 9. **Write settings per environment**: development keys for previews and staging, production
    keys for production.
-10. **Staging and production.** The main branch deploys to the staging address; production
-    changes only on "ship it" (§8.4).
+10. **Staging and production.** The main branch deploys to the staging address; a branch
+    named `release` is production, and it changes only on "ship it" (§8.4).
 11. **Deploy** both, and **set Supabase's sign-in addresses** on each project to match, or
     sign-in links point at the wrong place. This is the classic "works locally, breaks live".
 12. **Connect the agent** to Supabase and Vercel (MCP), scoped to this app.
@@ -848,13 +889,16 @@ local database, because that needs Docker.
 | On the person's machine, or in a cloud agent | Development |
 | A Vercel preview | Development |
 | The staging address (the main branch) | Development |
-| Vercel production | Production |
+| Vercel production (the `release` branch) | Production |
 
 - A migration is applied to development first. It reaches production only on "ship it"
   (§4.3), which shows what will change and asks separately for anything that deletes data.
-- A merge to the main branch updates staging and nothing else. How staging and production are
-  kept apart on Vercel's free plan (a release branch, or promoting a staged deployment) is a
-  spike (§12.4).
+- A merge to the main branch updates staging and nothing else. Staging and production are
+  kept apart by a branch named `release`: it is Vercel's production branch, the main branch is
+  staging on the development keys, and "ship it" moves `release` to the staged commit. Only
+  "ship it" writes to `release`. Staging stays behind Vercel's sign-in, and the agent offers a
+  shareable link when asked. From Vercel's documentation; to be confirmed by trying on a free
+  account, together with whether a commit an agent authored deploys on that plan.
 - Vercel's settings carry the development keys for previews and the production keys for
   production; `doctor` checks that neither is crossed.
 - **The cost:** the free plan allows two projects, so one app uses both. A person who wants a
@@ -1063,27 +1107,27 @@ running it against real agents and grading the transcript and the resulting repo
 
 ### 12.4 Spikes (answer before or during Phase 1)
 
-1. **Cloud agents, first.** In each supported cloud agent: can the Supabase, Vercel and GitHub
-   tools sign in by a link; how a secret is placed and read; which hosts must be allowed; can
-   the temporary deployment be made; can the agent open and merge a pull request.
-2. Skill discovery paths, invocation syntax, and hook support in Codex CLI and Cursor.
-3. Can the Vercel Marketplace create a Supabase project entirely from the CLI?
-4. Which login flows complete when the CLI is launched by an agent rather than a human shell,
-   on each OS? (Browser opening, device codes, callback ports.)
-5. Where should the generated database password live?
-6. Exact non-interactive form of `vercel env add` for sensitive values on Windows shells.
-7. Can Supabase Auth URL configuration be set from the CLI or Management API?
-8. Does a session with both the Superpowers plugin and the in-repo copies of its skills see
-   each skill twice, and does it matter?
-9. Does `using-superpowers`, loaded from `AGENTS.md` rather than a hook, change behaviour as
-   reliably in each agent?
-10. Does `supabase test db --remote` run with no Docker at all?
-11. Do the checks fit the Vercel build without slowing a deploy noticeably?
-12. Which of Impeccable's rules block and which advise, and does the rendered scan work in
-   each agent's cloud environment?
-13. shadcn's own MCP server and skills: what they do, and whether they join the pinned set.
-14. Staging and production on Vercel's free plan: a release branch or a promoted deployment,
-   and what "undo" can reach back to.
+The first wave of research answered most of these from documentation and from trials that
+need no account; the owner ruled on what it found on 7 December 2026
+(`docs/research/wave-0-findings.md`, `docs/build/decisions.md`). What still waits is a trial
+against real accounts, listed in each research document.
+
+| # | Spike | Where it stands |
+| --- | --- | --- |
+| 1 | Cloud agents: sign-in by a link, secrets, network hosts, the temporary deploy, pull requests | Answered from documentation and one container; ruled (repository first, Supabase by token). Trials in each agent wait on accounts |
+| 2 | Skill discovery, invocation and hooks in each supported agent | Answered from documentation; ruled. The third agent is checked by hand before anything is built for it |
+| 3 | Can the Vercel Marketplace create a Supabase project from the command line? | Read only; stays the alternative path |
+| 4 | Which sign-ins complete when a command is started by an agent, on each operating system | Waits on a trial on three machines |
+| 5 | Where the generated database password lives | Answered: it is not needed while every command uses a signed-in session; to confirm with a hosted project |
+| 6 | The form of `vercel env add` for sensitive values with no prompt, on each shell | Answered from documentation; Windows waits on a trial |
+| 7 | Can Supabase's sign-in addresses be set without the dashboard? | Answered from documentation: yes, through the Management API; to try |
+| 8 | Does a session with the Superpowers plugin and the pinned copies see each skill twice? | Yes, by the documentation; ruled: allowed, and `doctor` mentions it once |
+| 9 | Does `using-superpowers` named in `AGENTS.md` work as reliably as a hook? | Waits on a trial in each agent |
+| 10 | Does `supabase test db --remote` run with no Docker? | No. Ruled: access-rule tests run in two tiers (§7.4) |
+| 11 | Do the checks fit the Vercel build? | Waits on a trial with an account |
+| 12 | Which of Impeccable's rules block, and does the rendered scan run in cloud environments? | Tried in one container: 8 of 62 rules block, the rest advise. Other environments wait |
+| 13 | shadcn's own MCP server and skills | Answered; ruled: the skill is pinned, the MCP server is not |
+| 14 | Staging and production on Vercel's free plan, and what undo reaches | Answered from documentation; ruled: a `release` branch, undo one step back. Waits on a trial on a free account |
 
 ---
 
@@ -1095,6 +1139,7 @@ each one and why. Questions still waiting on the owner are in
 uses until it is answered. Where either file disagrees with this document, the file wins until
 this document is revised.
 
+The questions the first wave of research raised (D21 to D48) were answered on 7 December 2026.
 One question is open: the licence, and with it whether the repository becomes public and
 anything is published. Until the owner chooses, the repository stays private and nothing is
 published to npm.
@@ -1251,6 +1296,8 @@ named in §2.3 (described from general knowledge, not from a current review).
 | 0.9.0 | Named Plumbwell (it was VibeStack) |
 | 0.10.0 | Cloud first; GitHub required; merge when green, "ship it" and undo; an admin role; owned files; lean on the agent's environment |
 | 0.11.0 | Edited into one current document: the summary rewritten, stale passages removed, the glossary and this history added |
+| 0.12.0 | The first wave of research and the owner's rulings on it: the repository first in a cloud agent, Supabase by token there, access-rule tests in two tiers, a `release` branch for production, undo one step back |
 
-All decisions from 0.3.0 onwards were made on 4 December 2026 and are recorded, with their
+Decisions from 0.3.0 to 0.11.0 were made on 4 December 2026, and those of 0.12.0 on
+7 December 2026. All are recorded, with their
 reasons, in `docs/build/decisions.md` and `docs/decisions/`.

@@ -63,6 +63,13 @@ Set-up SHALL check for a sign-in to Vercel, then create a Vercel project for the
 - **WHEN** set-up tries to connect them
 - **THEN** it exits 10 with the exact link and what the person will see
 
+#### Scenario: The repository belongs to an organisation
+
+- **GIVEN** a repository owned by a GitHub organisation and a Vercel account on the free plan
+- **WHEN** set-up reaches Vercel
+- **THEN** it stops before creating anything on Vercel
+- **AND** one plain sentence says why and gives the one thing to do
+
 ### Requirement: The first deploy reaches staging and production, and the addresses are returned
 
 Set-up SHALL deploy the app to the staging address and to production, check that each answers, and return both addresses. After set-up, a merge to the main branch SHALL update staging only; production SHALL change only on the person's "ship it". Set-up SHALL then set each Supabase project's sign-in addresses to match the address that uses it. (FR-SCAF-008; spec 8.1, steps 10 and 11; spec 8.4)
@@ -91,3 +98,9 @@ Set-up SHALL deploy the app to the staging address and to production, check that
 - **GIVEN** the production project's site address is a local address
 - **WHEN** the step that sets sign-in addresses checks it
 - **THEN** it is corrected to the production address
+
+#### Scenario: Production follows the release branch
+
+- **GIVEN** a project set up with the main branch as staging and a branch named `release` as production
+- **WHEN** a commit is merged to the main branch
+- **THEN** the staging address shows it and production is unchanged

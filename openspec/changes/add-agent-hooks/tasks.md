@@ -1,5 +1,12 @@
 # Tasks
 
+## 0. Rulings of 7 December 2026
+
+The owner ruled on the first wave of research (`docs/build/decisions.md`). Build each of these with the group it belongs to.
+
+- [ ] 0.1 An adapter ships for each supported agent; `plumbwell hook` is safe to run twice for one edit and exits 2 to block (D36).
+- [ ] 0.2 Check the third agent by hand before writing its adapter (D21).
+
 ## 1. Read and design
 
 - [ ] 1.1 Read the findings of `spike-agent-surfaces` in `docs/research/agent-surfaces.md`: each agent's hook file, events, how a hook blocks, and its trust prompt.

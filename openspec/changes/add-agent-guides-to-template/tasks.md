@@ -1,5 +1,11 @@
 # Tasks
 
+## 0. Rulings of 7 December 2026
+
+The owner ruled on the first wave of research (`docs/build/decisions.md`). Build each of these with the group it belongs to.
+
+- [ ] 0.1 Stop Next.js's development server from writing its own blocks into the template's `AGENTS.md`, so the file is only ours; note how in `design.md` with where it was checked (D37).
+
 ## 1. Read
 
 - [ ] 1.1 Read the product specification, sections 5.5, 6.2, 7.1, 7.3, 7.6, 7.7 and 11.1, decision records 0001 and 0011, and `templates/AGENTS.md` ("two audiences").

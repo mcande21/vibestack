@@ -1,5 +1,11 @@
 # Tasks
 
+## 0. Rulings of 7 December 2026
+
+The owner ruled on the first wave of research (`docs/build/decisions.md`). Build each of these with the group it belongs to.
+
+- [ ] 0.1 The GitHub step may already be satisfied when set-up starts in a cloud agent; start from the first step that is not (D22).
+
 ## 1. Design
 
 - [ ] 1.1 Read the findings of `spike-cloud-agents` and correct `design.md`: how `environment` is told apart, and which sign-ins have a form by link.

@@ -1,5 +1,11 @@
 # Tasks
 
+## 0. Rulings of 7 December 2026
+
+The owner ruled on the first wave of research (`docs/build/decisions.md`). Build each of these with the group it belongs to.
+
+- [ ] 0.1 Check the third agent by hand before writing its configuration (D21).
+
 ## 1. Design
 
 - [ ] 1.1 Read the findings of `spike-agent-surfaces`: where each agent reads MCP configuration, and what can be scoped to one project.

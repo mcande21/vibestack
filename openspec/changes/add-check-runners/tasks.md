@@ -1,5 +1,11 @@
 # Tasks
 
+## 0. Rulings of 7 December 2026
+
+The owner ruled on the first wave of research (`docs/build/decisions.md`). Build each of these with the group it belongs to.
+
+- [ ] 0.1 Access-rule tests: the in-process tier at a commit; the tier through the app's own client against the development project before a merge, tried once a project exists (D25).
+
 ## 1. Read
 
 - [ ] 1.1 Read the findings of `spike-vercel-release` in `docs/research/vercel-release.md`. Write the Vercel build's part of `design.md` (the build command, which checks run there, the time they add) and correct the rest where the findings differ.

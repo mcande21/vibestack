@@ -47,7 +47,7 @@ Requirements covered: FR-FLOW-002. Phase: 1.
 ## Open questions
 
 - D6 (prefix of Plumbwell's own skills): answered, `plumb-`. The skill is `plumb-status`.
-- From wave 0 research. D34 and D35: where the pinned skills live, and the plugin beside them.
+- D34 and D35: answered 7 Dec 2026 (from wave 0 research). D34: what the `skills` installer writes, compared with the lock file by `doctor`. D35: allowed; `doctor` mentions it once.
 
 ## From wave 0 research
 

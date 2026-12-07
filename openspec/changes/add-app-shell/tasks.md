@@ -1,5 +1,11 @@
 # Tasks
 
+## 0. Rulings of 7 December 2026
+
+The owner ruled on the first wave of research (`docs/build/decisions.md`). Build each of these with the group it belongs to.
+
+- [ ] 0.1 Change the template's destructive colour pair so it meets contrast; the rule stays strict (D38).
+
 ## 1. Layouts
 
 - [ ] 1.1 The signed-out layout and the signed-in layout, as two route groups; move the pages of `add-auth-and-starter-schema` into them.

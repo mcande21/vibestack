@@ -2,6 +2,16 @@
 
 These tasks are a placeholder. `research-test-architecture` rewrites them (its task 3.4) to match the decision record the owner accepts, and splits this change if it is more than one session's work. Do not start before that.
 
+## 0. Rulings of 7 December 2026
+
+The owner ruled on the first wave of research (`docs/build/decisions.md`). Build each of these with the group it belongs to.
+
+- [ ] 0.1 Tests that start a process and the template's own checks stay out of `pnpm check`, each behind its own command (D42).
+- [ ] 0.2 Windows on pull requests that touch `packages` or `templates`; all three systems weekly and before a release (D43).
+- [ ] 0.3 A JSON Schema checker may be added as a development-only library; no package linter (D44).
+- [ ] 0.4 Publish the `--json` shape as one versioned JSON Schema file inside the `plumbwell` package (D45).
+- [ ] 0.5 No sandbox work and no agent runs until the owner provides the accounts and a capped key (D46, D47).
+
 ## 1. Prepare
 
 - [ ] 1.1 Read `docs/research/testing-architecture.md` and the accepted decision record "How Plumbwell is tested". If the owner has not ruled, stop.

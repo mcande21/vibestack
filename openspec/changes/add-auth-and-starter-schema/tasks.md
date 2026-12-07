@@ -1,9 +1,16 @@
 # Tasks
 
+## 0. Rulings of 7 December 2026
+
+The owner ruled on the first wave of research (`docs/build/decisions.md`). Build each of these with the group it belongs to.
+
+- [ ] 0.1 Write the starter table's access-rule tests for both tiers: an in-process Postgres, and the app's own client against the development project (D25).
+- [ ] 0.2 Grant the table to the signed-in role only: a new table is granted to the signed-out role by default, so the migration takes that away (`docs/research/supabase-automation.md`).
+
 ## 1. Before building
 
 - [ ] 1.1 Read `docs/research/supabase-automation.md` (the findings of `spike-supabase-automation`) and `docs/research/supabase.md`, and correct this change where they differ.
-- [ ] 1.2 Write `design.md`: the paths and names other changes rely on, how the migration, generated types and access-rule tests are run with the remote flag and no Docker, and the tests deferred.
+- [ ] 1.2 Write `design.md`: the paths and names other changes rely on, how the migration and generated types are run with the remote flag and no Docker, how the access-rule tests run in their two tiers (D25), and the tests deferred.
 - [ ] 1.3 Read the current Supabase documentation for sign-in with Next.js on the server; list it in the product specification's section 15 with the date.
 
 ## 2. The clients

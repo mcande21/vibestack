@@ -45,8 +45,8 @@ Design waits on: `spike-cloud-agents`, which finds whether the temporary deploy 
 ## Open questions
 
 - D5 (a live address before any account): answered, yes, in the first phase.
-- From wave 0 research. D32: the reward is kept but is never a gate where the network blocks it.
-- From wave 0 research. D22: in a cloud agent the deploy happens inside the repository the session was opened on.
+- D32: answered 7 Dec 2026 (from wave 0 research). The temporary deploy is kept as the reward and is never a gate.
+- D22: answered 7 Dec 2026 (from wave 0 research). In a cloud agent the repository comes before the scaffold and the temporary deploy; the local order is unchanged.
 
 ## From wave 0 research
 

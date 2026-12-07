@@ -54,9 +54,9 @@ Design waits on: `spike-vercel-release` (how staging and production are held apa
 - D1: answered, directly with the Vercel tool; the Marketplace path is not built here.
 - D7: answered, two databases, so every setting exists twice.
 - How staging and production are kept apart on the free plan is a spike (owner's table, 4 December 2026). Default until it reports: the main branch's deployment is staging.
-- From wave 0 research. D28: staging and production by a release branch named `release`. Default: yes, to confirm by trying.
-- From wave 0 research. D30: staging stays behind Vercel's sign-in.
-- From wave 0 research. D31: the free plan's walls (organisation-owned repository, agent-authored commit, terms).
+- D28: answered 7 Dec 2026 (from wave 0 research). A branch named `release` is production and main is staging; to be confirmed on a free account.
+- D30: answered 7 Dec 2026 (from wave 0 research). Staging stays behind Vercel's sign-in, with a shareable link on request.
+- D31: answered 7 Dec 2026 (from wave 0 research). Set-up finds an organisation-owned repository before creating anything on Vercel; whether an agent-authored commit deploys is the first thing tried with a real account; the first-release checklist points to Vercel's terms.
 
 ## From wave 0 research
 

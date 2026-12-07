@@ -47,7 +47,7 @@ Requirements covered: none. Phase: 1.
 ## Open questions
 
 - D11 (licence): deferred. The walk uses the packages from this repository, not from npm, because nothing is published until a licence is chosen.
-- From wave 0 research. D21 and D48.
+- D21 and D48: answered 7 Dec 2026 (from wave 0 research). D21: the specification's list of agents stands; the third is checked by hand before anything is built for it. D48: the proposed reference features stand for planning; a small runner of our own; a voice judgment advises.
 
 ## From wave 0 research
 

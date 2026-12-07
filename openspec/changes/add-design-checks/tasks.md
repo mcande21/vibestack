@@ -9,7 +9,7 @@
 ## 2. Pin the tools
 
 - [ ] 2.1 Add the detector to the template as an exact development dependency from its `latest` tag, with telemetry off by a committed `.impeccable/config.json`; the checks also set `DO_NOT_TRACK=1`. (From wave 0 research, `docs/research/design-tools.md`.)
-- [ ] 2.2 Pin Impeccable's skill and `web-design-guidelines` in the template's `.agents/skills/` and `skills-lock.json`. Pin shadcn's own skill as well, if the owner agrees (D39); do not add its MCP server.
+- [ ] 2.2 Pin Impeccable's skill and `web-design-guidelines` in the template's `.agents/skills/` and `skills-lock.json`. Pin shadcn's own skill as well, by commit (D39, ruled 7 Dec 2026); do not add its MCP server.
 - [ ] 2.3 Check that the template's destructive colour pair meets contrast (D38; `add-app-shell` changes it), since the stock pair fails the blocking rule.
 - [ ] 2.4 Find out how the pinned Impeccable skill and the pinned package stay on one engine version, so the skill does not download an engine; record the answer.
 
