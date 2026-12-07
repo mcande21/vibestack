@@ -2,7 +2,7 @@
 
 ## What this directory is for
 
-Plumbwell's own skills, written once. Each is an Agent Skill that ships to a person's agent: copied into the template, and into each agent plugin. The first is here: `skills/plumb-status/SKILL.md`, which shows what `plumbwell doctor` finds. The others arrive with the changes that build what they speak for.
+Plumbwell's own skills, written once. Each is an Agent Skill that ships to a person's agent: copied into the template, and into each agent plugin. Two are here: `skills/plumb-status/SKILL.md`, which shows what `plumbwell doctor` finds, and `skills/plumb-concierge/SKILL.md`, which asks the person for a step only they can do and checks it. Neither is copied into the template yet. The others arrive with the changes that build what they speak for.
 
 ## Layout
 
