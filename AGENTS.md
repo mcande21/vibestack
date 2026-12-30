@@ -58,6 +58,7 @@ Node.js 22.20 or later and pnpm 10.
 | `pnpm check` | Lint, type-check, unit tests, guides check, roadmap check, OpenSpec validation and build. Run before every commit |
 | `pnpm format` | Applies formatting and safe lint fixes |
 | `pnpm test` | Unit tests (Vitest) |
+| `pnpm test:commands` | Builds, then runs the built commands with no terminal and tries each packed package. About 7 seconds; not part of `pnpm check` |
 | `pnpm spec <args>` | Runs the pinned `openspec` |
 | `pnpm spec:validate` | Checks every change and spec |
 | `pnpm guides:check` | Checks every directory guide against the repository |
@@ -71,19 +72,32 @@ Set `OPENSPEC_TELEMETRY=0` when you run these. The OpenSpec skills call `openspe
 
 Versions in every `package.json` are exact, with no range. Add a library only when a change needs it.
 
-## Testing, for now
+## Testing
 
-Testing is light on purpose while the product takes shape, so that the development loop stays fast. Until the owner says otherwise:
+Plumbwell is tested in layers, cheapest first. Run the cheapest layer that can show your work is right, and say in your report which you ran. Decision record 0012 has the reasons.
 
-- Write a unit test only for pure logic: argument parsing, messages, decisions, validation, the rules of a check. Keep each test file fast and free of network, accounts, child processes and browsers.
-- Do not add end-to-end, browser or provisioning test suites, or their tools. The specification (section 12.2) describes them as the eventual plan, not as today's requirement.
-- `pnpm check` must stay fast: well under a minute. If a change would slow it, say so and ask.
-- Note a skipped test in the change's design under "Tests deferred".
-- If you believe a piece of work is unsafe to ship without a heavier test, say so and ask.
+| Layer | Command | Proves | Run it |
+|---|---|---|---|
+| Checks of the files and unit tests of pure logic | `pnpm check` | Files have their shape; every decision the code makes is right | Before every commit |
+| Command loop | `pnpm test:commands` | The built commands run as an agent runs them, and the packed package installs | After a change under `packages` or `scripts/harness` |
+| Template, fresh copy | `pnpm template:check` | A fresh copy installs, passes its own checks and builds with no setting present | After a change under `templates` |
 
-To run one directory's tests: `pnpm exec vitest run packages/create-plumbwell`.
+The other layers come with their changes: the template in place (`add-template-loop`), our flags against the real tools (`add-test-systems`), real services (`add-test-sandbox`, only with the owner's sandbox keys) and agent runs (`add-agent-runs`, only with the owner's leave and a capped key). Each change adds its row here. Until then, report them as not run. Each directory guide's "Testing here" says which of these apply there.
 
-No test or fixture holds a key-shaped literal: build such values from parts at run time. The secret scan fails on them.
+- `pnpm check` holds no test that starts a process, reaches the network, needs an account or opens a browser, and stays under 20 seconds. If a change would slow it past that, say so and ask.
+- A unit test is for pure logic: argument parsing, messages, decisions, validation, the rules of a check. Hand the code a fake at its boundary, fed by a recording from `scripts/harness/recordings/`.
+- A test that starts a process is a loop test: name it `*.loop.test.ts`, and it runs only under `pnpm test:commands`.
+- A stand-in answers only from a recording. With none, it fails. Never write a stand-in that invents an answer.
+- A recording passes through the scrub before it is saved, and says whether it was recorded or written by hand.
+- No test makes, empties or deletes anything on a real service before `add-test-sandbox` builds the one place that may.
+- A layer that cannot run on your machine says what is missing and fails. Report it as not run; never as passed.
+- Do not add a test tool or a new kind of suite without a change that the owner has agreed.
+- Note a test the specification names that you did not write in the change's design, under "Tests deferred".
+- If you believe a piece of work is unsafe to ship without a heavier layer, say so and ask.
+
+To run one directory's unit tests: `pnpm exec vitest run packages/create-plumbwell`.
+
+No test, fixture or recording holds a key-shaped literal: build such values from parts at run time. The secret scan and the leak gate fail on them.
 
 ## Rules that do not bend
 

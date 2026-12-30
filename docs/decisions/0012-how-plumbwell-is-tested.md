@@ -1,7 +1,7 @@
 # 0012. How Plumbwell is tested
 
 Date: 2026-12-07
-Status: proposed
+Status: accepted, 2026-12-30 (D49)
 Decided by: owner
 
 ## Context

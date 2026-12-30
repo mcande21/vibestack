@@ -24,6 +24,7 @@
 - `packages/plumbwell/scripts/copy-conventions.mjs`: copies `conventions/base` into the template's rule files. Not part of the built package.
 - `packages/plumbwell/src/version.ts`: the version, read from `packages/plumbwell/package.json`.
 - `packages/plumbwell/test/`: unit tests, with `packages/plumbwell/test/helpers.ts` for a capturing `Io` and a stand-in command.
+- `packages/plumbwell/schema/result-v1.schema.json`: the published shape of what `--json` prints, shipped in the package.
 - `packages/plumbwell/tsconfig.build.json`: what `tsc` emits to `dist`; `packages/plumbwell/tsconfig.json` type-checks the tests too.
 
 ## Before you work here
@@ -58,10 +59,13 @@
 
 ## Testing here
 
-- Unit tests for pure logic: the frame, the results, the hiding of secrets, and each subcommand's decisions. Hand `run` a list of stand-in commands as its third argument. No test spawns a process, reaches the network or needs an account.
+- Unit tests for pure logic: the frame, the results, the hiding of secrets, and each subcommand's decisions. Hand `run` a list of stand-in commands as its third argument. No unit test starts a process, reaches the network or needs an account.
 - A doctor check is tested through its `decide...` function, and the command through `runDoctor` with the stand-in machine and checks in `packages/plumbwell/test/doctor/stand-in.ts`.
 - The design tests are under `packages/plumbwell/test/design/`, with the app's files held in memory by `packages/plumbwell/test/design/fixtures.ts`. One of them reads `templates/default/DESIGN.md` and `templates/default/src/app/globals.css` and fails when either is not what the commands write.
 - The conventions tests are under `packages/plumbwell/test/conventions/`, with the app's files held in memory by `packages/plumbwell/test/conventions/fixtures.ts`. `packages/plumbwell/test/conventions/template.test.ts` reads `conventions/base` and `templates/default` and fails when the template's rule files are not exact copies, or its built files are not what the command writes. When it fails, run `pnpm --filter plumbwell conventions:copy`, build the package, and run the built `conventions build` in `templates/default`.
+- `packages/plumbwell/test/result-shape.test.ts` holds what `--json` prints to `packages/plumbwell/schema/result-v1.schema.json`, the published shape. A new kind of result is added there. The `--help` text is stored in `packages/plumbwell/test/stored/help.txt`; after a wanted change, run the tests with `-u` and read the difference.
+- The command loop, `packages/plumbwell/test/commands.loop.test.ts`, runs the built command with no terminal. It takes every command from the registry, so a new one is tried without a line there.
+- A test may import from `scripts/harness`; a source file may not. Code that runs an outside tool is tested with `fakeEdge` and a recording.
 - A test that needs a key-shaped value takes it from `keyShaped()` in the helpers, which builds it at run time.
 
 ```sh
@@ -69,9 +73,10 @@ pnpm exec vitest run packages/plumbwell
 pnpm --filter plumbwell typecheck
 pnpm --filter plumbwell build
 pnpm exec biome check packages/plumbwell
+pnpm test:commands
 ```
 
-- After a build, run the built entry point with `--help` to see the command start.
+- Run `pnpm test:commands` after every change here. It builds first.
 
 ## How it connects
 

@@ -6,7 +6,7 @@ Tracked in: [mcande21/vibestack#45](https://github.com/mcande21/vibestack/issues
 
 Nothing in this repository has been run on Windows or macOS. The product specification expects the faults there (section 9.3): on Windows a tool installed by npm is a `.cmd` file that cannot be started directly, and a time limit ends only the first process. And no stand-in can tell that a real tool has changed: in the research, a flag that exists gave plain text where its near twin gave JSON, and only running the real tool showed it (`docs/research/testing-command-loop.md`). Decision record 0012 makes these the wider run of layer 3 and layer 5 (spec 12.2).
 
-**This change does not start until the owner accepts decision record 0012 (D49).**
+The owner accepted decision record 0012 on 30 December 2026 (D49).
 
 ## What Changes
 
@@ -43,7 +43,7 @@ Requirements covered: none; this builds the product specification's section 12.2
 
 ## Open questions
 
-- D49: does the owner accept decision record 0012? Default: no, and this change does not start.
+- D49, answered 30 Dec 2026: decision record 0012 is accepted.
 - D43, answered 7 Dec 2026: Windows on pull requests that touch `packages` or `templates`; all three systems weekly and before a release.
 - D46, answered 7 Dec 2026: until the sandbox exists only signed-out answers are recorded for tests.
 

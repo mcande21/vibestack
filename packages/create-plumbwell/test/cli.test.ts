@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { resultProblems } from "../../../scripts/harness/result-schema.mjs";
 import { run } from "../src/cli.js";
 import { EXIT_FAILED, EXIT_HUMAN_ACTION, EXIT_OK } from "../src/contract/result.js";
 import { COMMIT_MESSAGE } from "../src/messages.js";
@@ -14,7 +15,10 @@ async function go(argv: string[], setup: ReturnType<typeof machine>, isTerminal 
 async function document(argv: string[], setup: ReturnType<typeof machine>) {
   const { code, out } = await go([...argv, "--json"], setup);
   expect(out).toHaveLength(1);
-  return { code, doc: JSON.parse(out[0] ?? "") as Record<string, unknown> };
+  const doc = JSON.parse(out[0] ?? "") as Record<string, unknown>;
+  // Every document in these tests is held to the published shape.
+  expect(resultProblems(doc, code)).toEqual([]);
+  return { code, doc };
 }
 
 describe("help, version and options", () => {
@@ -23,6 +27,8 @@ describe("help, version and options", () => {
     expect(code).toBe(EXIT_OK);
     expect(out.join("\n")).toContain("Usage:");
     expect(out.join("\n")).toContain("--here");
+    const text = `${out.join("\n").replace(/v\d+\.\d+\.\d+\S*/, "v<version>")}\n`;
+    await expect(text).toMatchFileSnapshot("./stored/help.txt");
   });
 
   it("prints the version", async () => {

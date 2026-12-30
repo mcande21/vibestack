@@ -6,7 +6,7 @@ Tracked in: [mcande21/vibestack#43](https://github.com/mcande21/vibestack/issues
 
 The only check of the template today copies it to a fresh folder and installs it there: about a minute, and it needs the network (`pnpm template:check`). That proves a copy is clean; it is too slow to run after every edit. The research ran the same checks in place in about 13 seconds, and found that access-rule tests in an in-process Postgres take 2 to 3 seconds and caught a real hole (`docs/research/testing-app-loop.md`). Decision record 0012 makes this layer 4 of how Plumbwell is tested (spec 12.2).
 
-**This change does not start until the owner accepts decision record 0012 (D49).**
+The owner accepted decision record 0012 on 30 December 2026 (D49).
 
 ## What Changes
 
@@ -44,7 +44,7 @@ Requirements covered: none; this builds the product specification's section 12.2
 
 ## Open questions
 
-- D49: does the owner accept decision record 0012? Default: no, and this change does not start.
+- D49, answered 30 Dec 2026: decision record 0012 is accepted.
 - D25, answered 7 Dec 2026: access-rule tests run in an in-process Postgres before every commit, and through the app's own client against the development project before a merge. This change runs the first tier; the second waits on `add-test-sandbox`.
 - D42, answered 7 Dec 2026: the template's own checks stay out of `pnpm check`, behind their own command.
 

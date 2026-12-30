@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:plumbwell:result-v1",
+  "title": "What a Plumbwell command prints with --json",
+  "description": "One document on standard output. The exit code goes with the status: ok is 0, failed is 1, human_action_required is 10.",
+  "oneOf": [
+    { "$ref": "#/$defs/ok" },
+    { "$ref": "#/$defs/failed" },
+    { "$ref": "#/$defs/human_action_required" }
+  ],
+  "$defs": {
+    "text": { "type": "string", "pattern": "\\S" },
+    "key": { "type": "string", "pattern": "^[a-z][a-z0-9]*(_[a-z0-9]+)*$" },
+    "ok": {
+      "description": "What the command promised is true. Other keys are whatever the command documents.",
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": { "const": "ok" },
+        "say": { "$ref": "#/$defs/text", "description": "What to tell a person." }
+      },
+      "propertyNames": { "$ref": "#/$defs/key" }
+    },
+    "failed": {
+      "description": "It did not work. Other keys are detail for the agent.",
+      "type": "object",
+      "required": ["status", "code", "say"],
+      "properties": {
+        "status": { "const": "failed" },
+        "code": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(_[a-z0-9]+)*$",
+          "description": "A stable name for the failure, to branch on."
+        },
+        "say": {
+          "$ref": "#/$defs/text",
+          "description": "What happened and the one thing to do next."
+        }
+      },
+      "propertyNames": { "$ref": "#/$defs/key" }
+    },
+    "human_action_required": {
+      "description": "A person must do one thing before the command can carry on.",
+      "type": "object",
+      "required": ["status", "step", "say", "then"],
+      "properties": {
+        "status": { "const": "human_action_required" },
+        "step": { "$ref": "#/$defs/text", "description": "The step the command stopped at." },
+        "say": { "$ref": "#/$defs/text", "description": "What to tell the person: one action." },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://",
+          "description": "The link the person needs."
+        },
+        "then": {
+          "$ref": "#/$defs/text",
+          "description": "The command to run once the person has done it."
+        },
+        "verify": {
+          "$ref": "#/$defs/text",
+          "description": "The command that checks the person's step."
+        },
+        "checks": {
+          "type": "array",
+          "items": { "type": "object", "required": ["id", "status", "say"] },
+          "description": "Only from doctor: every check it made, in order."
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

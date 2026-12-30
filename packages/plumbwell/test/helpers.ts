@@ -32,7 +32,4 @@ export function command(name: string, outcome: Result | Error, progress?: string
   };
 }
 
-/** A value shaped like a key, built at run time so that no key-shaped literal is in the repository. */
-export function keyShaped(): string {
-  return ["sb", "secret", "x".repeat(12), "9".repeat(8)].join("_");
-}
+export { keyShaped } from "../../../scripts/harness/secrets.mjs";

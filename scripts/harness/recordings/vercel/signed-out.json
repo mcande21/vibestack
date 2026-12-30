@@ -1,0 +1,14 @@
+{
+  "tool": "vercel",
+  "version": "68.6.0",
+  "date": "2026-12-04",
+  "origin": "hand-written",
+  "calls": [
+    {
+      "args": ["whoami", "--json"],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Error: No existing credentials found. Please run `vercel login` or pass \"--token\"\n"
+    }
+  ]
+}

@@ -27,10 +27,12 @@ It changes one thing a guide states: a test file under `packages` may import fro
 | `scripts/harness/recordings/<tool>/<situation>.json` | One recording |
 | `scripts/harness/recordings.mjs` | `loadRecording(name)`, which checks the shape, and `answerFrom(recording, program, args)` |
 | `scripts/harness/scrub.mjs` | `scrub(text)` and `findLeaks(text)`, both pure |
-| `scripts/harness/fake-edge.mjs` | `fakeEdge(recordings, overrides)`: the boundary for unit tests |
+| `scripts/harness/fake-edge.mjs` | `fakeEdge(recordings, overrides)`: the boundary for unit tests. Its `runProgram` fits the one `doctor` already takes |
 | `scripts/harness/stand-ins/` | One program that answers as `supabase`, `vercel` or `gh`, and the folder a test puts first on the path |
 | `scripts/harness/scratch-app.mjs` | `makeScratchApp(options)` |
 | `scripts/harness/no-terminal.mjs` | `runWithNoTerminal(command, args, options)` |
+| `scripts/harness/result-schema.mjs` | `resultProblems(document, exitCode)`, used by both layers |
+| `scripts/harness/test-commands.mjs` | `pnpm test:commands` |
 | `scripts/harness/secrets.mjs` | `keyShaped()`, the one place a made-up secret is built |
 | `packages/plumbwell/schema/result-v1.schema.json` | The published shape of `--json` output, listed in the package's `files` |
 | `packages/<name>/test/**/*.loop.test.ts` | Loop tests: the only tests that may start a process |
@@ -53,13 +55,13 @@ It changes one thing a guide states: a test file under `packages` may import fro
 
 **The fake at the boundary.** The shape the command study tried: `runProgram(program, args)` answers from a recording and throws when there is none; `ask` throws if called; `fetchJson` throws unless the test supplies one; `isInteractive` is false unless the test says otherwise. The module in each package that runs other programs is built by later changes to this shape, so the fake fits it.
 
-**A stand-in program** reads the recording named in the environment variable `PLUMBWELL_TEST_RECORDING`, appends each call to the file named in `PLUMBWELL_TEST_CALLS`, and exits 97 with "no recorded answer" when it has none. Both variables are set only by loop tests.
+**A stand-in program** reads the recordings named in the environment variable `PLUMBWELL_TEST_RECORDING`, separated by commas, appends each call to the file named in `PLUMBWELL_TEST_CALLS`, and exits 97 with "no recorded answer" when it has none. Both variables are set only by loop tests.
 
 **`runWithNoTerminal`** starts a built command with Node's `spawn`, a time limit and a kill signal, in one of two modes: `closed` (input closed) or `silent` (input open, nothing sent). It returns the exit code, whether the limit ended it, and both output streams.
 
 **`makeScratchApp`** copies `templates/default` (without `node_modules`, `.next`, `next-env.d.ts` and `tsconfig.tsbuildinfo`) to a new folder under the system's temporary directory and returns its path and a function that removes it. Options: `empty` (a bare `package.json`, for the packed-package trial), `git` (start a history) and `linkModules` (link `node_modules` from the template installed in place; `add-template-loop` makes that install). It never writes inside the repository.
 
-**Vitest projects.** The root setting gains two projects: `unit`, which is today's include list minus `*.loop.test.ts`, and `commands`, which is only `packages/*/test/**/*.loop.test.ts`. `pnpm test` runs `unit`.
+**Two Vitest settings files.** `vitest.config.ts` is today's include list minus `*.loop.test.*`; `vitest.commands.config.ts` is only the loop tests, under `packages/*/test` and `scripts/harness`. Two projects in one file were planned, but then `pnpm exec vitest run <directory>`, which every guide gives, would run the loop tests as well.
 
 ## Choices
 
@@ -69,7 +71,9 @@ It changes one thing a guide states: a test file under `packages` may import fro
 - **The contract is held twice** because the study showed each catches what the other misses: the shape caught a renamed key and a changed exit code; stored output caught a reworded sentence and a deleted file.
 - **The schema checker is a development-only library at the root.** The command does not check its own output at run time, so the `plumbwell` package gains no dependency (D44).
 - **One hang test only.** A test that proves a hang costs its whole time limit (1.5 seconds in the study). Every other no-terminal test ends in tens of milliseconds.
-- **Recordings here are written by hand** and say so. The real tools are installed by `add-test-systems`, which replaces the signed-out ones with recorded ones.
+- **The Supabase and Vercel recordings are written by hand** and say so. The real tools are installed by `add-test-systems`, which replaces them with recorded ones. The GitHub one was recorded, since that tool was already on the machine.
+- **The payload of exit 10 may hold `checks`.** The published shape found that `doctor` prints it beside the person's step, as `add-doctor` agreed. It is named in the shape; any other extra key fails.
+- **The gate cannot see a bare name.** A person's name outside an email address or a home folder has no shape. Whoever records reads the output for names.
 - **A scratch app is always outside the repository,** so a test can never leave a file for Git to pick up.
 
 ## Time

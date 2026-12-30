@@ -1,0 +1,13 @@
+create-plumbwell v<version>
+
+Makes a new app from the Plumbwell template: copies it, installs it and saves the first commit.
+
+Usage:
+  npx create-plumbwell [name] [options]
+
+Options:
+  --here           Make the app in this folder, which must be empty apart from Git's own folder
+  --no-install     Copy and commit, but do not install the app's packages
+  --json           Print the result as one JSON document
+  -h, --help       Show this help
+  -v, --version    Show the version

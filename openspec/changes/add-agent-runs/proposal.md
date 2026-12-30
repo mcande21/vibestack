@@ -6,7 +6,7 @@ Tracked in: [mcande21/vibestack#47](https://github.com/mcande21/vibestack/issues
 
 Most of what Plumbwell ships is words for an agent: a guide, a routing table, skills. The product specification says the only real test of a skill is to run it in a real agent and grade the transcript and the folder it leaves (section 12.2), and its success measures are rates of what agents do (section 12.1). The research found that all three supported agents can be started from a command with a prompt, a folder and limits, and that no existing tool covers all three with a scripted person (`docs/research/testing-agent-runs.md`). The owner has ruled for a small runner of our own (D48). Decision record 0012 makes this layer 7.
 
-**This change does not start until the owner accepts decision record 0012 (D49).** No agent is run by it until the owner provides a capped key, and none beyond the first trial without the owner's leave (D47).
+The owner accepted decision record 0012 on 30 December 2026 (D49). No agent is run by it until the owner provides a capped key, and none beyond the first trial without the owner's leave (D47).
 
 ## What Changes
 
@@ -49,7 +49,7 @@ Design waits on: the first trial in `docs/research/testing-agent-runs.md`, secti
 
 ## Open questions
 
-- D49: does the owner accept decision record 0012? Default: no, and this change does not start.
+- D49, answered 30 Dec 2026: decision record 0012 is accepted.
 - D47, answered 7 Dec 2026: approved in principle for the first trial up to five US dollars; nothing runs until the owner provides a capped key; no other runs with no person present.
 - D48, answered 7 Dec 2026: the proposed reference features stand for planning; a small runner of our own; a voice judgment advises and never fails a run.
 - D21, answered 7 Dec 2026: the third agent is checked by hand before anything is built for it.

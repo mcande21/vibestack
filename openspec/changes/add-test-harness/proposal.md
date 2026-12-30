@@ -8,7 +8,7 @@ An agent building Plumbwell can today test only pure logic (root guide, "Testing
 
 That design is eight layers and more than one session's work, so it is built as six changes. This is the first: the pieces every later layer shares, what joins `pnpm check`, and the command loop. In the research the command loop found five packaging faults out of five that the unit tests all passed.
 
-**This change does not start until the owner accepts decision record 0012 (D49).**
+The owner accepted decision record 0012 on 30 December 2026 (D49).
 
 ## What Changes
 
@@ -48,11 +48,11 @@ Requirements covered: none; this builds the product specification's section 12.2
 
 ## Needs from the owner
 
-- Acceptance of decision record 0012 (D49). Nothing else: this change needs no account and no key.
+- Nothing: this change needs no account and no key.
 
 ## Open questions
 
-- D49: does the owner accept decision record 0012? Default: no; today's rule stands and this change does not start.
+- D49, answered 30 Dec 2026: decision record 0012 is accepted.
 - D42, answered 7 Dec 2026: tests that start a process stay out of `pnpm check`, behind their own command.
 - D43, answered 7 Dec 2026: Windows on pull requests that touch `packages` or `templates`; all three systems weekly and before a release. This change does Linux; `add-test-systems` does the rest.
 - D44, answered 7 Dec 2026: a JSON Schema checker may be added as a development-only library; a package linter may not.

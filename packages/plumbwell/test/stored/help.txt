@@ -1,0 +1,16 @@
+plumbwell v<version>
+
+Usage:
+  plumbwell <command> [options]
+
+Commands:
+  doctor             Check what is set up and name the one thing to do next
+  design build       Write the theme from DESIGN.md into the stylesheet (--check only compares)
+  design init        Write DESIGN.md from a few plain answers, then build the theme
+  conventions build  Write the app's conventions from its rule files (--check only compares)
+
+Options:
+  --json           Print the result as one JSON document
+  --debug          Print technical detail when a command fails
+  -h, --help       Show this help
+  -v, --version    Show the version

@@ -16,6 +16,12 @@ Repository scripts that are not part of any package: the guides check and the ro
 - `scripts/roadmap/build.mjs`: writes `docs/build/build-plan.md` (`pnpm roadmap:build`) or checks it and the change folders (`pnpm roadmap:check`).
 - `scripts/roadmap/issues.mjs`: makes GitHub's issues match the roadmap (`pnpm roadmap:issues`). Run by hand; it needs `gh` signed in, and it never closes or deletes an issue.
 - `scripts/roadmap/rules.test.mjs`: tests for the rules.
+- `scripts/harness/`: what every layer of test shares (decision record 0012). Nothing that ships may import it.
+  - `scripts/harness/recordings/`: recorded answers of the outside tools, one file for each situation; `scripts/harness/recordings.mjs` reads them. `scripts/harness/fake-edge.mjs` answers from them in a unit test, and `scripts/harness/stand-ins/` as programs on the path.
+  - `scripts/harness/scrub.mjs`: replaces private values before a recording is saved. `scripts/harness/scrub.test.mjs` is the gate that re-reads every recording.
+  - `scripts/harness/scratch-app.mjs`, `scripts/harness/no-terminal.mjs`, `scripts/harness/secrets.mjs`: an app outside the repository, a run with no terminal and a time limit, a made-up key.
+  - `scripts/harness/result-schema.mjs`: holds a command's output to the published shape.
+  - `scripts/harness/test-commands.mjs`: `pnpm test:commands`.
 - `scripts/template/check.mjs`: copies `templates/default` to a fresh folder and installs, type-checks, lints, tests and builds it with no edits (`pnpm template:check`). About a minute and it needs the network, so it is not part of `pnpm check`; run it after any change to the template.
 - `scripts/spec-pdf/build.py` and `scripts/spec-pdf/spec.css`: build the product specification as a PDF. Needs pandoc and the Python package weasyprint; not part of `pnpm check`. Run it after the specification changes.
 
@@ -41,13 +47,16 @@ None.
 
 ## Testing here
 
-- Unit tests for pure logic only, beside the script as `*.test.mjs`.
+- Unit tests for pure logic, beside the script as `*.test.mjs`. A test that starts a process is `*.loop.test.mjs` and runs only under `pnpm test:commands`.
+- After a change to `scripts/harness`, run `pnpm test:commands`.
+- To add a recording: run the tool in a plain shell, pass its output through `scrub`, read it for names, and give it its tool, version, date and origin.
 
 ```sh
 pnpm exec vitest run scripts
 pnpm guides:check
 pnpm roadmap:check
 node scripts/conventions/check.mjs
+pnpm test:commands
 ```
 
 ## How it connects

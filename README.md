@@ -33,6 +33,7 @@ You need Node.js 22.20 or later and pnpm 10.
 ```
 pnpm install
 pnpm check        # lint, type-check, unit tests, guides check, OpenSpec validation, build
+pnpm test:commands # the built commands run as an agent runs them, and each packed package
 ```
 
 ## What is installed
@@ -40,7 +41,7 @@ pnpm check        # lint, type-check, unit tests, guides check, OpenSpec validat
 | Layer | Installed |
 |---|---|
 | Language and workspace | TypeScript 7.0, pnpm workspaces |
-| Tests | Vitest 5.1, for fast unit tests of pure logic only |
+| Tests | Vitest 5.1: unit tests of pure logic in `pnpm check`; the built commands in `pnpm test:commands` |
 | Lint and format | Biome 2.6 |
 | Specification workflow | OpenSpec 2.2, pinned, with its skills in `.agents/skills/` |
 | Continuous integration | GitHub Actions: the checks above, a secret scan and a dependency audit |

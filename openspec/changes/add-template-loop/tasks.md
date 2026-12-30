@@ -1,6 +1,6 @@
 # Tasks
 
-Do not start before the owner has accepted decision record 0012 (D49).
+Decision record 0012 is accepted (D49).
 
 ## 1. Prepare
 

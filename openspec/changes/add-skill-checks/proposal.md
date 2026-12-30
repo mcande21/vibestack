@@ -6,7 +6,7 @@ Tracked in: [mcande21/vibestack#44](https://github.com/mcande21/vibestack/issues
 
 A skill is a prompt, and the test that matters most is running it in a real agent (spec 12.2). That test costs money and waits on the owner. But much of what makes a skill fail to load or mislead costs nothing to check: a header that does not parse, a description that never says when to use it, a path or a command that does not exist, a skill the routing table forgot, a copy that has drifted from its source, a word that only one agent understands. `skills/AGENTS.md` says today that nothing is tested. The research lists these checks (`docs/research/testing-agent-runs.md`, section 6), and decision record 0012 puts them in layer 1, inside `pnpm check`.
 
-**This change does not start until the owner accepts decision record 0012 (D49).**
+The owner accepted decision record 0012 on 30 December 2026 (D49).
 
 ## What Changes
 
@@ -42,7 +42,7 @@ Requirements covered: none; this builds the product specification's section 12.2
 
 ## Open questions
 
-- D49: does the owner accept decision record 0012? Default: no, and this change does not start.
+- D49, answered 30 Dec 2026: decision record 0012 is accepted.
 - D34, answered 7 Dec 2026: pinned skills also reach a second folder as the installer writes them. This check compares Plumbwell's own copies only.
 
 ## Needs

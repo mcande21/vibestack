@@ -1,6 +1,6 @@
 # Tasks
 
-Do not start before the owner has accepted decision record 0012 (D49). Groups 1 to 3 need no account. Groups 4 and 5 need the owner's sandbox accounts and keys (D46): if they are not there, stop after group 3, say so, and leave the rest unticked.
+Decision record 0012 is accepted (D49). Groups 1 to 3 need no account. Groups 4 and 5 need the owner's sandbox accounts and keys (D46): if they are not there, stop after group 3, say so, and leave the rest unticked.
 
 ## 1. Prepare
 

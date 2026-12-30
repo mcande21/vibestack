@@ -1,6 +1,6 @@
 # Tasks
 
-Do not start before the owner has accepted decision record 0012 (D49), and before the first trial of `research-test-agent-runs` has reported. Groups 1 to 4 run no agent. Group 5 runs one, and needs the owner's leave and a capped key (D47): without them, stop after group 4, say so, and leave the rest unticked.
+Decision record 0012 is accepted (D49). Do not start before the first trial of `research-test-agent-runs` has reported. Groups 1 to 4 run no agent. Group 5 runs one, and needs the owner's leave and a capped key (D47): without them, stop after group 4, say so, and leave the rest unticked.
 
 ## 1. Prepare
 

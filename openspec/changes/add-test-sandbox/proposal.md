@@ -6,7 +6,7 @@ Tracked in: [mcande21/vibestack#46](https://github.com/mcande21/vibestack/issues
 
 Set-up creates a repository, two databases and a hosting project on real services. No stand-in can show that it works; today it is tried only by a person walking the journey. The research designs a sandbox: three accounts that own nothing real, a small standing set held at a known state, and everything else made new for each run (`docs/research/testing-cloud-sandbox.md`). It also shows the danger. A sandbox must delete what it makes, and Plumbwell's rule is that nothing it ships deletes a cloud project. Decision record 0012 makes the sandbox layer 6 and says where its code may live (spec 11.2, 12.2).
 
-**This change does not start until the owner accepts decision record 0012 (D49).** Its trials and everything built on them also wait for the owner's sandbox accounts and keys (D46).
+The owner accepted decision record 0012 on 30 December 2026 (D49). Its trials and everything built on them also wait for the owner's sandbox accounts and keys (D46).
 
 ## What Changes
 
@@ -48,7 +48,7 @@ Design waits on: the owner's sandbox accounts and the trials in `docs/research/t
 
 ## Open questions
 
-- D49: does the owner accept decision record 0012? Default: no, and this change does not start.
+- D49, answered 30 Dec 2026: decision record 0012 is accepted.
 - D46, answered 7 Dec 2026: the owner makes the sandbox accounts when ready; free plans; no shared project and no scheduled run yet. Until then only signed-out answers are recorded.
 - D24, answered 7 Dec 2026: where an agent cannot reach the database's own port, migrations go by a road that needs only web traffic. The trials here are where that is first tried against a hosted project.
 

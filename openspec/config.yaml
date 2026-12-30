@@ -10,7 +10,7 @@ context: |
   Every working directory has an AGENTS.md guide (the root AGENTS.md lists them). A change that alters a convention, a directory's layout, how a directory is tested or what it may import updates that guide in the same pull request. pnpm guides:check fails on a missing section, a dead path or skill, or a guide the root does not list.
   docs/conventions.md is how everything is named, shaped and built, and docs/decisions/ holds the reasons. A design follows them. A choice that is costly to reverse adds a decision record in the same pull request.
   openspec/specs/ describes only behaviour that has been built and archived, so it starts empty. Planned behaviour lives in openspec/changes/.
-  Testing is deliberately light for now: unit tests for pure logic only. AGENTS.md has the rule.
+  Testing is in layers, cheapest first (AGENTS.md, "Testing"; decision record 0012). pnpm check holds only file checks and unit tests of pure logic.
   Facts about Supabase, Vercel and agent tools change often. A design that relies on a command-line flag, a setting name or an address says where it was checked and on what date.
   The people Plumbwell is for are not developers. Every message a command or a skill shows them is one plain sentence about what happened and the one thing to do next.
   Never commit keys, tokens or other secrets, and never print one.
@@ -37,7 +37,7 @@ rules:
   tasks:
     - Size the list for one session and one pull request, about 8 to 20 tasks. If it needs more, say so; the change should be split
     - Include a task to update each directory guide the proposal names and to run pnpm guides:check
-    - Testing is light for now (AGENTS.md, "Testing, for now"). A task group includes unit tests for pure logic only, and no other test work
+    - A task group includes unit tests for its pure logic, and a loop test (*.loop.test.ts) when it adds or changes a command (AGENTS.md, "Testing"). No other kind of test without the owner's agreement
 
 # Guidance for apply and archive.
 operations:

@@ -52,7 +52,10 @@
 
 ## Testing here
 
-- Unit tests for pure logic: the arguments, the name, the findings, the plan, the template's rules, every message, and the whole command against the stand-in machine in the helpers. No test spawns a process, reaches the network or needs an account.
+- Unit tests for pure logic: the arguments, the name, the findings, the plan, the template's rules, every message, and the whole command against the stand-in machine in the helpers. No unit test starts a process, reaches the network or needs an account.
+- The command loop, `packages/create-plumbwell/test/commands.loop.test.ts`, runs the built command with no terminal and makes an app without installing it.
+- Every `--json` document in the tests is held to the published shape in `packages/plumbwell/schema`. The `--help` text is stored in `packages/create-plumbwell/test/stored/help.txt`; after a wanted change, run the tests with `-u` and read the difference.
+- A test may import from `scripts/harness`; a source file may not.
 - `packages/create-plumbwell/test/contract.test.ts` fails when a copied contract file differs from its original.
 
 ```sh
@@ -61,10 +64,11 @@ pnpm --filter create-plumbwell typecheck
 pnpm --filter create-plumbwell build
 pnpm --filter create-plumbwell template:check
 pnpm exec biome check packages/create-plumbwell
+pnpm test:commands
 ```
 
 - `template:check` says whether the copy of the template inside the package is current. A build always makes it current.
-- Scaffolding to a real folder is run by hand for now: pack the built package with `npm pack` into a folder outside the repository, install the archive in an empty scratch app, and run the installed `create-plumbwell` there with input closed. That is the run that shows a file missing from the package.
+- `pnpm test:commands`, after every change here, packs the package, installs it in an empty app and makes an app with it: that shows a file missing from the package. It does not install the made app's own packages; run `pnpm template:check` when how the template is carried or copied changes.
 
 ## How it connects
 

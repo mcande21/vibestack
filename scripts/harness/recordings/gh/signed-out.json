@@ -1,0 +1,14 @@
+{
+  "tool": "gh",
+  "version": "2.89.0",
+  "date": "2026-12-30",
+  "origin": "recorded",
+  "calls": [
+    {
+      "args": ["auth", "status"],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "You are not logged into any GitHub hosts. To log in, run: gh auth login\n"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "tool": "supabase",
+  "version": "3.5.0",
+  "date": "2026-12-04",
+  "origin": "hand-written",
+  "calls": [
+    {
+      "args": ["projects", "list", "--output-format", "json"],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Access token not provided. Supply an access token by running supabase login or setting the SUPABASE_ACCESS_TOKEN environment variable.\n"
+    }
+  ]
+}
