@@ -1,11 +1,10 @@
-// The thin edge of doctor: the only module here that reads files, runs other programs or
-// reads the clock. Checks ask it through the Context, and tests stand in for it.
-// When the package gains its one module that runs other programs, `runProgram` moves there.
-import { execFile } from "node:child_process";
+// The thin edge of doctor: the only module here that reads files or the clock, or asks for a
+// program to be run. Checks ask it through the Context, and tests stand in for it.
 import { access, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { delimiter, dirname, join, resolve } from "node:path";
 import type { Io } from "../io.js";
-import type { Context, ProgramOutcome } from "./check.js";
+import { runProgram as startProgram } from "../programs.js";
+import type { Context } from "./check.js";
 import { LOCAL_STATE_PATH, PROJECT_STATE_PATH } from "./state.js";
 
 /** No program doctor runs should take this long. One that does is reported as not started. */
@@ -34,7 +33,8 @@ export async function edgeFor(io: Io): Promise<Edge> {
   const started = io.cwd ?? ".";
   const root = await findRoot(started);
   const base = root ?? resolve(started);
-  const runProgram = (name: string, args: string[]) => run(name, args, base);
+  const runProgram = (name: string, args: string[]) =>
+    startProgram(name, args, { cwd: base, env: io.env, timeoutMs: PROGRAM_TIME_LIMIT_MS });
   return {
     root,
     env: io.env,
@@ -67,22 +67,6 @@ export async function edgeFor(io: Io): Promise<Edge> {
       }
     },
   };
-}
-
-function run(name: string, args: string[], cwd: string): Promise<ProgramOutcome> {
-  return new Promise((done) => {
-    execFile(
-      name,
-      args,
-      { cwd, timeout: PROGRAM_TIME_LIMIT_MS, windowsHide: true },
-      (error, stdout) => {
-        if (error === null) return done({ ran: true, code: 0, stdout });
-        // A number is the program's own exit code. Anything else means it never ran or was stopped.
-        if (typeof error.code === "number") return done({ ran: true, code: error.code, stdout });
-        done({ ran: false, code: -1, stdout: "" });
-      },
-    );
-  });
 }
 
 async function isOnPath(name: string, env: Io["env"]): Promise<boolean> {

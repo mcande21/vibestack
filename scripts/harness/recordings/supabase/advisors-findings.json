@@ -1,0 +1,26 @@
+{
+  "tool": "supabase",
+  "version": "3.5.0",
+  "date": "2026-12-30",
+  "origin": "recorded",
+  "calls": [
+    {
+      "args": [
+        "db",
+        "advisors",
+        "--remote=postgresql://<sign-in>@127.0.0.1:54999/postgres",
+        "--type",
+        "security",
+        "--level",
+        "info",
+        "--fail-on",
+        "warn",
+        "--output-format",
+        "json"
+      ],
+      "exit_code": 1,
+      "stdout": "{\"results\":[{\"name\":\"rls_enabled_no_policy\",\"title\":\"RLS Enabled No Policy\",\"level\":\"INFO\",\"facing\":\"EXTERNAL\",\"categories\":[\"SECURITY\"],\"description\":\"Detects cases where row level security (RLS) has been enabled on a table but no RLS policies have been created.\",\"detail\":\"Table `public.notes` has RLS enabled, but no policies exist\",\"remediation\":\"https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy\",\"metadata\":{\"name\":\"notes\",\"type\":\"table\",\"schema\":\"public\"},\"cacheKey\":\"rls_enabled_no_policy_public_notes\"},{\"name\":\"security_definer_view\",\"title\":\"Security Definer View\",\"level\":\"ERROR\",\"facing\":\"EXTERNAL\",\"categories\":[\"SECURITY\"],\"description\":\"Detects views defined with the SECURITY DEFINER property. These views enforce Postgres permissions and row level security policies (RLS) of the view creator, rather than that of the querying user\",\"detail\":\"View `public.v` is defined with the SECURITY DEFINER property\",\"remediation\":\"https://supabase.com/docs/guides/database/database-linter?lint=0010_security_definer_view\",\"metadata\":{\"name\":\"v\",\"type\":\"view\",\"schema\":\"public\"},\"cacheKey\":\"security_definer_view_public_v\"},{\"name\":\"function_search_path_mutable\",\"title\":\"Function Search Path Mutable\",\"level\":\"WARN\",\"facing\":\"EXTERNAL\",\"categories\":[\"SECURITY\"],\"description\":\"Detects functions where the search_path parameter is not set.\",\"detail\":\"Function `public.f` has a role mutable search_path\",\"remediation\":\"https://supabase.com/docs/guides/database/database-linter?lint=<random>\",\"metadata\":{\"name\":\"f\",\"type\":\"function\",\"schema\":\"public\"},\"cacheKey\":\"<random>\"},{\"name\":\"rls_disabled_in_public\",\"title\":\"RLS Disabled in Public\",\"level\":\"ERROR\",\"facing\":\"EXTERNAL\",\"categories\":[\"SECURITY\"],\"description\":\"Detects cases where row level security (RLS) has not been enabled on tables in schemas exposed to PostgREST\",\"detail\":\"Table `public.recipes` is public, but RLS has not been enabled.\",\"remediation\":\"https://supabase.com/docs/guides/database/database-linter?lint=0013_rls_disabled_in_public\",\"metadata\":{\"name\":\"recipes\",\"type\":\"table\",\"schema\":\"public\"},\"cacheKey\":\"rls_disabled_in_public_public_recipes\"},{\"name\":\"rls_policy_always_true\",\"title\":\"RLS Policy Always True\",\"level\":\"WARN\",\"facing\":\"EXTERNAL\",\"categories\":[\"SECURITY\"],\"description\":\"Detects RLS policies that use overly permissive expressions like `USING (true)` or `WITH CHECK (true)` for UPDATE, DELETE, or INSERT operations. SELECT policies with `USING (true)` are intentionally excluded as this pattern is often used deliberately for public read access.\",\"detail\":\"Table `public.tags` has an RLS policy `p` for `ALL` that allows unrestricted access (both USING and WITH CHECK are always true). This effectively bypasses row-level security for authenticated.\",\"remediation\":\"https://supabase.com/docs/guides/database/database-linter?lint=0024_permissive_rls_policy\",\"metadata\":{\"name\":\"tags\",\"qual\":\"true\",\"type\":\"table\",\"roles\":[\"authenticated\"],\"schema\":\"public\",\"command\":\"ALL\",\"with_check\":\"true\",\"policy_name\":\"p\",\"permissive_using\":true,\"permissive_with_check\":true},\"cacheKey\":\"rls_policy_always_true_public_tags_p\"}],\"message\":\"db advisors\",\"target\":{\"kind\":\"db-url\",\"host\":\"127.0.0.1\",\"port\":54999}}\n",
+      "stderr": "supabase db advisors is planned for deprecation in a future release. It remains supported; consider supabase issues for security, performance, and health checks.\nTarget: custom Postgres (127.0.0.1:54999)\nConnected to 127.0.0.1 without TLS: the TLS connection failed or was rejected. Set PGSSLMODE=require (or verify-full) to refuse unencrypted connections.\n"
+    }
+  ]
+}

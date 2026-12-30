@@ -2,8 +2,10 @@
 // A change that adds a command adds its file under src/commands and its line here.
 import { conventionsBuild } from "../conventions/commands.js";
 import { designBuild, designInit } from "../design/commands.js";
+import { guidesCheck } from "../guides/commands.js";
 import type { Io } from "../io.js";
 import type { Result } from "../result.js";
+import { check } from "./check.js";
 import { doctor } from "./doctor.js";
 
 export interface Command {
@@ -15,4 +17,11 @@ export interface Command {
   run(args: string[], io: Io): Promise<Result>;
 }
 
-export const COMMANDS: readonly Command[] = [doctor, designBuild, designInit, conventionsBuild];
+export const COMMANDS: readonly Command[] = [
+  doctor,
+  check,
+  designBuild,
+  designInit,
+  conventionsBuild,
+  guidesCheck,
+];

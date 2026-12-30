@@ -7,7 +7,8 @@ scope: supabase
 impact: critical
 source: https://supabase.com/docs/guides/api/securing-your-api
 checked: 2026-12-04
-check: none
+check: access-rules
+fix: In the migration that creates the table, add "revoke all on table <table> from anon, authenticated;" and then grant the operations the app uses to authenticated. Then run: plumbwell check access-rules
 record: 0007
 added_by: base
 ---
@@ -38,4 +39,4 @@ Grant only the operations the app uses. Grant `select` to `anon` only for a tabl
 
 ## Verify
 
-Every migration that creates a table has a `grant` for it. Search the migrations for `to anon`: each one is a table the change says is public.
+`plumbwell check access-rules` fails a new table in the public schema that is not taken back from the signed-out role and then granted. Search the migrations for `to anon`: each one is a table the change says is public.

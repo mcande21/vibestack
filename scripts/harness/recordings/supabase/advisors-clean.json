@@ -1,0 +1,26 @@
+{
+  "tool": "supabase",
+  "version": "3.5.0",
+  "date": "2026-12-30",
+  "origin": "recorded",
+  "calls": [
+    {
+      "args": [
+        "db",
+        "advisors",
+        "--remote=postgresql://<sign-in>@127.0.0.1:54999/postgres",
+        "--type",
+        "security",
+        "--level",
+        "info",
+        "--fail-on",
+        "warn",
+        "--output-format",
+        "json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"results\":[],\"message\":\"db advisors\",\"target\":{\"kind\":\"db-url\",\"host\":\"127.0.0.1\",\"port\":54999}}\n",
+      "stderr": "supabase db advisors is planned for deprecation in a future release. It remains supported; consider supabase issues for security, performance, and health checks.\nTarget: custom Postgres (127.0.0.1:54999)\nConnected to 127.0.0.1 without TLS: the TLS connection failed or was rejected. Set PGSSLMODE=require (or verify-full) to refuse unencrypted connections.\nNo issues found\n"
+    }
+  ]
+}

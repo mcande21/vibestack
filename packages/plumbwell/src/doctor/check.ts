@@ -2,14 +2,9 @@
 // A check decides from plain values; everything it learns about the machine comes through
 // the Context, so a test can stand in for the machine with a plain object.
 import type { Io } from "../io.js";
+import type { ProgramOutcome } from "../programs.js";
 
-/** What happened when another program was run. `ran` is false when it could not be started. */
-export interface ProgramOutcome {
-  ran: boolean;
-  /** The program's exit code. Meaningless when `ran` is false. */
-  code: number;
-  stdout: string;
-}
+export type { ProgramOutcome };
 
 /**
  * Everything a check may ask about the machine. There is deliberately no way to read the

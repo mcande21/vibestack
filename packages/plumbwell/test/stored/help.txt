@@ -5,9 +5,11 @@ Usage:
 
 Commands:
   doctor             Check what is set up and name the one thing to do next
+  check              Hold the app to its rules and say how to fix each fault (or one check by name)
   design build       Write the theme from DESIGN.md into the stylesheet (--check only compares)
   design init        Write DESIGN.md from a few plain answers, then build the theme
   conventions build  Write the app's conventions from its rule files (--check only compares)
+  guides check       Check that every working directory has a guide that is short and true
 
 Options:
   --json           Print the result as one JSON document

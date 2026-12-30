@@ -6,7 +6,7 @@ tier: always
 impact: high
 source: Decision record 0002
 check: changes
-fix: Stop editing code. Write the change under openspec/changes (what it does, the data it needs, who may see it, the screens), ask the person for a plain yes, then build from its tasks. If this is a small fix, say so and take the short path.
+fix: Stop editing code. Write the change under openspec/changes (what it does, the data it needs, who may see it, the screens), ask the person for a plain yes, then build from its tasks. If this is a small fix, take the short path. Then run: plumbwell check changes (with --small-fix for a small fix)
 record: 0002
 added_by: base
 ---

@@ -1,0 +1,24 @@
+{
+  "tool": "supabase",
+  "version": "3.5.0",
+  "date": "2026-12-30",
+  "origin": "recorded",
+  "calls": [
+    {
+      "args": [
+        "db",
+        "advisors",
+        "--remote",
+        "--type",
+        "security",
+        "--fail-on",
+        "warn",
+        "--output-format",
+        "json"
+      ],
+      "exit_code": 1,
+      "stdout": "{\"_tag\":\"Error\",\"error\":{\"code\":\"ProjectRefNotLinkedError\",\"message\":\"Cannot find project ref. Have you run supabase link?\"}}\n",
+      "stderr": "supabase db advisors is planned for deprecation in a future release. It remains supported; consider supabase issues for security, performance, and health checks.\n"
+    }
+  ]
+}

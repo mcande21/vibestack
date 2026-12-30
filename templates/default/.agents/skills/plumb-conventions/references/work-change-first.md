@@ -6,7 +6,7 @@ New behaviour starts as an OpenSpec change the person has agreed to; a small fix
 - Id: `work-change-first`
 - Read: every session (`docs/conventions.md`)
 - Held by: `plumbwell check changes`
-- When the check fails: Stop editing code. Write the change under openspec/changes (what it does, the data it needs, who may see it, the screens), ask the person for a plain yes, then build from its tasks. If this is a small fix, say so and take the short path.
+- When the check fails: Stop editing code. Write the change under openspec/changes (what it does, the data it needs, who may see it, the screens), ask the person for a plain yes, then build from its tasks. If this is a small fix, take the short path. Then run: plumbwell check changes (with --small-fix for a small fix)
 - Source: Decision record 0002
 - Decision record: 0002, in `docs/decisions/`
 - Added by: base

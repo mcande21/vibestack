@@ -5,7 +5,8 @@ Each table is granted in its own migration; nothing goes to the signed-out role 
 
 - Id: `data-grants-explicit`
 - Read: when working in `supabase` (`supabase/AGENTS.md`)
-- Held by: no check; it is held by reading it
+- Held by: `plumbwell check access-rules`
+- When the check fails: In the migration that creates the table, add "revoke all on table <table> from anon, authenticated;" and then grant the operations the app uses to authenticated. Then run: plumbwell check access-rules
 - Source: https://supabase.com/docs/guides/api/securing-your-api
 - Facts last checked: 2026-12-04
 - Decision record: 0007, in `docs/decisions/`
@@ -37,4 +38,4 @@ Grant only the operations the app uses. Grant `select` to `anon` only for a tabl
 
 ## Verify
 
-Every migration that creates a table has a `grant` for it. Search the migrations for `to anon`: each one is a table the change says is public.
+`plumbwell check access-rules` fails a new table in the public schema that is not taken back from the signed-out role and then granted. Search the migrations for `to anon`: each one is a table the change says is public.
