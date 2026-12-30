@@ -37,5 +37,6 @@ export function conventionFilesIn(folder: string): ConventionFiles {
 export const conventionsBuild: Command = {
   name: "conventions build",
   summary: "Write the app's conventions from its rule files (--check only compares)",
+  flags: ["--check"],
   run: (args, io: Io) => runConventionsBuild(args, io, conventionFilesIn(io.cwd ?? ".")),
 };

@@ -24,6 +24,7 @@ export function command(name: string, outcome: Result | Error, progress?: string
   return {
     name,
     summary: `Does ${name}`,
+    flags: [],
     run: async (_args, io) => {
       if (progress !== undefined) io.stderr(progress);
       if (outcome instanceof Error) throw outcome;

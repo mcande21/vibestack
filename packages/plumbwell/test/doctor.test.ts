@@ -145,6 +145,7 @@ describe("plumbwell doctor through the frame", () => {
   const doctorOver = (checks: Parameters<typeof runDoctor>[2], env = {}) => ({
     name: "doctor",
     summary: "",
+    flags: [],
     run: async (args: string[]) => runDoctor(args, machine({ env }), checks),
   });
 

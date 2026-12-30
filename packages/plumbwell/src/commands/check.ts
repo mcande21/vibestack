@@ -9,6 +9,7 @@ import type { Command } from "./registry.js";
 export const check: Command = {
   name: "check",
   summary: "Hold the app to its rules and say how to fix each fault (or one check by name)",
+  flags: ["--staged", "--fast", "--small-fix", "--files"],
   run: async (args, io) => {
     const options = parseCheckArgs(args, CHECKS);
     if ("status" in options) return options;

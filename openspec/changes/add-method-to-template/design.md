@@ -26,6 +26,13 @@
 
 Linux. Paths are compared with forward slashes on every system. Nothing needs the owner's accounts.
 
+## Where the build differs from the plan
+
+- **The root guide's paths are not checked.** It names folders and files that later work makes, on purpose, and says so.
+- **Guides name only what is there.** `supabase/migrations` is kept by a `.gitkeep`; the Supabase clients, which do not exist yet, are named by file name in a table that says when each is made.
+- **`openspec` has a guide, and `src` keeps its own.** A guide with no rule scoped to it says so between the marks, so that a rule added later has a place to land.
+- **It is also the check `guides`** of `plumbwell check`, through the same function.
+
 ## Tests deferred
 
 - A run of `guides check` inside a scaffolded app on the three operating systems (spec 12.2). `add-test-harness` takes it up.

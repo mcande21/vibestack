@@ -1,6 +1,6 @@
 # Design: plumbwell check and its fix messages
 
-The part that runs Supabase's database advisors waits on `spike-supabase-automation`. Everything below reads files only and is designed now.
+Everything but the advisors reads files only. The advisors' part is built and tested from recordings, and has not been run on a hosted project ("The advisors", below).
 
 ## Relies on
 
@@ -44,6 +44,28 @@ and as data: `{ "status": "failed", "code": "checks", "failures": [{ "check", "r
 
 `fix` starts from the rule file's `fix` field, with the names from the fault filled in. `what` is one plain sentence a person could also read.
 
+## The advisors
+
+`npx --no-install supabase db advisors --remote --type security --fail-on warn --output-format json`, in the app's folder, after the migration files are read, with a limit of one minute. It needs the app linked to its project and a sign-in (`supabase login`, or `SUPABASE_ACCESS_TOKEN`). The answers were recorded from version 3.5.0 on 30 December 2026: signed out and not linked as they are, and findings and a clean database from a throwaway Postgres on the machine, since there was no project to ask. The command stays in one file, `packages/plumbwell/src/checks/advisors.ts` (D27).
+
+- A finding of level WARN or ERROR is a failure. Five or so are matched to the rule they are about; any other is `data-advisors-clean`.
+- When they cannot answer, the files' result stands and the output says the advisors did not look, and why. It is exit 0, as the spec's scenario asks, and not exit 10: working with no project yet is normal.
+- They are not asked with `--fast`, `--staged` or `--files`, or while there is no migration.
+
+## Where the build differs from the plan
+
+- **`--small-fix` is the short path.** The plan had no way for an agent to say so. The check then holds it to what "small" means in the app's guide: at most five files, no new page, nothing under `supabase`. The pre-commit hook of `add-check-runners` passes it on from whatever that change chooses.
+- **`run` returns `{ failures, not_run? }`,** not a bare list, so that a part left out can be said without failing the check. A check that knows nothing throws `CannotKnow`.
+- **`guides` is registered now,** since `guides check` was built beside it.
+- **`fix` is written in the check** with the names from the fault, in the words of the rule file's `fix`, and not cut from it: most rules cover several faults, each with its own fix.
+- **`data-grants-explicit` has a check.** The reader sees grants, so the rule file now names `access-rules`.
+- **Browser code is followed through what it imports,** not only read where it says `'use client'`: an import two files away reaches the browser too.
+- **A run from a folder inside the app does not pass.** Found when trying it: it saw no files and held.
+
+## What the file checks can miss
+
+An import built at run time; a table changed inside a function; a policy whose words are true for everyone in a longer way than `true`; a key of a shape not on the list. The advisors, the access-rule tests and review are the other locks.
+
 ## Choices
 
 - **Checks read text, not a parsed program,** where that is enough: the boundary and import checks look at import lines and the `'use client'` and `import 'server-only'` markers. It keeps them under two seconds and free of a dependency. The design says so in the rule's body, with what it can miss.
@@ -53,8 +75,8 @@ and as data: `{ "status": "failed", "code": "checks", "failures": [{ "check", "r
 
 ## Run on
 
-Linux. To be run on Windows before the change is accepted: reading staged files through Git, and path separators in `where`. The advisors need the owner's Supabase project.
+Run on Linux on 30 December 2026. To be run on Windows before the change is accepted: reading staged files through Git, and path separators in `where`. The advisors need the owner's Supabase project.
 
 ## Tests deferred
 
-- The checks run against a scaffolded app with real faults planted (spec 12.2), and the advisors against a real project on a schedule. `add-test-harness` takes them up.
+- The advisors against a real project: `add-test-sandbox`, with the owner's sandbox keys. Planted faults in a scratch app are in the command loop.

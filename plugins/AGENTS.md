@@ -31,9 +31,10 @@ Optional wrappers, one per agent that has a plugin system, so that "install Plum
 
 ## Testing here
 
-- Nothing is tested yet. A wrapper is checked by installing it in its agent and starting a new app.
+- `pnpm skills:check` compares each skill copied into a wrapper with its source under `skills`. There is none yet. Nothing else is tested yet. A wrapper is checked by installing it in its agent and starting a new app.
 
 ```sh
+pnpm skills:check
 pnpm guides:check
 ```
 

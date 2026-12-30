@@ -24,6 +24,7 @@ async function problemsOf(line: string[], commands?: readonly Command[]) {
 const does = (name: string, act: (args: string[]) => Promise<Result>): Command => ({
   name,
   summary: `Does ${name}`,
+  flags: [],
   run: act,
 });
 

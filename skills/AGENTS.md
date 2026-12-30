@@ -2,7 +2,7 @@
 
 ## What this directory is for
 
-Plumbwell's own skills, written once. Each is an Agent Skill that ships to a person's agent: copied into the template, and into each agent plugin. Two are here: `skills/plumb-status/SKILL.md`, which shows what `plumbwell doctor` finds, and `skills/plumb-concierge/SKILL.md`, which asks the person for a step only they can do and checks it. Neither is copied into the template yet. The others arrive with the changes that build what they speak for.
+Plumbwell's own skills, written once. Each is an Agent Skill that ships to a person's agent: copied into the template, and into each agent plugin. Two are here: `skills/plumb-status/SKILL.md`, which shows what `plumbwell doctor` finds, and `skills/plumb-concierge/SKILL.md`, which asks the person for a step only they can do and checks it. Both are copied into the template. The others arrive with the changes that build what they speak for.
 
 ## Layout
 
@@ -31,13 +31,19 @@ Plumbwell's own skills, written once. Each is an Agent Skill that ships to a per
 - **No list a command already holds.** A skill that shows a command's result shows what the result lists, as `plumb-status` does with doctor's checks. It keeps no copy to fall out of date.
 - **Short.** Under 500 lines; detail goes in a reference file the agent loads when needed.
 - **Do not restate another skill.** Name Superpowers', OpenSpec's, Supabase's or Vercel's skill and say what Plumbwell adds.
-- **One source.** The copies in the template and in plugins are made from here, never edited there.
+- **One source.** The copies in the template and in plugins are made from here with `pnpm skills:copy`, never edited there.
+- **A new skill gets a row** in the routing table of `templates/default/AGENTS.md`. If it was listed in `scripts/skills/planned.json`, take it out.
+- **A line that must name one agent**, in a step only a person can do on a screen the agent cannot see, ends with `<!-- one-agent: why -->`. The check counts these.
 
 ## Testing here
 
-- Nothing is tested yet. A skill is a prompt: the test that matters is a scripted session graded on what the agent did (the specification's section 12.2), which comes later.
+- `pnpm skills:check` holds a skill's form, the paths, commands and skills it names, its row in the app's routing table, its copies and its words. It prints one line per problem. A line that starts "Worth a look" is for you to judge.
+- After a change here, run `pnpm skills:copy`, then the check.
+- Whether an agent picks the right skill and does what it says is not tested. A skill is a prompt: the test that matters is a scripted session graded on what the agent did (the specification's section 12.2), which comes later.
 
 ```sh
+pnpm skills:copy
+pnpm skills:check
 pnpm guides:check
 ```
 

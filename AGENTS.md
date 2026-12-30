@@ -7,7 +7,7 @@ Plumbwell gives a non-technical builder a production-ready Next.js, Supabase and
 - `docs/spec/01-product-specification.md` is the product specification. It is the source of intent. `docs/build/decisions.md` overrides it where they differ.
 - `docs/conventions.md` is how everything here is named, shaped and built. `docs/decisions/README.md` lists the decision records behind it. Read both before you plan; every directory guide sends you to them.
 - `openspec/` holds planned and completed work. See `openspec/README.md`. The first phase is planned there as changes; `docs/build/build-plan.md` shows which are under way.
-- The first pieces are built; most of the specification is not. `packages/create-plumbwell` checks the machine, copies the template, installs and makes the first commit. `packages/plumbwell` holds the contract every subcommand keeps and has `doctor` (machine and safety checks), `design build`, `design init` and `conventions build`. `templates/default` is a Next.js app with its primitives, first page, `DESIGN.md` with the theme generated from it, the guide a person's agent reads with its directory guides and conventions built from the catalogue, and OpenSpec and Superpowers' skills pinned; no sign-in or database yet. `conventions` holds the 47 rules a generated app starts with. `skills` holds `plumb-status` and `plumb-concierge`; nothing copies them into the template yet. `README.md` lists what is installed.
+- The first pieces are built; most of the specification is not. `packages/create-plumbwell` checks the machine, copies the template, installs and makes the first commit. `packages/plumbwell` holds the contract every subcommand keeps and has `doctor` (machine and safety checks), `check` (secrets, access rules, the browser boundary, imports, changes, built files, guides), `guides check`, `design build`, `design init` and `conventions build`. `templates/default` is a Next.js app with its primitives, first page, `DESIGN.md` with the theme generated from it, the guide a person's agent reads with a guide in every working directory, decision records and conventions built from the catalogue, and OpenSpec and Superpowers' skills pinned; no sign-in or database yet. `conventions` holds the 47 rules a generated app starts with. `skills` holds `plumb-status` and `plumb-concierge`, copied into the template. `README.md` lists what is installed.
 - The owner's WildSignal repository is the model for how this one is organised. It is a separate product; do not copy product code from it.
 
 ## How work is done here
@@ -16,7 +16,7 @@ Plumbwell gives a non-technical builder a production-ready Next.js, Supabase and
 2. A change follows `docs/conventions.md`. A choice that is costly to reverse gets a decision record in `docs/decisions/` in the same pull request; a smaller ruling gets a row in `docs/build/decisions.md`.
 3. A change cites the requirement IDs or the section of the specification it comes from. If the specification does not support what you are about to build, stop and ask.
 4. Build the tasks in order (`/openspec-apply-change`). Tick each task as soon as it is done.
-5. Before you say work is finished, run `pnpm check` (lint, type-check, unit tests, guides check, roadmap check, OpenSpec validation, build) and report what you ran and what happened.
+5. Before you say work is finished, run `pnpm check` (lint, type-check, unit tests, the guides, conventions, skills and roadmap checks, OpenSpec validation, build) and report what you ran and what happened.
 6. An open question is not a reason to stop: use the default in `docs/build/open-questions.md`, say that you did, and carry on. Stop only where the answer cannot be undone cheaply.
 
 Editing documents under `docs`, the guides, or repository set-up at the owner's direct request does not need a change.
@@ -55,14 +55,16 @@ Node.js 22.20 or later and pnpm 10.
 | Command | Does |
 |---|---|
 | `pnpm install` | Installs everything, including the pinned OpenSpec |
-| `pnpm check` | Lint, type-check, unit tests, guides check, roadmap check, OpenSpec validation and build. Run before every commit |
+| `pnpm check` | Lint, type-check, unit tests, the guides, conventions, skills and roadmap checks, OpenSpec validation and build. Run before every commit |
 | `pnpm format` | Applies formatting and safe lint fixes |
 | `pnpm test` | Unit tests (Vitest) |
-| `pnpm test:commands` | Builds, then runs the built commands with no terminal and tries each packed package. About 7 seconds; not part of `pnpm check` |
+| `pnpm test:commands` | Builds, then runs the built commands with no terminal and tries each packed package. About 12 seconds; not part of `pnpm check` |
 | `pnpm spec <args>` | Runs the pinned `openspec` |
 | `pnpm spec:validate` | Checks every change and spec |
 | `pnpm guides:check` | Checks every directory guide against the repository |
 | `pnpm conventions:check` | Checks every rule file in `conventions` against the format (part of `pnpm check`) |
+| `pnpm skills:check` | Checks every skill's form, what it names, its copies and its words (part of `pnpm check`) |
+| `pnpm skills:copy` | Copies `skills` into the template. Run it after editing a skill |
 | `pnpm template:check` | Proves a fresh copy of the template installs, type-checks, lints, tests and builds with no edits. About a minute; not part of `pnpm check` |
 | `pnpm --filter create-plumbwell contract:copy` | Copies the contract files from `packages/plumbwell` into `create-plumbwell`. Run it after editing either; a unit test fails when they differ |
 | `pnpm --filter plumbwell conventions:copy` | Copies `conventions/base` into the template's `plumb-conventions` skill. Run it after editing a rule; a unit test fails when they differ |

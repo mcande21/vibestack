@@ -13,6 +13,11 @@ export interface Command {
   name: string;
   /** One line for --help. */
   summary: string;
+  /**
+   * The options of its own it takes; every command also takes the frame's, such as `--json`.
+   * `scripts/skills` reads these as text, to hold what a skill tells an agent to type.
+   */
+  flags: readonly string[];
   /** Does the work and returns the result. The frame prints it and picks the exit code. */
   run(args: string[], io: Io): Promise<Result>;
 }

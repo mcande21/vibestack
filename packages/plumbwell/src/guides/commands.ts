@@ -56,6 +56,7 @@ export async function runGuidesCheck(
 export const guidesCheck: Command = {
   name: "guides check",
   summary: "Check that every working directory has a guide that is short and true",
+  flags: [],
   run: (args, io) =>
     runGuidesCheck(args, io, async () => {
       const started = resolve(io.cwd ?? ".");

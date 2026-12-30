@@ -28,11 +28,13 @@ function filesFor(io: Io): AppFiles {
 export const designBuild: Command = {
   name: "design build",
   summary: "Write the theme from DESIGN.md into the stylesheet (--check only compares)",
+  flags: ["--check"],
   run: (args, io) => runBuild(args, io, filesFor(io)),
 };
 
 export const designInit: Command = {
   name: "design init",
   summary: "Write DESIGN.md from a few plain answers, then build the theme",
+  flags: ["--name", "--audience", "--tone", "--colour", "--color", "--yes"],
   run: (args, io) => runInit(args, io, filesFor(io)),
 };

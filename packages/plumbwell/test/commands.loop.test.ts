@@ -109,3 +109,17 @@ describe("plumbwell check, on real files and a real Git", () => {
     }
   });
 });
+
+it.each(COMMANDS.flatMap(({ name, flags }) => flags.map((flag) => [name, flag] as const)))(
+  "plumbwell %s takes the option %s, as its line in the registry says",
+  async (name, flag) => {
+    const outcome = await runWithNoTerminal(
+      process.execPath,
+      [BIN, ...name.split(" "), flag, "--json"],
+      { input: "closed", cwd: nowhere.path },
+    );
+    // An option that wants a value is refused too, for having none, so it is the words that tell.
+    const { say } = JSON.parse(outcome.stdout);
+    expect(String(say)).not.toMatch(/unknown option|does not know/i);
+  },
+);

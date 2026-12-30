@@ -32,6 +32,14 @@
 
 To be run on Linux. It reads text and paths only; paths are joined with Node's own functions so that it runs the same on Windows.
 
+## Where the build differs from the plan
+
+- **The standard was read again on 30 December 2026** (agentskills.io/specification). Nothing differs from this design. It has an `allowed-tools` field, marked experimental, which lists one agent's tools by name; the check refuses it.
+- **A command lists its flags** in a new `flags` field of `Command`, since the code had no table to read. A loop test types each one.
+- **`scripts/skills/planned.json`** holds the two skills the app's guide names before they are built, `plumb-ship` and `plumb-ui`, each with the open change that builds it. The check fails when one exists, or when its change is no longer open.
+- **`pnpm skills:copy`** was added, because there was nothing to compare: neither skill had been copied into the template. `plumb-conventions` was in one of the two folders only, and now its one file is in both.
+- **Time.** The skills check takes 0.3 seconds. `pnpm check` took 6.5 seconds before it and 7 to 9 after all three changes of 30 December (113 more unit tests, five more checks of the template), on Linux. The limit is 20.
+
 ## Tests deferred
 
 - The skill evaluations of the product specification, section 12.2: `add-agent-runs`.

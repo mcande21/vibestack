@@ -34,9 +34,10 @@ The Plumbwell library: DevOps and best practices a growing app eventually needs,
 
 ## Testing here
 
-- Nothing is tested yet. When entries exist, each is applied by hand to a fresh app before it is accepted.
+- `pnpm skills:check` reads every entry here as it reads a skill: its form, the paths, commands and skills it names, and its words. There is none yet. Nothing else is tested yet. When entries exist, each is applied by hand to a fresh app before it is accepted.
 
 ```sh
+pnpm skills:check
 pnpm guides:check
 ```
 

@@ -1,0 +1,30 @@
+{
+  "names": [
+    "Claude",
+    "Codex",
+    "Copilot",
+    "Cursor",
+    "Gemini",
+    "Windsurf",
+    "Grok",
+    "Cline",
+    "Replit",
+    "Lovable"
+  ],
+  "features": [
+    "CLAUDE.md",
+    "GEMINI.md",
+    ".claude/",
+    ".cursor/",
+    ".codex/",
+    ".cursorrules",
+    "slash command",
+    "TodoWrite",
+    "AskUserQuestion",
+    "ExitPlanMode",
+    "plan mode",
+    "auto mode",
+    "artifact pane",
+    "Composer"
+  ]
+}

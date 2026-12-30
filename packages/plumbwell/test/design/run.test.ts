@@ -72,6 +72,7 @@ describe("design build", () => {
     const command: Command = {
       name: "design build",
       summary: "",
+      flags: [],
       run: (args, i) => runBuild(args, i, app.files),
     };
     const { io: captured, out } = capture();

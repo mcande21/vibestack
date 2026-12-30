@@ -78,5 +78,6 @@ export async function runDoctor(
 export const doctor: Command = {
   name: "doctor",
   summary: "Check what is set up and name the one thing to do next",
+  flags: ["--quick", "--only"],
   run: async (args, io) => runDoctor(args, await edgeFor(io), CHECKS, io.stderr),
 };

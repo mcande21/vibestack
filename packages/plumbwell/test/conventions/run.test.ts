@@ -165,6 +165,7 @@ describe("conventions build", () => {
     const command: Command = {
       name: "conventions build",
       summary: "",
+      flags: [],
       run: (args, i) => runConventionsBuild(args, i, app.files),
     };
     const { io: captured, out } = capture();

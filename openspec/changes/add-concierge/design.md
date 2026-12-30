@@ -10,7 +10,7 @@
 
 ## The contract other changes rely on
 
-**Skill:** `plumb-concierge`, written in `skills/plumb-concierge/`. It is to be copied to `.agents/skills/plumb-concierge/` in a generated app; the copy is not made yet (see "Not done in this change").
+**Skill:** `plumb-concierge`, written in `skills/plumb-concierge/`. It is to be copied to `.agents/skills/plumb-concierge/` in a generated app; `pnpm skills:copy` makes the copy (added by `add-skill-checks` on 30 December 2026).
 
 **Files:** `SKILL.md` (114 lines), `references/voice.md` (the eight voice rules with a good and a poor example of each, and one whole message) and `references/accounts.md` (for each of the three services: what it is for in a sentence, what the person sees on each page, about how long it takes, what is most often missed, and the address to fall back on).
 
@@ -77,7 +77,9 @@ Not checked, and so said loosely or left out of the skill: the fields of GitHub'
 
 Built and named: `plumbwell doctor --json`, `--only` (through a result's `verify`) and `--debug`. The skill names `plumbwell setup` nowhere: it runs whatever `then` holds.
 
-## Not done in this change
+## Not done when this was built
+
+Both were done on 30 December 2026, with `add-skill-checks`.
 
 - **The copy into `templates/default/.agents/skills/`.** `skills/AGENTS.md` describes no way of copying yet, `plumb-status` is not copied either, and another change was at work in `templates/default` when this was built. The way of copying belongs to one change for all skills.
 - **`templates/AGENTS.md`**, for the same reason. The row for this skill in `templates/default/AGENTS.md` was read and is right ("Anything that needs an account, a key or a click").

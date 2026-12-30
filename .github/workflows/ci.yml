@@ -36,6 +36,9 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm guides:check
+      - run: pnpm conventions:check
+      - run: pnpm skills:check
+      - run: pnpm roadmap:check
       - run: pnpm spec:validate
       - run: pnpm build
       # The built commands run as an agent runs them. Starts processes, so it is not in `pnpm check`.
